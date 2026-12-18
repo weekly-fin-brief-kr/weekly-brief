@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>WEEKLY FINANCIAL BRIEF · 2026년 12월 3주차 (v3)</title>
+<style>
+  :root {
+    --bg: #F3F6FA;
+    --surface: #FFFFFF;
+    --surface-sub: #F8FAFC;
+    --surface-anchor: #EEF2F7;
+    --border: #E2E8F0;
+    --text: #0F172A;
+    --text-sub: #475569;
+    --text-muted: #64748B;
+    --primary: #1B365D;
+    --primary-soft: #2B4E84;
+    --primary-bg: #EBF1F8;
+    --up: #D32F2F;
+    --up-bg: #FEECEC;
+    --down: #1565C0;
+    --down-bg: #EBF4FF;
+    --flat: #64748B;
+    --flat-bg: #F1F5F9;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    --radius: 12px;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0B1120;
+    --surface: #131C31;
+    --surface-sub: #1A2640;
+    --surface-anchor: #1E2D4A;
+    --border: #263554;
+    --text: #F1F5F9;
+    --text-sub: #CBD5E1;
+    --text-muted: #94A3B8;
+    --primary: #3B82F6;
+    --primary-soft: #2563EB;
+    --primary-bg: #1E3A5F;
+    --up: #F87171;
+    --up-bg: rgba(248, 113, 113, 0.14);
+    --down: #60A5FA;
+    --down-bg: rgba(96, 165, 250, 0.14);
+    --flat: #94A3B8;
+    --flat-bg: rgba(148, 163, 184, 0.12);
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  /* 상단 헤더 */
+  .topbar {
+    background: linear-gradient(135deg, #13294B 0%, #1E4073 100%);
+    color: #FFFFFF;
+    padding: 16px 16px 14px;
+    position: relative;
+  }
+  .topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand .eyebrow {
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #A9C2E3;
+    font-weight: 600;
+  }
+  .brand h1 {
+    margin: 2px 0 0;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+  }
+  .brand .meta-line {
+    font-size: 12px;
+    color: #D5E3F5;
+    margin-top: 3px;
+  }
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .week-select {
+    background: rgba(255, 255, 255, 0.14);
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+  }
+  .week-select option {
+    background: #1B365D;
+    color: #FFFFFF;
+  }
+  .icon-btn {
+    background: rgba(255, 255, 255, 0.14);
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 8px;
+    padding: 7px 11px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .icon-btn:hover { background: rgba(255, 255, 255, 0.22); }
+
+  /* 섹션 빠른 이동 탭 (Sticky 상단 고정) */
+  .nav-wrap {
+    position: -webkit-sticky;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+  }
+  .nav-tabs {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    gap: 6px;
+    padding: 9px 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    flex: 0 0 auto;
+    text-decoration: none;
+    color: var(--text-sub);
+    background: var(--surface-sub);
+    border: 1px solid var(--border);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    transition: all 0.15s ease;
+  }
+  .nav-tab:hover, .nav-tab.active {
+    background: var(--primary);
+    color: #FFFFFF;
+    border-color: var(--primary);
+  }
+
+  /* 메인 컨테이너 */
+  .container {
+    max-width: 1120px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 16px 12px 40px;
+  }
+
+  /* 핵심 KPI 카드 */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  @media (min-width: 640px) {
+    .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  }
+  @media (min-width: 1024px) {
+    .kpi-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .container { padding: 20px 16px 48px; }
+    .brand h1 { font-size: 24px; }
+  }
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 11px 11px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 4px;
+    min-width: 0;
+  }
+  @media (max-width: 480px) {
+    .kpi-val { font-size: 16px; }
+    .spark { width: 42px; height: 20px; }
+    .week-select { font-size: 12px; padding: 6px 8px; }
+    .icon-btn { font-size: 11.5px; padding: 6px 8px; }
+  }
+  .kpi-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+  }
+  .kpi-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-sub);
+  }
+  .kpi-date {
+    font-size: 10.5px;
+    color: var(--text-muted);
+  }
+  .kpi-val {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2px;
+  }
+  .badge {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .badge.up { color: var(--up); background: var(--up-bg); }
+  .badge.down { color: var(--down); background: var(--down-bg); }
+  .badge.flat { color: var(--flat); background: var(--flat-bg); }
+  .spark { width: 56px; height: 22px; overflow: visible; }
+
+  /* 섹션 카드 */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    scroll-margin-top: 58px;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .sec-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    border-bottom: 2px solid var(--primary);
+  }
+  .sec-num {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--primary);
+  }
+  .sec-title {
+    font-size: 16px;
+    font-weight: 800;
+  }
+  .sec-unit {
+    margin-left: auto;
+    font-size: 11.5px;
+    color: var(--text-muted);
+  }
+  .scroll-hint {
+    display: none;
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    text-align: right;
+  }
+  @media (max-width: 767px) {
+    .scroll-hint { display: block; }
+    .card { padding: 14px 12px; }
+  }
+
+  /* 반응형 시계열 테이블 (첫 열 고정 + 가로 스크롤) */
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  .ts-table th, .ts-table td {
+    padding: 7px 9px;
+    border-bottom: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    white-space: nowrap;
+    font-size: 12.5px;
+  }
+  .ts-table tr:last-child td { border-bottom: none; }
+  .ts-table th:last-child, .ts-table td:last-child { border-right: none; }
+
+  .ts-table thead th {
+    background: #1B365D;
+    color: #FFFFFF;
+    text-align: center;
+    font-weight: 700;
+  }
+  .ts-table thead tr.hdr-sub th {
+    background: #284875;
+    font-weight: 600;
+    font-size: 11.5px;
+    line-height: 1.25;
+  }
+  .ts-table thead tr.hdr-sub th.is-anchor {
+    background: #3C5578;
+    color: #E2ECF8;
+  }
+  .ts-table thead tr.hdr-sub th.is-prev-month {
+    background: #475569;
+    color: #F1F5F9;
+  }
+  .ts-table thead th.hdr-prev-month {
+    background: #334155;
+  }
+  .ts-table thead .wk {
+    font-size: 10.5px;
+    opacity: 0.88;
+  }
+  /* 첫 열 고정 */
+  .ts-table th.sticky-col,
+  .ts-table td.sticky-col {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    min-width: 96px;
+  }
+  .ts-table thead th.sticky-col { z-index: 3; }
+  .ts-table td.sticky-col {
+    background: var(--surface-sub);
+    font-weight: 700;
+    color: var(--text);
+    box-shadow: 2px 0 6px rgba(0, 0, 0, 0.05);
+    min-width: 118px;
+  }
+  .metric-src {
+    display: block;
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-top: 1px;
+    line-height: 1.2;
+  }
+  .ts-table td.num { text-align: right; }
+  .ts-table td.is-anchor {
+    background: var(--surface-anchor);
+    color: var(--text-sub);
+  }
+  .ts-table td.is-prev-month {
+    background: rgba(148, 163, 184, 0.16);
+    color: var(--text-sub);
+    font-weight: 600;
+  }
+  .ts-table td.chg {
+    font-weight: 800;
+    background: var(--surface-sub);
+  }
+  .ts-table td.reason-col {
+    white-space: normal;
+    min-width: 220px;
+    max-width: 300px;
+    font-size: 11.8px;
+    line-height: 1.4;
+    color: var(--text-sub);
+    text-align: left;
+  }
+
+  /* 모바일 전용: 표 아래 변동 사유 리스트 (안 A) */
+  .mobile-reasons {
+    display: none;
+    margin-top: 10px;
+    padding: 10px 12px;
+    background: var(--surface-sub);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  .mobile-reasons-title {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 6px;
+    letter-spacing: 0.2px;
+  }
+  .mobile-reason-item {
+    padding: 6px 0;
+    border-bottom: 1px dashed var(--border);
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+  .mobile-reason-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .mobile-reason-head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 2px;
+  }
+  .mobile-reason-name {
+    font-weight: 700;
+    color: var(--text);
+  }
+  .mobile-reason-text {
+    color: var(--text-sub);
+  }
+  @media (max-width: 768px) {
+    .ts-table th.reason-th,
+    .ts-table td.reason-col {
+      display: none;
+    }
+    .mobile-reasons {
+      display: block;
+    }
+  }
+  .up { color: var(--up) !important; }
+  .down { color: var(--down) !important; }
+  .flat { color: var(--flat) !important; }
+
+  /* 코멘트 박스 */
+  .comment-box {
+    margin-top: 12px;
+    padding: 11px 13px;
+    background: var(--surface-sub);
+    border-left: 3.5px solid var(--primary);
+    border-radius: 0 8px 8px 0;
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .comment-label {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+
+  /* 뉴스 원문 아코디언 */
+  .news-details {
+    margin-top: 8px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+  }
+  .news-details summary {
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-sub);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .news-details summary::-webkit-details-marker { display: none; }
+  .news-details summary::after {
+    content: "▾";
+    font-size: 13px;
+    transition: transform 0.15s;
+  }
+  .news-details[open] summary::after { transform: rotate(180deg); }
+  .news-list {
+    list-style: none;
+    margin: 0;
+    padding: 0 12px 10px;
+    border-top: 1px solid var(--border);
+  }
+  .news-list li {
+    padding: 7px 0;
+    border-bottom: 1px dashed var(--border);
+    font-size: 12.5px;
+  }
+  .news-list li:last-child { border-bottom: none; }
+  .news-list a {
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .news-list a:hover { color: var(--primary); text-decoration: underline; }
+  .news-src {
+    display: inline-block;
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-left: 6px;
+  }
+
+  /* 2단 그리드 (거시 + 부동산) */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  @media (min-width: 820px) {
+    .grid-2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+  }
+  .grid-2 .card { margin-bottom: 0; }
+
+  .simple-table th, .simple-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    font-size: 12.5px;
+  }
+  .simple-table tr:last-child td { border-bottom: none; }
+  .simple-table th:last-child, .simple-table td:last-child { border-right: none; }
+  .simple-table thead th {
+    background: #1B365D;
+    color: #FFFFFF;
+    text-align: center;
+    font-weight: 700;
+  }
+  .simple-table td.lbl { background: var(--surface-sub); font-weight: 700; white-space: nowrap; }
+  .simple-table td.c { text-align: center; }
+  .simple-table td.r { text-align: right; }
+  .note {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    margin-top: 7px;
+  }
+
+  footer {
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--text-muted);
+    padding: 16px 12px 32px;
+    border-top: 1px solid var(--border);
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+
+  /* 인쇄 전용 A4 1페이지 요약 보고서 */
+  .print-only { display: none; }
+
+  @page {
+    size: A4 portrait;
+    margin: 7mm 8mm;
+  }
+  @media print {
+    html, body {
+      background: #FFFFFF !important;
+      color: #111827 !important;
+      font-size: 7.4pt !important;
+      line-height: 1.28 !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    .topbar, .nav-wrap, main#app, footer { display: none !important; }
+    .print-only { display: block !important; }
+    .p-banner {
+      background: #1B365D;
+      color: #FFFFFF;
+      padding: 7px 11px;
+      border-radius: 3px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 7px;
+    }
+    .p-banner h1 { margin: 0; font-size: 13pt; font-weight: 800; letter-spacing: 0.3px; }
+    .p-banner .p-eyebrow { font-size: 6.2pt; color: #BFD0E6; letter-spacing: 0.7px; }
+    .p-banner .p-meta { text-align: right; font-size: 7pt; color: #DCE6F2; }
+    .p-sec-title {
+      font-size: 8pt;
+      font-weight: 800;
+      color: #1B365D;
+      border-bottom: 1.4px solid #1B365D;
+      padding-bottom: 1.5px;
+      margin: 6px 0 3px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .p-sec-title span.u { font-size: 6.2pt; font-weight: 500; color: #64748B; }
+    .p-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 4px;
+    }
+    .p-table th, .p-table td {
+      border: 0.5px solid #CBD5E1;
+      padding: 2.2px 4px;
+      font-size: 6.9pt;
+    }
+    .p-table thead th {
+      background: #1B365D;
+      color: #FFFFFF;
+      text-align: center;
+      font-weight: 700;
+    }
+    .p-table td.cat {
+      background: #F1F5F9;
+      font-weight: 700;
+      text-align: center;
+      color: #1B365D;
+      white-space: nowrap;
+      width: 7%;
+    }
+    .p-table td.nm {
+      font-weight: 700;
+      white-space: nowrap;
+      width: 13%;
+    }
+    .p-table td.nm small {
+      display: block;
+      font-size: 5.3pt;
+      font-weight: 400;
+      color: #64748B;
+    }
+    .p-table td.num { text-align: right; white-space: nowrap; width: 7.5%; }
+    .p-table td.chg { text-align: right; font-weight: 800; white-space: nowrap; width: 7.5%; }
+    .p-table td.rsn { font-size: 6.5pt; color: #334155; line-height: 1.25; }
+    .p-up { color: #C62828 !important; }
+    .p-down { color: #1565C0 !important; }
+    .p-flat { color: #64748B !important; }
+    .p-flow-bar {
+      background: #F8FAFC;
+      border: 0.6px solid #CBD5E1;
+      border-left: 2.5px solid #1B365D;
+      padding: 3.5px 7px;
+      font-size: 6.8pt;
+      margin-bottom: 5px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .p-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 2px;
+    }
+    .p-box {
+      border: 0.5px solid #CBD5E1;
+      border-radius: 3px;
+      padding: 4px 6px;
+      background: #FFFFFF;
+    }
+    .p-list {
+      margin: 2px 0 0;
+      padding-left: 12px;
+      font-size: 6.6pt;
+      line-height: 1.32;
+      color: #1F2937;
+    }
+    .p-list li { margin-bottom: 2px; }
+    .p-foot {
+      margin-top: 6px;
+      padding-top: 3px;
+      border-top: 0.6px solid #CBD5E1;
+      display: flex;
+      justify-content: space-between;
+      font-size: 5.8pt;
+      color: #64748B;
+    }
+  }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="eyebrow">WEEKLY ECONOMIC &amp; MARKET MONITOR</div>
+        <h1 id="reportTitle">WEEKLY FINANCIAL BRIEF</h1>
+        <div class="meta-line" id="reportMeta"></div>
+      </div>
+      <div class="controls">
+        <select id="weekSelect" class="week-select" aria-label="주차 선택"></select>
+        <button id="themeBtn" class="icon-btn" type="button">🌙 다크모드</button>
+        <button id="downloadHtmlBtn" class="icon-btn" type="button">⬇️ HTML 저장 (v3)</button>
+        <button id="printBtn" class="icon-btn" type="button" onclick="window.print()">🖨️ 인쇄/PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-wrap" aria-label="섹션 바로가기">
+    <div class="nav-tabs">
+      <a class="nav-tab active" href="#kpi">핵심 요약</a>
+      <a class="nav-tab" href="#sec-equities">01 주식</a>
+      <a class="nav-tab" href="#sec-flows">수급</a>
+      <a class="nav-tab" href="#sec-bonds">02 채권</a>
+      <a class="nav-tab" href="#sec-fx">03 환율·원자재</a>
+      <a class="nav-tab" href="#sec-macro">04 거시·부동산</a>
+      <a class="nav-tab" href="#sec-schedule">06 일정</a>
+      <a class="nav-tab" href="#sec-finance">07 금융업 동향</a>
+    </div>
+  </nav>
+
+  <main class="container" id="app"></main>
+
+  <section id="print-summary" class="print-only" aria-label="A4 1페이지 인쇄 요약본"></section>
+
+  <footer>
+    데이터 출처: Yahoo Finance · FRED · 네이버 금융 · 한국부동산원 · 주요 언론 보도<br/>
+    본 페이지는 모바일·PC 반응형으로 제작되었으며, 표 좌우 스크롤 시 지표명이 왼쪽에 고정됩니다.
+  </footer>
+
+<script>
+const REPORTS = [{"meta":{"weekId":"2026-12-W3","year":2026,"month":12,"weekNumber":3,"monthLabel":"12월","prevMonthLabel":"11월말","prevMonthEnd":"2026-11-30","weekLabel":"3주차","targetDate":"2026-12-18","prevFriday":"2026-12-11","columns":[{"date":"2026-11-30","dayLabel":"11/30","weekday":"월","kind":"prevMonth","groupLabel":"11월말"},{"date":"2026-12-04","dayLabel":"4일","weekday":"금","kind":"anchor"},{"date":"2026-12-11","dayLabel":"11일","weekday":"금","kind":"anchor"},{"date":"2026-12-14","dayLabel":"14일","weekday":"월","kind":"current"},{"date":"2026-12-15","dayLabel":"15일","weekday":"화","kind":"current"},{"date":"2026-12-16","dayLabel":"16일","weekday":"수","kind":"current"},{"date":"2026-12-17","dayLabel":"17일","weekday":"목","kind":"current"},{"date":"2026-12-18","dayLabel":"18일","weekday":"금","kind":"current"}],"anchorDates":["2026-12-04","2026-12-11"],"weekDates":["2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18"],"reportTitle":"WEEKLY FINANCIAL BRIEF","subtitle":"주간 주요 경제지표 및 시장 동향","generatedAt":"2026-12-18T08:11:28.977Z"},"sections":[{"id":"equities","number":"01","title":"주식시장","unitNote":"종가 · 주간변동(%)","rows":[{"key":"kospi","label":"KOSPI","decimals":2,"changeType":"pct","market":"KR","source":"Yahoo Finance (^KS11)","values":{"2026-11-30":5221.169921875,"2026-12-04":5241.5498046875,"2026-12-11":5064.31982421875,"2026-12-14":5131.240234375,"2026-12-15":5010.0400390625,"2026-12-16":5039.68994140625,"2026-12-17":5153.66015625,"2026-12-18":5150.47998046875},"latestDate":"2026-12-18","latestVal":5150.47998046875,"weeklyChange":1.7},{"key":"kosdaq","label":"KOSDAQ","decimals":2,"changeType":"pct","market":"KR","source":"Yahoo Finance (^KQ11)","values":{"2026-11-30":736.5499877929688,"2026-12-04":711.3900146484375,"2026-12-11":707.8800048828125,"2026-12-14":734.1699829101562,"2026-12-15":740.52001953125,"2026-12-16":732.52001953125,"2026-12-17":743.4600219726562,"2026-12-18":746.9199829101562},"latestDate":"2026-12-18","latestVal":746.9199829101562,"weeklyChange":5.52},{"key":"sp500","label":"S&P500","decimals":2,"changeType":"pct","market":"US","source":"Yahoo Finance (^GSPC)","values":{"2026-11-30":7344.72998046875,"2026-12-04":7297.06982421875,"2026-12-11":7066.169921875,"2026-12-14":6984.580078125,"2026-12-15":6893.4599609375,"2026-12-16":6974.080078125,"2026-12-17":7196.60009765625,"2026-12-18":null},"latestDate":"2026-12-17","latestVal":7196.60009765625,"weeklyChange":1.85},{"key":"nasdaq","label":"NASDAQ","decimals":2,"changeType":"pct","market":"US","source":"Yahoo Finance (^IXIC)","values":{"2026-11-30":24479.2109375,"2026-12-04":24186.779296875,"2026-12-11":23587.9609375,"2026-12-14":23308.75,"2026-12-15":23106.4296875,"2026-12-16":23448.5,"2026-12-17":24420.1796875,"2026-12-18":null},"latestDate":"2026-12-17","latestVal":24420.1796875,"weeklyChange":3.53}]},{"id":"flows","number":"01-2","title":"국내 증시 수급","unitNote":"순매수(억원) · 주간 누적","rows":[{"key":"kospi_foreign","label":"KOSPI 외국인","decimals":0,"changeType":"sum","market":"KR","source":"네이버 금융 (KOSPI 수급)","values":{"2026-11-30":null,"2026-12-04":null,"2026-12-11":null,"2026-12-14":null,"2026-12-15":null,"2026-12-16":null,"2026-12-17":-4312,"2026-12-18":-2952},"latestDate":"2026-12-18","latestVal":-2952,"weeklyChange":-7264},{"key":"kospi_inst","label":"KOSPI 기관","decimals":0,"changeType":"sum","market":"KR","source":"네이버 금융 (KOSPI 수급)","values":{"2026-11-30":null,"2026-12-04":null,"2026-12-11":null,"2026-12-14":null,"2026-12-15":null,"2026-12-16":null,"2026-12-17":8482,"2026-12-18":4227},"latestDate":"2026-12-18","latestVal":4227,"weeklyChange":12709},{"key":"kosdaq_foreign","label":"KOSDAQ 외국인","decimals":0,"changeType":"sum","market":"KR","source":"네이버 금융 (KOSDAQ 수급)","values":{"2026-11-30":null,"2026-12-04":null,"2026-12-11":null,"2026-12-14":null,"2026-12-15":null,"2026-12-16":null,"2026-12-17":337,"2026-12-18":726},"latestDate":"2026-12-18","latestVal":726,"weeklyChange":1063},{"key":"kosdaq_inst","label":"KOSDAQ 기관","decimals":0,"changeType":"sum","market":"KR","source":"네이버 금융 (KOSDAQ 수급)","values":{"2026-11-30":null,"2026-12-04":null,"2026-12-11":null,"2026-12-14":null,"2026-12-15":null,"2026-12-16":null,"2026-12-17":894,"2026-12-18":1052},"latestDate":"2026-12-18","latestVal":1052,"weeklyChange":1946}]},{"id":"bonds","number":"02","title":"채권시장","unitNote":"금리(%) · 주간변동(bp) · 국고채 3/10/30Y · 미국채 3/10Y","rows":[{"key":"kr_3y","label":"국고채 3Y","decimals":3,"changeType":"bp","market":"KR","source":"네이버 금융 (KR3YT=RR)","values":{"2026-11-30":3.672,"2026-12-04":3.74,"2026-12-11":3.557,"2026-12-14":3.557,"2026-12-15":3.515,"2026-12-16":3.478,"2026-12-17":3.503,"2026-12-18":null},"latestDate":"2026-12-17","latestVal":3.503,"weeklyChange":-5.4},{"key":"kr_10y","label":"국고채 10Y","decimals":3,"changeType":"bp","market":"KR","source":"네이버 금융 (KR10YT=RR)","values":{"2026-11-30":3.84,"2026-12-04":3.93,"2026-12-11":3.645,"2026-12-14":3.654,"2026-12-15":3.588,"2026-12-16":3.575,"2026-12-17":3.633,"2026-12-18":null},"latestDate":"2026-12-17","latestVal":3.633,"weeklyChange":-1.2},{"key":"kr_30y","label":"국고채 30Y","decimals":3,"changeType":"bp","market":"KR","source":"네이버 금융 (KR30YT=RR)","values":{"2026-11-30":3.887,"2026-12-04":4.01,"2026-12-11":3.814,"2026-12-14":3.795,"2026-12-15":3.785,"2026-12-16":3.801,"2026-12-17":3.865,"2026-12-18":null},"latestDate":"2026-12-17","latestVal":3.865,"weeklyChange":5.1},{"key":"us_3y","label":"미국채 3Y","decimals":2,"changeType":"bp","market":"US","source":"미 연준 FRED (DGS3)","values":{"2026-11-30":4.74,"2026-12-04":4.81,"2026-12-11":4.72,"2026-12-14":4.7,"2026-12-15":4.66,"2026-12-16":4.7,"2026-12-17":null,"2026-12-18":null},"latestDate":"2026-12-16","latestVal":4.7,"weeklyChange":-2},{"key":"us_10y","label":"미국채 10Y","decimals":2,"changeType":"bp","market":"US","source":"미 연준 FRED (DGS10)","values":{"2026-11-30":4.93,"2026-12-04":5.01,"2026-12-11":4.88,"2026-12-14":4.86,"2026-12-15":4.84,"2026-12-16":4.9,"2026-12-17":null,"2026-12-18":null},"latestDate":"2026-12-16","latestVal":4.9,"weeklyChange":2}]},{"id":"fx_commodities","number":"03","title":"환율·원자재·가상자산","unitNote":"원/달러(원) · WTI($/bbl) · 금($/oz) · BTC($)","rows":[{"key":"usdkrw","label":"원/달러","decimals":2,"changeType":"diff","unit":"원","market":"KR","source":"Yahoo Finance (KRW=X)","values":{"2026-11-30":1331.469970703125,"2026-12-04":1316.3900146484375,"2026-12-11":1325.9100341796875,"2026-12-14":1323.3199462890625,"2026-12-15":1323.239990234375,"2026-12-16":1340.8900146484375,"2026-12-17":1353.199951171875,"2026-12-18":1342.3299560546875},"latestDate":"2026-12-18","latestVal":1342.3299560546875,"weeklyChange":16.42},{"key":"wti","label":"WTI","decimals":2,"changeType":"pct","market":"US","source":"Yahoo Finance (CL=F)","values":{"2026-11-30":82.4000015258789,"2026-12-04":83.1500015258789,"2026-12-11":77.19999694824219,"2026-12-14":77.5199966430664,"2026-12-15":76.08000183105469,"2026-12-16":78.33999633789062,"2026-12-17":81.51000213623047,"2026-12-18":80.52999877929688},"latestDate":"2026-12-18","latestVal":80.52999877929688,"weeklyChange":4.31},{"key":"gold","label":"국제 금","decimals":2,"changeType":"pct","market":"US","source":"Yahoo Finance (GC=F)","values":{"2026-11-30":3665.800048828125,"2026-12-04":3783.300048828125,"2026-12-11":3743.699951171875,"2026-12-14":3689.60009765625,"2026-12-15":3738.10009765625,"2026-12-16":3638.800048828125,"2026-12-17":3734.60009765625,"2026-12-18":3691.699951171875},"latestDate":"2026-12-18","latestVal":3691.699951171875,"weeklyChange":-1.39},{"key":"btc_usd","label":"BTC ($)","decimals":0,"changeType":"pct","market":"GLOBAL","source":"Yahoo Finance (BTC-USD)","values":{"2026-11-30":59535.66015625,"2026-12-04":45358.2890625,"2026-12-11":46930.4453125,"2026-12-14":45696.640625,"2026-12-15":44234.39453125,"2026-12-16":43988.5390625,"2026-12-17":45091.55078125,"2026-12-18":44828.8515625},"latestDate":"2026-12-18","latestVal":44828.8515625,"weeklyChange":-4.48}]}],"macro":{"kr_base_rate":{"value":3.25,"change_bp":25,"effective_date":"2026-11-26","source":"한국은행 (BOK)"},"us_base_rate":{"value":4.25,"change_bp":25,"effective_date":"2026-12-10","source":"미 연준 FRED (DFEDTARU)"},"kr_cpi_yoy":{"value":2.7,"period":"26-11","source":"통계청 (KOSIS)"},"us_cpi_yoy":{"value":3.7,"period":"26-11","source":"미 연준 FRED (CPIAUCSL)"},"updatedAt":"2026-12-18T07:03:00.000Z"},"realestate":{"source":"한국부동산원 R-ONE · KB부동산 (매주 목요일 공표)","latest":{"index":103.26,"date":"2026-12-07"},"prev1w":{"index":103.31,"date":"2026-11-30"},"prev4w":{"index":103.28,"date":"2026-11-09"},"prevYearEnd":{"index":94.86,"date":"2025-12-29"},"weeklyIndicators":[{"label":"서울 아파트 매매 (전주비)","value":"-0.10%","source":"한국부동산원 주간동향 (12/14 조사)","comment":"3주 연속 하락·낙폭 확대(송파 -0.76%, 강남 -0.45%)"},{"label":"서울 아파트 매매 (민간)","value":"-0.02%","source":"KB부동산 주간동향 (12/14 조사)","comment":"97주 만에 하락 전환, 매수 심리 위축 뚜렷"},{"label":"서울 매수우위지수","value":"42.3 (-2.1p)","source":"KB부동산 주간동향 (12/14 조사)","comment":"4주 연속 하락, 기준선(100) 하회로 매도자 우위 심화"},{"label":"서울 아파트 전세 동향","value":"96주 연속 상승","source":"한국부동산원·언론 보도 종합","comment":"매매가 하락 속 전·월세가 상승세 지속(탈동조화)"}]},"schedule":[{"country":"유럽·영국","datetime":"12-17 21:00 / 22:15","event":"영란은행(BOE)·유럽중앙은행(ECB) 기준금리 결정 및 라가르드 총재 기자회견"},{"country":"미국","datetime":"12-17 22:30","event":"주간 신규 실업수당 청구건수 · 12월 필라델피아 연은 제조업지수"}],"metricComments":{"kospi":"주초 AI 규제 우려로 약세 출발했으나, 미 반도체주 훈풍과 삼성전자·SK하이닉스 중심 기관 저가 매수세 유입으로 상승 전환","kosdaq":"반도체 소부장·성장주 투자심리 개선과 외국인·기관의 동반 순매수 유입이 지수 강세 견인","sp500":"주초 근원 생산자물가(PPI) 부담·AI 수익성 우려로 조정받았으나, 주 후반 기술·반도체주 급반등으로 상승 전환","nasdaq":"AI 규제 우려 소화 이후 마이크론 실적 기대감과 대형 반도체·AI 기술주 반발 매수세 유입으로 강세","kospi_foreign":"원/달러 환율 상승(원화 약세)과 AI 규제·연말 북클로징 경계감으로 차익실현 매도세 지속","kospi_inst":"주중 지수 하락을 저가 매수 기회로 삼아 반도체·대형주 중심으로 대규모 순매수 유입","kosdaq_foreign":"글로벌 기술주 반등에 연동해 코스닥 성장주·IT 업종 중심으로 순매수 유입","kosdaq_inst":"연말 수급 개선 및 중소형 기술주 반등 흐름에 맞춰 연속 순매수 확대","kr_3y":"주초 증시 변동성 확대에 따른 안전자산 선호로 하락했으나, 주 후반 미 금리 반등·외국인 국채선물 매도로 하락폭 축소","kr_10y":"주중 안전자산 매수세로 내렸으나, 17일 미 국채금리 상승과 국제유가 급반등에 따른 인플레 경계감으로 반등","kr_30y":"국제유가 급반등에 따른 물가 우려와 미 장기금리 상승 연동으로 장기물 투자심리 약화(금리 상승)","us_3y":"도매물가 둔화 신호에 따른 단기 금리 부담 완화로 주간 기준 소폭 하락","us_10y":"근원물가 부담 잔존과 주 후반 국제유가 급반등에 따른 인플레이션 재자극 우려로 장기금리 상승","usdkrw":"미 연준 금리 인상(4.25%) 이후 강달러 기조와 국내 증시 외국인 순매도(달러 수요)가 겹치며 상승 압력 확대","wti":"주초 공급과잉 전망에 하락했으나, 중동 유조선 피격(지정학 리스크)과 미 원유재고 감소가 겹치며 급반등","gold":"미 기준금리 인상·강달러 기조 및 미 국채금리 반등으로 무이자 자산인 금의 보유 매력 약화","btc_usd":"미 연준 금리 인상 이후 유동성 긴축 경계감과 위험자산 회피 심리 확산, 파생상품 미결제약정 급증에 따른 변동성·매도 압력 지속"},"comments":{"equities":"주초 AI 규제·수익성 우려로 동반 약세였으나, 주 후반 마이크론 실적 기대 등 반도체·기술주 반등과 국내 기관 저가 매수세 유입으로 일제히 상승 전환.","bonds":"주초 안전자산 선호로 하락했으나, 주 후반 국제유가 급반등(인플레 경계)과 외국인 국채 매도세가 겹치며 장기물 중심 금리 반등.","fx_commodities":"미 금리 인상 후 강달러·외인 증시 매도로 원/달러 상승, 중동 유조선 피격·원유재고 감소로 WTI 급반등. 반면 금·BTC는 강달러·긴축 경계감에 약세.","finance_industry":"• [저축은행] 금융위, 지역·법인대출(최대 150억원) 및 대형사 주식투자 한도 완화 추진과 함께 레버리지 상품 투자 규제 강화 병행.\n• [증권] 금융위, 증권사 유동성 관리 강화를 위한 '금융투자업규정' 개정안 의결.\n• [보험] 금감원 '보험모집감독반' 신설 및 보험사 위험관리 공시 확대 추진."},"newsContext":{"collectedAt":"2026-12-18T07:02:55.218Z","date":"2026-12-18","categories":{"equities":[{"title":"반도체 훈풍에 코스피 상승 마감…5,100선 회복 - 연합뉴스TV","source":"연합뉴스TV","pubDate":"Thu, 17 Dec 2026 07:56:00 GMT","link":"https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9UU041S0VpZXlkTzlzS2hla2MyLXRZU3J6Y2E5VVo1RHhLUDU1N1EwRW9uc0lWM3FWU1VHZHItX0c1YkExWEpHdG5taERRZnBGbzkzZHdwUENMXzktMThYeEV4RVlsRFU?oc=5"},{"title":"코스피, 2.36% 하락 마감‥막판 반등하며 '5천피' 턱걸이 - MBC 뉴스","source":"MBC 뉴스","pubDate":"Tue, 15 Dec 2026 06:54:47 GMT","link":"https://news.google.com/rss/articles/CBMidkFVX3lxTFBIMDl5cHNiRXNmZ3ZKYzVNdG1SWG5MVWdpUmJOWUxoT21HbG9xYzdaYlBZM09UeUFWRkFZTUVBM1ZBak9saDJWLWVsUWtEMFZMem4zYkxmVndVaUE1eEQybHIwWFNDa2pjRkQ5TzBvTUZoNnZBTmfSAXZBVV95cUxOOUpvc0VXcWF4Z2xaNEdmMmM4TlJkZy1nUzZfbGZhSVE2NFltQ2xSNE1NSkdZcnhGazg2eXhSWFQwMUFlcjkyaEl0TmRpVDllTzU1cWJvWGtmSWkyQndwVnRiNS1TaWZkUWtYcU1LOE5GNTNlS3pn?oc=5"},{"title":"코스피, 2.4% 내린 5,010 마감…5천 선 간신히 사수 - KBS 뉴스","source":"KBS 뉴스","pubDate":"Tue, 15 Dec 2026 06:49:00 GMT","link":"https://news.google.com/rss/articles/CBMiW0FVX3lxTE1SaWEyaEtlZE5iRHV2UV9QYXZ3VHRkZDlGVHdKb1dlenZ2dHlJVVR5Y081YWxfN25uVEdqWkhlVFMxMHIzVWhKdkZzWlRpZTk2dGkwNEF5V0tkSDg?oc=5"},{"title":"코스피, 2.25% 오른 5,153선 마감 - YTN","source":"YTN","pubDate":"Thu, 17 Dec 2026 06:43:00 GMT","link":"https://news.google.com/rss/articles/CBMidkFVX3lxTE9hWnUxc05zaThfYXFEbmJJbmhWaVhlNVliZXllcHJRRksycGFSWVBmUXRsU2V1ZV96UlhUVDY1d3lkVzNWUzhMOGtmZlJFZGV2aXNneHlpYkxqLV9vcDBZUEJ5bEYwcHRYOGREcjhqaE5aNjRzMVE?oc=5"},{"title":"‘반등 성공’ 코스피, 5000선 되찾고 마감…코스닥은 1%대 내려 - 매일경제 마켓","source":"매일경제 마켓","pubDate":"Wed, 16 Dec 2026 06:51:11 GMT","link":"https://news.google.com/rss/articles/CBMiUkFVX3lxTFBseVl4S1ZBMlN0aHhEM0szZEctUjZqUDFkNHNlak54empTODVpMjJtZzZqMFhtZUVBaEdTcVY0dkNZWDNGNjRtcHZldXE5b0h5d0E?oc=5"},{"title":"AI 규제 우려에…코스피, 5000선 턱걸이 마감 - 전자신문","source":"전자신문","pubDate":"Wed, 16 Dec 2026 06:46:14 GMT","link":"https://news.google.com/rss/articles/CBMiTkFVX3lxTE5KbHYwWVg2N0pab09pdGl6aXZiZWRwWTBVdFJJMm5TRnVBeVMtUHZwUlZLT2FyZ29zVHlwa3ZfZmVfal83bkVuajlzV09BZw?oc=5"},{"title":"코스피, 간신히 반등해 5,000선 사수…코스닥 1% 하락(종합) - 연합뉴스","source":"연합뉴스","pubDate":"Wed, 16 Dec 2026 07:02:00 GMT","link":"https://news.google.com/rss/articles/CBMiW0FVX3lxTE16NU5IZFIwUkljN28xcElRWkYyX3pBelBfdFRybW5ROHVYSlpJNHZiWDdzMUx2UGhwbUpNUDVDZ1JhYjdWXzBISjRPd2JQZVBGUFVqbXlqenItcFnSAWBBVV95cUxNa1Z5eHRqdmw5S1FaZzQ4Q0JIV042cFJPUmdhNGxtcnVVTEY1b2xBNHdOM0tqbGtSZHR0Q3pYV2pRMWxwWHlLMFpEZGpudkdwLXlHbGlEd1hnUmZRVGxpY3Y?oc=5"},{"title":"[마감시황] 삼전닉스 상승에 코스피 0.59↑…반등에도 589종목 하락 - 뉴스핌","source":"뉴스핌","pubDate":"Wed, 16 Dec 2026 07:06:00 GMT","link":"https://news.google.com/rss/articles/CBMiXEFVX3lxTE5ZazhEc3FNTzhvMDFjOWgyM25JblhieDlQYXBDREcxRWp3VkhGd1FXWWo3UmRMR1hWYlgzOEdoSUJ2R2VCdDVRdFBmVVBPbFFKZk1Jd0FBbi1SRzR1?oc=5"}],"bonds":[{"title":"국고채 금리 일제히 상승…美 금리 반등·유가 상승(종합) - 연합뉴스","source":"연합뉴스","pubDate":"Thu, 17 Dec 2026 07:48:08 GMT","link":"https://news.google.com/rss/articles/CBMiW0FVX3lxTE9GN2pFWkJYWWhITV8zaUIxR2hsU21TaW1ZVUdJZWxwZ1Z5UU9WQ1VkcGdUWlNIcUFwelkydmtoUTFWZWdKdTRzYWZUX2pVc3NIdUJMbEZmWUhJN1k?oc=5"},{"title":"국고채 금리 일제히 상승…美 국채·유가 상승에 장기물 약세 - 산경투데이","source":"산경투데이","pubDate":"Thu, 17 Dec 2026 08:05:21 GMT","link":"https://news.google.com/rss/articles/CBMicEFVX3lxTE85QTZDM2p3VDVYaV9wazVhTW9UWFNMNzRDUC1YaU1SODhqSXNiQ0R4dlNHRGhOdUU0Y2tfNTlSd1ZVZEpULW9hWkFPWWg5UlhXb2k0eEdHTnA3T01fcXhWam5qMUlSRGpwZ05ibWNDMFHSAXRBVV95cUxNbG1NcXRaQXF6V0FRc243SW5tVVRxWkdQZThoQVR5dld6cS0tV1cwUlptTlNQQVFFc21qSzhYd05OaGxFSW01R2xPVEw1aDh5WHJvSDhCcjMtQ3llemlfRUxMd2k4TUx6VThkVXlvdEJ1QnJkVg?oc=5"},{"title":"삼성증권 \"최근 국고채 강세 2022년 말과 유사…금리 반등 경계\" - 매일경제 마켓","source":"매일경제 마켓","pubDate":"Thu, 17 Dec 2026 07:10:48 GMT","link":"https://news.google.com/rss/articles/CBMiUkFVX3lxTE40eXpsVUstZWhCYnhyeUpnLTUxMElvRDNINHp0SXFPeXFTMXoxc0pBU3JRcTJKamNVTng5eXlybXhWWUJIa19CS3VGdDV4dnVkSUE?oc=5"},{"title":"美금리 약세에 外人 매도세까지…국고 3년 4.9bp↑ - KB Think","source":"KB Think","pubDate":"Fri, 18 Dec 2026 02:05:11 GMT","link":"https://news.google.com/rss/articles/CBMickFVX3lxTE83WDRjVV9hc2RmSmpLcktvUmlPMDVXalBvVks3c2FvRXNCdEt2NjVERXNjQkZmS2xndkVYR19WQlQzVjlMcjZxTVBFenVzRV9PckdzVVdQUE5xZk5xOU96cFh3VzdmSDVMVDRqVjBVODgyZw?oc=5"},{"title":"채권시장 강세…국고채 3년물 금리 연 3.531% 마감 - nbn 시사경제","source":"nbn 시사경제","pubDate":"Wed, 16 Dec 2026 00:39:28 GMT","link":"https://news.google.com/rss/articles/CBMiakFVX3lxTE81WHNVQkdqcXNZUzVfTUlKejNnQ19UQUwycjdsU2h1M0FHVEdOTXF5OThxbEp5LUVsZ19yaVRyU2g0OGpRTWxVMjUxMWY3RzFDc3JaRnpqeGdoY3B0S1doWllMRWFFN1ZRZ0E?oc=5"},{"title":"코스피 상승폭 축소에 국고채 금리 장기물은 하락(종합) - 연합뉴스","source":"연합뉴스","pubDate":"Mon, 14 Dec 2026 08:02:33 GMT","link":"https://news.google.com/rss/articles/CBMiW0FVX3lxTE9BNUJJY1RFc0IyVG03eUdIMnJfOTVqcFZXUnJYeXk0NlpHUEItUEVaYS1IaDB3bGNMRFpWVzZEbzF3OVl5UlJYYnZPLVc1dE15YWpRRnV1R1kyelE?oc=5"},{"title":"국고채 금리 일제히 상승…3년물 장중 연 3.549% - 매일경제 마켓","source":"매일경제 마켓","pubDate":"Fri, 18 Dec 2026 02:42:30 GMT","link":"https://news.google.com/rss/articles/CBMiUkFVX3lxTE5ud183V3ZGell4eHRaSlB1ZmRYeUwxQXlud3JZTVZJQ0RqN0JkTVJ1aUFuc000X0E3WWItekFadGZVWi1jUVNrc0FrMURrTWNfZ0E?oc=5"},{"title":"AI 자금조달 불안에 국고채 금리 일제히 하락…장기채 강세 - 산경투데이","source":"산경투데이","pubDate":"Fri, 11 Dec 2026 08:20:10 GMT","link":"https://news.google.com/rss/articles/CBMicEFVX3lxTE1IdWw3cU5peUczeHJuTkMyYVFRM3BmQ0R0MW1wZlpJeGpmcjU1TXhHREVmUkZhSXdIbzFvNkJ0ZWpmd3RZNnMxTVVfTGUzcFdNUTNEeTZYZ1ZyR3NxblFmZ3hRcFlNOVVUeWVtWjVPNjHSAXRBVV95cUxPOVFqNDNMNjRMTTJoTERuN2lnR3dGNERTM3lXc2dMVXpNT18xWThYMnlYTHhpZlFrZ0p5c2JpMjJuSm51V1FiVl91dUxQd0JtSGQwQjBkSjRmOTY0RGQzX2R1TjVYN2FUclZSYW5uQVRCeV9sQw?oc=5"}],"fx_commodities":[{"title":"원달러 환율 1344.8원 마감…WTI 4.05%↑, 국제 금 2.63%↑ - 중기이코노미","source":"중기이코노미","pubDate":"Fri, 18 Dec 2026 01:03:11 GMT","link":"https://news.google.com/rss/articles/CBMiakFVX3lxTE91SkdxLVpZWUQxVXVfOWM5RnFOUUtXMDRmUVVMamQzQ3VhLUk1TmFBckVnYVRvcWxwX1ZkZXJ3ZFQ5My1FYlRFMVIxQjdDdmg0M201YWlDbFRzeDZNMFI4bThudzZLUWtCNGc?oc=5"},{"title":"국제유가 4개월 만에 최저…WTI 배럴당 76달러로 떨어져 - 부산일보","source":"부산일보","pubDate":"Wed, 16 Dec 2026 00:03:47 GMT","link":"https://news.google.com/rss/articles/CBMieEFVX3lxTFBjbFB3bDhBc3FZcGxLUU9BeHZhT25FLVJCZUlic1YxZmRHekdVcDVrT2dFcmJIdlNhRVpqRm5IYkg1bzJ4R1ljaE1HYVRIcXd1X0RBOWVwekJZLXVUYUxUUzZ2eDdlTF83NlllWmM3NHB1dEtZZWhZTg?oc=5"},{"title":"[서학개미 생존공식] 원·달러 1,350원 아래로…엔저·강달러 경계는 여전 - 코인리더스","source":"코인리더스","pubDate":"Thu, 17 Dec 2026 05:47:53 GMT","link":"https://news.google.com/rss/articles/CBMiSkFVX3lxTFB1MU5KRHFzbUE0NnJXU25DMzJ0V2lmMVRTTUF2NTlkWmlmVXdwQTlDb1gtQXl1UDZHcjNBUnlKQV91V3ZBVnExUXBn?oc=5"},{"title":"국제유가 20% 급락에도 엇갈린 LCC 주가…11월 급등, 6월엔 하락 - 이투데이","source":"이투데이","pubDate":"Thu, 17 Dec 2026 08:19:00 GMT","link":"https://news.google.com/rss/articles/CBMiVEFVX3lxTE13T2tVd0NNU2hZWEctSDJuSXU1Wno5b1pkNksxeVplMi1mTEhqMFRqb0duTVhlT3lXc1hHbVFEeldOWFVxSWRZYzM1R0I2dEVGX0tCeA?oc=5"},{"title":"WTI 76달러·브렌트유 83달러…국제유가 8월 초 이후 최저 - news.sbs.co.kr","source":"news.sbs.co.kr","pubDate":"Tue, 15 Dec 2026 21:44:00 GMT","link":"https://news.google.com/rss/articles/CBMiZkFVX3lxTE1zdlgyb0UtdzN4cC1TbTh0NURKRXZueER0UGVnaXY2azlFY0EzcnFKaW9iZDE1VjQ3Z2t0b3A4U3dDSlF6aTJleWVOa2ZSaGgxbFVMS3FsYlZoMFdrTTNfc0JUMmo3UQ?oc=5"},{"title":"[오늘의 경제뉴스] 국제 금값 13% 내릴 때 국내 24% 하락…왜? - 뉴스버스","source":"뉴스버스","pubDate":"Sun, 13 Dec 2026 22:20:53 GMT","link":"https://news.google.com/rss/articles/CBMiakFVX3lxTE5HT2k5djJ5ZThiOFdjeXdtVW9KRmgxSmQ2MzJJQmc1dGhzc29LaE1XZDJKRXRTWUVSZTFsOGtVMmZyREhBd1I2X25JZUJIN2RzbUpKY2xLaTdyZzVnb1pfejFWUndLTV82UlHSAW5BVV95cUxNQUw5b3k1RU9Nc2RuYUNDTGh4SU5MSlhIUUUwN1lQZXRkVXlYR3FhTzJadjJWMHN5SjFxNHpESHdabVhhcU9nS2ZyNDZ0UENLeWVFVnlHSDlJc0R3R0J0OFZxT3l3blFaQzZNVGx0QQ?oc=5"},{"title":"WTI 유가 전망 — 80달러와 100달러가 가르는 2026년 4분기 - Mitrade","source":"Mitrade","pubDate":"Wed, 16 Dec 2026 08:00:00 GMT","link":"https://news.google.com/rss/articles/CBMijgFBVV95cUxOVFp1NlhIbXFFdWtFZVNHeUFNdHExVEo5RFhNa3d2bk1ERkN1RjBmdGQ5SlQ3QTBmblRVcTNKNjlpMU1abE5sa0hlMXl0RnhYT2RldU54Zl9xTWh1M1NPN2g4X09yUDB2OW5wRmRyeDNsZzM0eVo5TlhiSjk3MFlDdHdPa2x0VDY3X1hhQjhR?oc=5"},{"title":"\"원·달러 환율 1250원이 적정…막대한 경상흑자가 떠받칠 것\" - 블루밍비트","source":"블루밍비트","pubDate":"Thu, 17 Dec 2026 09:23:20 GMT","link":"https://news.google.com/rss/articles/CBMiUEFVX3lxTE93ZlVDVm9DdWNTVU52Wk5MMWRvd1pJZG5SNUVEc3FrS19mQjk5YTBzbGxTU29kUC12UDBWNDJ4OHRNaEJUU0FZZWI4R255WTNG?oc=5"}],"realestate":[{"title":"민간통계서도 꺾였다…KB부동산 \"서울 집값 97주 만에 하락 전환\" - 연합인포맥스","source":"연합인포맥스","pubDate":"Thu, 17 Dec 2026 06:19:37 GMT","link":"https://news.google.com/rss/articles/CBMicEFVX3lxTFBVSXdhQTBvNjBGUndielRpZ0I1TkkzVEd6OGhzdUYxTl9aM3pyTUJ1TUExLTRIYzZna3psWWdaVGhXTW9JdEtNbkFmVmJuZXhDdlVjNUJGUHBsUHZEcU5lX2RZZlkza3d6XzZVN1BXU2w?oc=5"},{"title":"[이슈체크] 서울 집값 하락 가속…질서 있는 안정 가능할까 - 조세금융신문","source":"조세금융신문","pubDate":"Thu, 17 Dec 2026 05:02:42 GMT","link":"https://news.google.com/rss/articles/CBMiY0FVX3lxTE9EbUR1NDVTNGhCcTMxZFRQYUJRQ01MZU5DTUV5VlplU1A2UFBGeHZtOExaWkFJOF9Wd3gySTNsTXFGaS15c3JqX2hYTkRHdFY1NjNjWm9BSTVCcFRFRld5RW5GYw?oc=5"},{"title":"[N2 포커스] 2년 달린 서울 집값 '숨 고르기'…\"추세 하락 근거는 미약\" - 뉴스투데이","source":"뉴스투데이","pubDate":"Fri, 11 Dec 2026 08:00:00 GMT","link":"https://news.google.com/rss/articles/CBMiXkFVX3lxTE9ZcFcyckdkSzJscUJmWFFHRWdqdXI1aWlRSms0cVRCMUtGYjlmUmhING44RUlITk5rVXNBcmFYNVVUOXlyT0xJaFhJcXBmVk5Semt1MVhnYkY0QmJjWEE?oc=5"},{"title":"꺾인 매수심리에 집값도 휘청…서울 매수우위지수 44.4 ‘연중 최저’ [코주부] - 서울경제","source":"서울경제","pubDate":"Fri, 11 Dec 2026 22:40:00 GMT","link":"https://news.google.com/rss/articles/CBMiUkFVX3lxTE52YW5adk1VSFV4OEZrVmtRd3BqVDJ2Z3RBNThJSS1VaWw0MWRlMDhCTWVrSmVRbXp3M2lkZ0ZpRmgzX3N4LUMyOFJ3dWxndFZCVEHSAVNBVV95cUxPOUR2Ry1aRjdUbXpyMmhRcUZKUldaM0ZROWlwVnhicUFFUVBnUTNsYXJNZEtvd0RqS0F2SzBETXNyVzJSaGNuOTF0akN3NVZxdlJhRQ?oc=5"},{"title":"\"서울 집값 뭘 믿어야 해?\"…여긴 \"하락\" 저긴 \"상승\" 통계 엇박자 - 머니투데이","source":"머니투데이","pubDate":"Sun, 13 Dec 2026 18:37:00 GMT","link":"https://news.google.com/rss/articles/CBMiakFVX3lxTFAzbXkwb05yN29wM3BTWmpOeXRFeEhwUnE1ZFFXZzVzanJjOEdudXBOWGhTa3pualhoOUVUT3A5RFNiMkFzSHJvaUotcnp2cjF0b3BId2NSVjFMNVRjSW4zSUxza3oyQ2JKVmfSAW9BVV95cUxNcVViZ2xfbGNrUjVCUncxNFhjbExuQktqYnItMmlhMGhuUkpBOVpfMG5tX0ZhVXZGTk5HNk1KaU9yQy1lLTM2NWNUYlF3YWtWclJUSmtnalBRTzdndnVtb2dKZ1FvUldQdFpDdWlKLWs?oc=5"},{"title":"서울 아파트 매매가 97주 만에 하락 전환…매수우위지수 4주째 내리막 - 공감신문","source":"공감신문","pubDate":"Thu, 17 Dec 2026 08:14:39 GMT","link":"https://news.google.com/rss/articles/CBMiaEFVX3lxTE1nOFdQcHJOeE5sb1VTQmd4YksxV3A3OGw1dEZDbVUyWjFqVVY0UWJkX0JvZDR3T3BjaVJ5X2lGQ2FIbGNYaW1PMkhJd0lIZGVpbFNNTzcwMi1WTHQ3bzQ0VUhBN0dWeWZj?oc=5"},{"title":"“집값 오른다더니 이젠 팔겠다는 사람만”…서울 아파트 시장에 무슨 일이 - 핀포인트뉴스","source":"핀포인트뉴스","pubDate":"Sun, 13 Dec 2026 02:48:47 GMT","link":"https://news.google.com/rss/articles/CBMic0FVX3lxTFA4Vmd1RFVDaVVSMFpMV081MU1kYjhMQzgzTWdHcXZIRTlWWDd6amNodlZPdUZZZVhBWjhjMDBiSGJWZUpmUjRfQlBiLW5JWF94UHh2UnNiTHRCcW5ZUXFGNW0xX2FrTmhuYlNYMFRYUHlSUWvSAXdBVV95cUxPUFQwU0o5em1RUGhZdlZpSWgyMEhxSjhPenYwdGRjSXdWX3NPSDcxMjdwdjA2bWpMRHhERkpjU1gxanotWFcxaWJHdHY4ZU1KbnNHX2JnWmJkS1JtcHc2S0F5M0JyYjZJMkZ3T1FWN1RXQ28xdXlDWQ?oc=5"},{"title":"서울 아파트값 2주 연속 하락, 전세가는 96주째 상승 - kmjournal","source":"kmjournal","pubDate":"Wed, 16 Dec 2026 01:18:47 GMT","link":"https://news.google.com/rss/articles/CBMia0FVX3lxTE9xVVRQcWJkVktsbERZalBEdzFuQUpFTTV4SDFWOVEzV21kQU1mbXFlSFpvdjhEVkNKT2Fqb3lNNWdOVUdmTXR3QmhNZV9NWGZtVE1UM0NQSnVTdmhMZlBwSlZMNXBsWEtJVkFB?oc=5"}],"finance_industry":[{"title":"[현장] 인터넷은행 10년, AI 디지털뱅크로 전환…규제체계 손질 목소리 - 투데이신문","source":"투데이신문","pubDate":"Tue, 15 Dec 2026 06:32:42 GMT","link":"https://news.google.com/rss/articles/CBMia0FVX3lxTFB3WURSRGRFZGc3TXBGWUh2Q0xWN21pWlg4aUQ1R2tNM1dRb25wS09vdm5PTi0yQXNncGRfZ2VYODB1U24zM2gwZ2VXWXZJVTVVWE1wQWczd25STjdubzVnWk5IWEd2QUVCMjlr0gFvQVVfeXFMTmZ3SUFFcXduT01JcHJBRVhjTDRNU0c4eEhrazVBMGhMZnlrZnJxSDVIaHNrSWZUTG1MSVMxNkpKSmZSaVJhZmFvRHdGOFJIOTJ1cS1YVlVQbzF0amNlOGEwcXhLdHhMdG5faFFWNVRr?oc=5"},{"title":"보험사 위험관리 공시 확대… “시장 감시 기능 높인다” - 한국보험신문","source":"한국보험신문","pubDate":"Sun, 13 Dec 2026 15:00:00 GMT","link":"https://news.google.com/rss/articles/CBMia0FVX3lxTFA4TElmWHc1ZElQNzkyYUlTMHYxZDlIQXpHWXR0QmQ2b3MxSjVYWDFyZEQ2N3ZNSFl6eGE1SWJ4NnFUT2lHcXdqVTBGejFCbW5zckdoY284V1llQlhCRDhYbkRsUXozZlFwam5v0gFvQVVfeXFMTVczSFFmM3VPSV9tZGlPMG1nbDlYMGFXYXZnaTFDalJ2Ul9SZmwtcDNRdVoydXZfS1pKMWw3Vm1pOVhNdHVCZVBETHhwekZjb1BmWUMzTTJPTjF1WTdzM3NiWXFYSWdTTU94X1lvVnpj?oc=5"},{"title":"금융위, 저축은행 레버리지 상품 투자 규제 강화 - 서울경제TV","source":"서울경제TV","pubDate":"Wed, 16 Dec 2026 00:12:38 GMT","link":"https://news.google.com/rss/articles/CBMiZEFVX3lxTE1CbkNubm15OGg5WDJoVkJsVktWck5TdVVfUnRkWUVSSEI4aVY3Zk1aanRaVW93TGpoU01oWWJmczFzclVKT2tqR1NKWXQwLUxqbFJZZWdUVkp0Z1hwYW9PMFpEMGE?oc=5"},{"title":"저축은행 규제 두 갈래 손질…지역대출 문턱 낮추고 레버리지 위험 더 본다 - 조세일보","source":"조세일보","pubDate":"Tue, 15 Dec 2026 21:30:00 GMT","link":"https://news.google.com/rss/articles/CBMidEFVX3lxTFBSamtmTjhUYnlTV1ZaRUdueU9VZzkxZjFDLS1CTFJ5RThHWGVNUjgyYmJKeXYyRzNybHFqc0s4dnhoaHpuLVlhbEQ4cjlFZk1sYmhhdDA0RFRMQ0NQbkpVeFVzQklEWmp2OXU1VUVqN1N2cElD?oc=5"},{"title":"증권사 유동성 관리 강화 위한 '금융투자업규정' 개정안 의결 - Daily NTN","source":"Daily NTN","pubDate":"Thu, 17 Dec 2026 00:44:09 GMT","link":"https://news.google.com/rss/articles/CBMiakFVX3lxTE80SGR5eHZXdWFvanplb2tPQkczT0pBV3I2S2xYSkNiM3VNbE1VbnZ2MHFJM1hLOGtEc1F4azVaRG52dmJZYm1CNThzUDhYN1VxMlVvRkNnNWg5enowYllTbEZIcWoxNTE0NHc?oc=5"},{"title":"[손보 결산] '이익의 질' 키우고 '자본 규제' 직면한 시험대 - www.ebn.co.kr","source":"www.ebn.co.kr","pubDate":"Thu, 17 Dec 2026 06:01:02 GMT","link":"https://news.google.com/rss/articles/CBMiaEFVX3lxTFB5SnVWWkNUNno0dFkyRGktdnBoRGRIb3dBSTNldFBIMy1tRmdrRzlDR2FwX01pWEF5aXdLVlVEQkZZNldhNmJyZW1MbDNBS2JRdjhnY09KZVRSR2JYR284ZjE4Z0FYdjdm?oc=5"},{"title":"저축은행 대출·투자 규제 완화…법인 대출 한도 최대 150억원 - 이투데이","source":"이투데이","pubDate":"Tue, 15 Dec 2026 21:00:00 GMT","link":"https://news.google.com/rss/articles/CBMiVEFVX3lxTFBjSTV4T0tVYlU3OEJpTUJCX2NCT2lQQUV6R0c4UmlDZ0lBSW02LU5EUk5FeXM2RFFqYnZiWDJjV0FkSXp0azZBTWxmLXlHa3dhak10dg?oc=5"},{"title":"대형 저축은행 주식한도 2배, 자본규제는 빠졌다 - 세이프머니","source":"세이프머니","pubDate":"Thu, 17 Dec 2026 02:25:23 GMT","link":"https://news.google.com/rss/articles/CBMibkFVX3lxTE0yeW9BTG12czViUGRfZ2NpOWIwa01qb0J4b0J1U01XLXNXSGVselpnMm4wQy1sU2NWcWx5elIzX1JYLWp6ZWZlcV9xcUxEQW5PVEJaRE54cmxJSjFWNnQtdTMwR0NjWXJmMmtWRDR3?oc=5"}]}}}];
+
+const esc = (s) => String(s ?? "")
+  .replace(/&/g, "&amp;")
+  .replace(/</g, "&lt;")
+  .replace(/>/g, "&gt;")
+  .replace(/"/g, "&quot;");
+
+const fmtNum = (val, dec = 2) => {
+  if (val == null || Number.isNaN(Number(val))) return "—";
+  return Number(val).toLocaleString("en-US", {
+    minimumFractionDigits: dec,
+    maximumFractionDigits: dec,
+  });
+};
+
+const fmtFlow = (val) => {
+  if (val == null || Number.isNaN(Number(val))) return "—";
+  const n = Math.round(Number(val));
+  return (n > 0 ? "+" : "") + n.toLocaleString("en-US");
+};
+
+const fmtChange = (row) => {
+  const v = row.weeklyChange;
+  if (v == null || Number.isNaN(Number(v))) return { text: "—", cls: "flat" };
+  const n = Number(v);
+  const cls = n > 0 ? "up" : n < 0 ? "down" : "flat";
+  const sign = n > 0 ? "+" : "";
+  if (row.changeType === "pct") return { text: sign + n.toFixed(2) + "%", cls };
+  if (row.changeType === "bp") return { text: sign + n.toFixed(1) + "bp", cls };
+  if (row.changeType === "diff") return { text: sign + n.toFixed(row.decimals) + (row.unit || ""), cls };
+  if (row.changeType === "sum") return { text: sign + Math.round(n).toLocaleString("en-US"), cls };
+  return { text: sign + n, cls };
+};
+
+const calcRePct = (recent, base) => {
+  if (recent == null || base == null || base === 0) return { text: "—", cls: "flat" };
+  const pct = ((recent / base) - 1) * 100;
+  const cls = pct > 0 ? "up" : pct < 0 ? "down" : "flat";
+  return { text: (pct > 0 ? "+" : "") + pct.toFixed(2) + "%", cls };
+};
+
+function renderSparkline(row, cols) {
+  const pts = cols.map((c) => row.values?.[c.date]).filter((v) => v != null && !Number.isNaN(Number(v)));
+  if (pts.length < 2) return "";
+  const min = Math.min(...pts);
+  const max = Math.max(...pts);
+  const span = max - min || 1;
+  const w = 56, h = 22, pad = 2;
+  const coords = pts.map((v, i) => {
+    const x = pad + (i / (pts.length - 1)) * (w - pad * 2);
+    const y = h - pad - ((v - min) / span) * (h - pad * 2);
+    return x.toFixed(1) + "," + y.toFixed(1);
+  }).join(" ");
+  const chg = row.weeklyChange ?? 0;
+  const stroke = chg > 0 ? "var(--up)" : chg < 0 ? "var(--down)" : "var(--flat)";
+  return `<svg class="spark" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline fill="none" stroke="${stroke}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" points="${coords}" /></svg>`;
+}
+
+function renderNewsAccordion(items, label) {
+  if (!items || items.length === 0) return "";
+  const lis = items.slice(0, 6).map((it) => {
+    const cleanTitle = (it.title || "").replace(/\s+-\s+[^-]+$/, "");
+    return `<li><a href="${esc(it.link)}" target="_blank" rel="noopener noreferrer">${esc(cleanTitle)}</a><span class="news-src">${esc(it.source || "")}</span></li>`;
+  }).join("");
+  return `
+    <details class="news-details">
+      <summary>📰 ${esc(label)} 관련 기사 원문 보기 (${Math.min(items.length, 6)}건)</summary>
+      <ul class="news-list">${lis}</ul>
+    </details>
+  `;
+}
+
+function renderTimeSeriesCard(section, meta, commentText, metricComments, newsItems, anchorId) {
+  const cols = meta.columns;
+  const prevMonthCols = cols.filter((c) => c.kind === "prevMonth");
+  const curMonthCols = cols.filter((c) => c.kind !== "prevMonth");
+  const changeHeader = section.id === "flows" ? "주간 누적" : "주간변동";
+
+  const rowsHtml = section.rows.map((row) => {
+    const chg = fmtChange(row);
+    const tds = cols.map((c) => {
+      const val = row.values?.[c.date];
+      const kindCls = c.kind === "prevMonth" ? " is-prev-month" : c.kind === "anchor" ? " is-anchor" : "";
+      if (section.id === "flows") {
+        const fCls = val > 0 ? " up" : val < 0 ? " down" : " flat";
+        return `<td class="num${kindCls}${val != null ? fCls : ""}">${fmtFlow(val)}</td>`;
+      }
+      return `<td class="num${kindCls}">${fmtNum(val, row.decimals)}</td>`;
+    }).join("");
+    const srcHtml = row.source ? `<span class="metric-src">${esc(row.source)}</span>` : "";
+    const reason = metricComments?.[row.key] || "—";
+    return `<tr><td class="sticky-col">${esc(row.label)}${srcHtml}</td>${tds}<td class="num chg ${chg.cls}">${chg.text}</td><td class="reason-col">${esc(reason)}</td></tr>`;
+  }).join("");
+
+  const commentHtml = commentText
+    ? `<div class="comment-box"><div class="comment-label">Weekly Summary</div>${esc(commentText).replace(/\n/g, "<br>")}</div>`
+    : "";
+
+  const prevMonthTh = prevMonthCols.length > 0
+    ? `<th colspan="${prevMonthCols.length}" class="hdr-prev-month">${esc(meta.prevMonthLabel || "전월말")}</th>`
+    : "";
+
+  const mobileReasonsHtml = section.rows.map((row) => {
+    const chg = fmtChange(row);
+    const reason = metricComments?.[row.key] || "—";
+    return `
+      <div class="mobile-reason-item">
+        <div class="mobile-reason-head">
+          <span class="mobile-reason-name">${esc(row.label)}</span>
+          <span class="badge ${chg.cls}">${chg.text}</span>
+        </div>
+        <div class="mobile-reason-text">${esc(reason)}</div>
+      </div>
+    `;
+  }).join("");
+
+  return `
+    <section class="card" id="${anchorId}">
+      <div class="sec-head">
+        <span class="sec-num">${esc(section.number)}</span>
+        <span class="sec-title">${esc(section.title)}</span>
+        <span class="sec-unit">${esc(section.unitNote)}</span>
+      </div>
+      <div class="scroll-hint">← 표를 좌우로 밀어 일별 추이를 확인하세요 (변동 사유는 표 아래) →</div>
+      <div class="table-wrap">
+        <table class="ts-table">
+          <thead>
+            <tr>
+              <th rowspan="2" class="sticky-col">${esc(meta.weekLabel)}</th>
+              ${prevMonthTh}
+              <th colspan="${curMonthCols.length}">${esc(meta.monthLabel)}</th>
+              <th rowspan="2">${changeHeader}</th>
+              <th rowspan="2" class="reason-th">변동 사유 (코멘트)</th>
+            </tr>
+            <tr class="hdr-sub">
+              ${cols.map((c) => {
+                const thCls = c.kind === "prevMonth" ? "is-prev-month" : c.kind === "anchor" ? "is-anchor" : "";
+                return `<th class="${thCls}">${esc(c.dayLabel)}<br><span class="wk">${esc(c.weekday)}</span></th>`;
+              }).join("")}
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      </div>
+      <div class="mobile-reasons">
+        <div class="mobile-reasons-title">📌 ${esc(section.title)} 변동 사유</div>
+        ${mobileReasonsHtml}
+      </div>
+      ${commentHtml}
+      ${renderNewsAccordion(newsItems, section.title)}
+    </section>
+  `;
+}
+
+function renderReport(data) {
+  const { meta, sections, macro, realestate, schedule, metricComments, comments, newsContext } = data;
+  document.getElementById("reportTitle").textContent = (meta.reportTitle || "WEEKLY FINANCIAL BRIEF") + " · v3";
+  document.getElementById("reportMeta").textContent =
+    `${meta.year}년 ${meta.monthLabel} ${meta.weekLabel} · 기준일 ${meta.targetDate} · 주간비교 ${meta.prevFriday} 대비`;
+
+  const allRows = sections.flatMap((s) => s.rows);
+  const findRow = (key) => allRows.find((r) => r.key === key);
+  const kpiKeys = ["kospi", "sp500", "kr_10y", "us_10y", "usdkrw", "wti"];
+  const kpiHtml = kpiKeys.map((k) => {
+    const r = findRow(k);
+    if (!r) return "";
+    const chg = fmtChange(r);
+    const valStr = r.latestVal != null ? fmtNum(r.latestVal, r.decimals) + (r.changeType === "bp" ? "%" : "") : "—";
+    const dtShort = r.latestDate ? r.latestDate.slice(5) : "";
+    return `
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">${esc(r.label)}</span>
+          <span class="kpi-date">${esc(dtShort)}</span>
+        </div>
+        <div class="kpi-val">${valStr}</div>
+        <div class="kpi-bottom">
+          <span class="badge ${chg.cls}">${chg.text}</span>
+          ${renderSparkline(r, meta.columns)}
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  const eqSec = sections.find((s) => s.id === "equities");
+  const flowSec = sections.find((s) => s.id === "flows");
+  const bondSec = sections.find((s) => s.id === "bonds");
+  const fxSec = sections.find((s) => s.id === "fx_commodities");
+  const cats = newsContext?.categories || {};
+
+  const fmtRate = (v) => (v == null ? "—" : Number(v).toFixed(2) + "%");
+  const fmtCpi = (o) => (o?.value == null ? "—" : Number(o.value).toFixed(1) + "%" + (o.period ? ` (${o.period})` : ""));
+  const fmtBp = (v) => (v == null ? "—" : (Number(v) > 0 ? "+" : "") + Number(v).toFixed(1));
+
+  const reLatest = realestate?.latest?.index;
+  const re1w = calcRePct(reLatest, realestate?.prev1w?.index);
+  const re4w = calcRePct(reLatest, realestate?.prev4w?.index);
+  const reYr = calcRePct(reLatest, realestate?.prevYearEnd?.index);
+
+  const reWeeklyHtml = (realestate?.weeklyIndicators || []).length > 0
+    ? `
+      <div class="table-wrap" style="margin-top:10px">
+        <table class="simple-table">
+          <thead><tr><th>주요 지표</th><th>최신 수치</th><th>출처</th><th>변동 사유 / 코멘트</th></tr></thead>
+          <tbody>
+            ${realestate.weeklyIndicators.map((it) => `
+              <tr>
+                <td class="lbl">${esc(it.label)}</td>
+                <td class="c"><strong>${esc(it.value)}</strong></td>
+                <td style="font-size:11.5px;color:var(--text-muted)">${esc(it.source)}</td>
+                <td style="font-size:12px">${esc(it.comment)}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+    `
+    : "";
+
+  document.getElementById("app").innerHTML = `
+    <section id="kpi" class="kpi-grid">${kpiHtml}</section>
+
+    ${eqSec ? renderTimeSeriesCard(eqSec, meta, "", metricComments, null, "sec-equities") : ""}
+    ${flowSec ? renderTimeSeriesCard(flowSec, meta, comments?.equities || "", metricComments, cats.equities, "sec-flows") : ""}
+    ${bondSec ? renderTimeSeriesCard(bondSec, meta, comments?.bonds || "", metricComments, cats.bonds, "sec-bonds") : ""}
+    ${fxSec ? renderTimeSeriesCard(fxSec, meta, comments?.fx_commodities || "", metricComments, cats.fx_commodities, "sec-fx") : ""}
+
+    <div class="grid-2" id="sec-macro">
+      <section class="card">
+        <div class="sec-head">
+          <span class="sec-num">04</span>
+          <span class="sec-title">거시경제</span>
+          <span class="sec-unit">최신 발표치 · 출처 명시</span>
+        </div>
+        <div class="table-wrap">
+          <table class="simple-table">
+            <thead><tr><th>구분</th><th>한국</th><th>미국</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="lbl">기준금리<span class="metric-src">한은 / FRED (DFEDTARU)</span></td>
+                <td class="c">${fmtRate(macro?.kr_base_rate?.value)}</td>
+                <td class="c">${fmtRate(macro?.us_base_rate?.value)}</td>
+              </tr>
+              <tr>
+                <td class="lbl">CPI YoY<span class="metric-src">통계청 / FRED (CPIAUCSL)</span></td>
+                <td class="c">${fmtCpi(macro?.kr_cpi_yoy)}</td>
+                <td class="c">${fmtCpi(macro?.us_cpi_yoy)}</td>
+              </tr>
+              <tr><td class="lbl">직전 변경(bp)</td><td class="c">${fmtBp(macro?.kr_base_rate?.change_bp)}</td><td class="c">${fmtBp(macro?.us_base_rate?.change_bp)}</td></tr>
+              <tr><td class="lbl">적용일</td><td class="c">${esc(macro?.kr_base_rate?.effective_date || "—")}</td><td class="c">${esc(macro?.us_base_rate?.effective_date || "—")}</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note">미국 기준금리는 연방기금 목표범위 상단(FRED DFEDTARU)</div>
+      </section>
+
+      <section class="card">
+        <div class="sec-head">
+          <span class="sec-num">05</span>
+          <span class="sec-title">서울 부동산시장</span>
+          <span class="sec-unit">한국부동산원 R-ONE · KB부동산</span>
+        </div>
+        <div class="table-wrap">
+          <table class="simple-table">
+            <thead><tr><th>구분 (R-ONE 매매지수)</th><th>최근</th><th>1주 전</th><th>4주 전</th><th>전년 말</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="lbl">매매지수<span class="metric-src">한국부동산원 R-ONE</span></td>
+                <td class="r">${fmtNum(realestate?.latest?.index, 2)}</td>
+                <td class="r">${fmtNum(realestate?.prev1w?.index, 2)}</td>
+                <td class="r">${fmtNum(realestate?.prev4w?.index, 2)}</td>
+                <td class="r">${fmtNum(realestate?.prevYearEnd?.index, 2)}</td>
+              </tr>
+              <tr>
+                <td class="lbl">기준일</td>
+                <td class="c">${esc(realestate?.latest?.date || "—")}</td>
+                <td class="c">${esc(realestate?.prev1w?.date || "—")}</td>
+                <td class="c">${esc(realestate?.prev4w?.date || "—")}</td>
+                <td class="c">${esc(realestate?.prevYearEnd?.date || "—")}</td>
+              </tr>
+              <tr>
+                <td class="lbl">기간 변동률</td>
+                <td class="c">—</td>
+                <td class="r ${re1w.cls}"><strong>${re1w.text}</strong></td>
+                <td class="r ${re4w.cls}"><strong>${re4w.text}</strong></td>
+                <td class="r ${reYr.cls}"><strong>${reYr.text}</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        ${reWeeklyHtml}
+        <div class="note">산출 기준: (최근 지수 ÷ 비교 시점 지수 − 1) × 100 · 매주 목요일 공표</div>
+        ${renderNewsAccordion(cats.realestate, "서울 부동산")}
+      </section>
+    </div>
+
+    <section class="card" id="sec-schedule">
+      <div class="sec-head">
+        <span class="sec-num">06</span>
+        <span class="sec-title">주요 경제일정</span>
+        <span class="sec-unit">한국시간(KST) 기준</span>
+      </div>
+      <div class="table-wrap">
+        <table class="simple-table">
+          <thead><tr><th style="width:18%">국가</th><th style="width:26%">발표일시</th><th>주요 일정</th></tr></thead>
+          <tbody>
+            ${(schedule || []).map((s) => `<tr><td class="c"><strong>${esc(s.country)}</strong></td><td class="c">${esc(s.datetime || "—")}</td><td>${esc(s.event)}</td></tr>`).join("")}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" id="sec-finance">
+      <div class="sec-head">
+        <span class="sec-num">07</span>
+        <span class="sec-title">금융업 주요 동향</span>
+        <span class="sec-unit">주간 핵심 이슈</span>
+      </div>
+      <div class="comment-box" style="margin-top:0">
+        ${esc(comments?.finance_industry || "특이사항 없음").replace(/\n/g, "<br>")}
+      </div>
+      ${renderNewsAccordion(cats.finance_industry, "금융업·규제")}
+    </section>
+  `;
+
+  renderPrintSummary(data);
+}
+
+function renderPrintSummary(data) {
+  const { meta, sections, macro, realestate, schedule, metricComments, comments } = data;
+  const eqRows = sections.find((s) => s.id === "equities")?.rows || [];
+  const flowRows = sections.find((s) => s.id === "flows")?.rows || [];
+  const bondRows = sections.find((s) => s.id === "bonds")?.rows || [];
+  const fxRows = sections.find((s) => s.id === "fx_commodities")?.rows || [];
+
+  const prevMonthDate = meta.prevMonthEnd;
+  const prevWeekDate = meta.prevFriday;
+  const prevMonthShort = meta.prevMonthLabel || "전월말";
+  const prevWeekShort = prevWeekDate ? prevWeekDate.slice(5) : "전주말";
+
+  const groups = [
+    { cat: "주식", rows: eqRows },
+    { cat: "채권", rows: bondRows },
+    { cat: "환율·원자재", rows: fxRows },
+  ];
+
+  const tableRowsHtml = groups.map((g) => {
+    return g.rows.map((r, idx) => {
+      const chg = fmtChange(r);
+      const pCls = chg.cls === "up" ? "p-up" : chg.cls === "down" ? "p-down" : "p-flat";
+      const pmVal = prevMonthDate ? r.values?.[prevMonthDate] : null;
+      const pwVal = prevWeekDate ? r.values?.[prevWeekDate] : null;
+      const curVal = r.latestVal;
+      const catCell = idx === 0 ? `<td class="cat" rowspan="${g.rows.length}">${esc(g.cat)}</td>` : "";
+      const rsn = metricComments?.[r.key] || "—";
+      return `
+        <tr>
+          ${catCell}
+          <td class="nm">${esc(r.label)}<small>${esc(r.source || "")}</small></td>
+          <td class="num">${fmtNum(pmVal, r.decimals)}</td>
+          <td class="num">${fmtNum(pwVal, r.decimals)}</td>
+          <td class="num"><strong>${fmtNum(curVal, r.decimals)}</strong></td>
+          <td class="chg ${pCls}">${chg.text}</td>
+          <td class="rsn">${esc(rsn)}</td>
+        </tr>
+      `;
+    }).join("");
+  }).join("");
+
+  const flowBarHtml = flowRows.map((r) => {
+    const chg = fmtChange(r);
+    const pCls = chg.cls === "up" ? "p-up" : chg.cls === "down" ? "p-down" : "p-flat";
+    return `<span><strong>${esc(r.label)}</strong> <span class="${pCls}">${chg.text}억</span></span>`;
+  }).join("");
+
+  const fmtRate = (v) => (v == null ? "—" : Number(v).toFixed(2) + "%");
+  const fmtCpi = (o) => (o?.value == null ? "—" : Number(o.value).toFixed(1) + "%" + (o.period ? `(${o.period})` : ""));
+
+  const reList = (realestate?.weeklyIndicators || []).map((it) =>
+    `<li><strong>${esc(it.label)}</strong> ${esc(it.value)} — ${esc(it.comment)} <span style="color:#64748B">(${esc(it.source)})</span></li>`
+  ).join("");
+
+  const schedList = (schedule || []).map((s) =>
+    `<li><strong>[${esc(s.country)} ${esc(s.datetime || "")}]</strong> ${esc(s.event)}</li>`
+  ).join("");
+
+  const finLines = (comments?.finance_industry || "특이사항 없음")
+    .split("\n")
+    .filter((l) => l.trim())
+    .map((l) => `<li>${esc(l.replace(/^[•\-\s]+/, ""))}</li>`)
+    .join("");
+
+  document.getElementById("print-summary").innerHTML = `
+    <div class="p-banner">
+      <div>
+        <div class="p-eyebrow">WEEKLY ECONOMIC &amp; MARKET MONITOR · EXECUTIVE 1-PAGE SUMMARY</div>
+        <h1>${esc(meta.reportTitle || "WEEKLY FINANCIAL BRIEF")} · v3</h1>
+      </div>
+      <div class="p-meta">
+        <strong>${esc(meta.year)}년 ${esc(meta.monthLabel)} ${esc(meta.weekLabel)}</strong><br/>
+        기준일: ${esc(meta.targetDate)} · 주간비교: ${esc(prevWeekDate)} 대비
+      </div>
+    </div>
+
+    <div class="p-sec-title">01 핵심 금융시장 지표 요약 <span class="u">전월말(${esc(prevMonthShort)}) · 전주말(${esc(prevWeekShort)}) · 금주 최신값 · 주간변동 및 주요 변동 요인</span></div>
+    <table class="p-table">
+      <thead>
+        <tr>
+          <th>구분</th>
+          <th>지표 (출처)</th>
+          <th>${esc(prevMonthShort)}</th>
+          <th>전주말</th>
+          <th>금주말</th>
+          <th>주간변동</th>
+          <th>주요 변동 요인</th>
+        </tr>
+      </thead>
+      <tbody>${tableRowsHtml}</tbody>
+    </table>
+
+    <div class="p-flow-bar">
+      <strong>국내 증시 주간 누적 수급(네이버 금융):</strong>
+      ${flowBarHtml}
+    </div>
+
+    <div class="p-grid-2">
+      <div class="p-box">
+        <div class="p-sec-title" style="margin-top:0">02 거시경제 · 서울 부동산 <span class="u">최신 공표 기준</span></div>
+        <table class="p-table" style="margin-bottom:4px">
+          <thead><tr><th>구분</th><th>한국 (한은·통계청)</th><th>미국 (FRED)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>기준금리</strong></td><td class="num">${fmtRate(macro?.kr_base_rate?.value)} (${esc(macro?.kr_base_rate?.effective_date || "—")})</td><td class="num">${fmtRate(macro?.us_base_rate?.value)} (${esc(macro?.us_base_rate?.effective_date || "—")})</td></tr>
+            <tr><td><strong>CPI YoY</strong></td><td class="num">${fmtCpi(macro?.kr_cpi_yoy)}</td><td class="num">${fmtCpi(macro?.us_cpi_yoy)}</td></tr>
+          </tbody>
+        </table>
+        <ul class="p-list">${reList}</ul>
+      </div>
+
+      <div class="p-box">
+        <div class="p-sec-title" style="margin-top:0">03 주요 경제일정 · 금융업 동향 <span class="u">KST 기준</span></div>
+        <ul class="p-list">${schedList}</ul>
+        <div class="p-sec-title" style="margin-top:5px">금융업 주요 동향</div>
+        <ul class="p-list">${finLines}</ul>
+      </div>
+    </div>
+
+    <div class="p-foot">
+      <span>데이터 출처: Yahoo Finance · 미 연준 FRED · 네이버 금융 · 한국부동산원 · KB부동산 · 주요 언론 보도</span>
+      <span>상세 일별 추이는 웹 리포트(https://weekly-fin-brief-kr.github.io/weekly-brief/) 참조</span>
+    </div>
+  `;
+}
+
+// 주차 드롭다운 초기화
+const selectEl = document.getElementById("weekSelect");
+REPORTS.forEach((r, idx) => {
+  const opt = document.createElement("option");
+  opt.value = String(idx);
+  opt.textContent = `${r.meta.year}년 ${r.meta.monthLabel} ${r.meta.weekLabel} (${r.meta.weekId})`;
+  selectEl.appendChild(opt);
+});
+selectEl.addEventListener("change", (e) => {
+  renderReport(REPORTS[Number(e.target.value)]);
+});
+
+// 다크모드 토글
+const themeBtn = document.getElementById("themeBtn");
+themeBtn.addEventListener("click", () => {
+  const html = document.documentElement;
+  const isDark = html.getAttribute("data-theme") === "dark";
+  html.setAttribute("data-theme", isDark ? "light" : "dark");
+  themeBtn.textContent = isDark ? "🌙 다크모드" : "☀️ 라이트모드";
+});
+
+// 퀵탭 활성화 상태
+document.querySelectorAll(".nav-tab").forEach((tab) => {
+  tab.addEventListener("click", () => {
+    document.querySelectorAll(".nav-tab").forEach((t) => t.classList.remove("active"));
+    tab.classList.add("active");
+  });
+});
+
+// 버전 포함 HTML 파일 다운로드 버튼
+const dlBtn = document.getElementById("downloadHtmlBtn");
+if (dlBtn) {
+  dlBtn.addEventListener("click", () => {
+    const htmlDoc = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+    const blob = new Blob([htmlDoc], { type: "text/html;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "2026-12-W3_Weekly_Financial_Brief_v3.html";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  });
+}
+
+if (REPORTS.length > 0) {
+  renderReport(REPORTS[0]);
+}
+</script>
+</body>
+</html>
