@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>WEEKLY FINANCIAL BRIEF · 2026년 12월 3주차 (v3)</title>
+<title>WEEKLY FINANCIAL BRIEF · 2026년 12월 3주차 (v4)</title>
 <style>
   :root {
     --bg: #F3F6FA;
@@ -61,11 +61,20 @@
     max-width: 100%;
   }
 
+  /* 상단 고정 래퍼 (헤더 + 바로가기 탭 동시 고정) */
+  .sticky-top {
+    position: -webkit-sticky;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.12);
+  }
+
   /* 상단 헤더 */
   .topbar {
     background: linear-gradient(135deg, #13294B 0%, #1E4073 100%);
     color: #FFFFFF;
-    padding: 16px 16px 14px;
+    padding: 12px 16px 10px;
     position: relative;
   }
   .topbar-inner {
@@ -130,15 +139,10 @@
   }
   .icon-btn:hover { background: rgba(255, 255, 255, 0.22); }
 
-  /* 섹션 빠른 이동 탭 (Sticky 상단 고정) */
+  /* 섹션 빠른 이동 탭 */
   .nav-wrap {
-    position: -webkit-sticky;
-    position: sticky;
-    top: 0;
-    z-index: 100;
     background: var(--surface);
     border-bottom: 1px solid var(--border);
-    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
   }
   .nav-tabs {
     max-width: 1120px;
@@ -203,11 +207,21 @@
     gap: 4px;
     min-width: 0;
   }
+  @media (max-width: 640px) {
+    .topbar { padding: 8px 10px 7px; }
+    .topbar-inner { gap: 6px; }
+    .brand .eyebrow { display: none; }
+    .brand h1 { font-size: 15.5px; }
+    .brand .meta-line { font-size: 10.5px; margin-top: 1px; }
+    .nav-tabs { padding: 6px 10px; }
+    .nav-tab { padding: 4px 10px; font-size: 11.5px; }
+    .card { scroll-margin-top: 145px; }
+  }
   @media (max-width: 480px) {
     .kpi-val { font-size: 16px; }
     .spark { width: 42px; height: 20px; }
-    .week-select { font-size: 12px; padding: 6px 8px; }
-    .icon-btn { font-size: 11.5px; padding: 6px 8px; }
+    .week-select { font-size: 11.5px; padding: 5px 7px; }
+    .icon-btn { font-size: 11px; padding: 5px 7px; }
   }
   .kpi-top {
     display: flex;
@@ -257,7 +271,7 @@
     padding: 16px;
     margin-bottom: 16px;
     box-shadow: var(--shadow);
-    scroll-margin-top: 58px;
+    scroll-margin-top: 132px;
     min-width: 0;
     max-width: 100%;
   }
@@ -559,163 +573,171 @@
     margin: 0 auto;
   }
 
-  /* 인쇄 전용 A4 1페이지 요약 보고서 */
+  /* 인쇄 전용 A4 가로(Landscape) 1페이지 요약 보고서 */
   .print-only { display: none; }
 
   @page {
-    size: A4 portrait;
-    margin: 7mm 8mm;
+    size: A4 landscape;
+    margin: 5.5mm 6.5mm;
   }
   @media print {
     html, body {
       background: #FFFFFF !important;
       color: #111827 !important;
-      font-size: 7.4pt !important;
-      line-height: 1.28 !important;
+      font-size: 6.5pt !important;
+      line-height: 1.22 !important;
       -webkit-print-color-adjust: exact !important;
       print-color-adjust: exact !important;
     }
-    .topbar, .nav-wrap, main#app, footer { display: none !important; }
+    .sticky-top, .topbar, .nav-wrap, main#app, footer { display: none !important; }
     .print-only { display: block !important; }
     .p-banner {
       background: #1B365D;
       color: #FFFFFF;
-      padding: 7px 11px;
+      padding: 5px 10px;
       border-radius: 3px;
       display: flex;
       justify-content: space-between;
-      align-items: flex-end;
-      margin-bottom: 7px;
+      align-items: center;
+      margin-bottom: 5px;
     }
-    .p-banner h1 { margin: 0; font-size: 13pt; font-weight: 800; letter-spacing: 0.3px; }
-    .p-banner .p-eyebrow { font-size: 6.2pt; color: #BFD0E6; letter-spacing: 0.7px; }
-    .p-banner .p-meta { text-align: right; font-size: 7pt; color: #DCE6F2; }
+    .p-banner h1 { margin: 0; font-size: 11.5pt; font-weight: 800; letter-spacing: 0.3px; }
+    .p-banner .p-eyebrow { font-size: 5.8pt; color: #BFD0E6; letter-spacing: 0.6px; }
+    .p-banner .p-meta { text-align: right; font-size: 6.5pt; color: #DCE6F2; }
     .p-sec-title {
-      font-size: 8pt;
+      font-size: 7.2pt;
       font-weight: 800;
       color: #1B365D;
-      border-bottom: 1.4px solid #1B365D;
-      padding-bottom: 1.5px;
-      margin: 6px 0 3px;
+      border-bottom: 1.2px solid #1B365D;
+      padding-bottom: 1px;
+      margin: 4px 0 2.5px;
       display: flex;
       justify-content: space-between;
       align-items: baseline;
     }
-    .p-sec-title span.u { font-size: 6.2pt; font-weight: 500; color: #64748B; }
+    .p-sec-title span.u { font-size: 5.8pt; font-weight: 500; color: #64748B; }
     .p-table {
       width: 100%;
       border-collapse: collapse;
       font-variant-numeric: tabular-nums;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
     .p-table th, .p-table td {
-      border: 0.5px solid #CBD5E1;
-      padding: 2.2px 4px;
-      font-size: 6.9pt;
+      border: 0.45px solid #CBD5E1;
+      padding: 1.5px 3px;
+      font-size: 6.1pt;
     }
     .p-table thead th {
       background: #1B365D;
       color: #FFFFFF;
       text-align: center;
       font-weight: 700;
+      line-height: 1.15;
     }
+    .p-table thead th.p-pm { background: #334155; }
+    .p-table thead th.p-an { background: #3C5578; }
     .p-table td.cat {
       background: #F1F5F9;
       font-weight: 700;
       text-align: center;
       color: #1B365D;
       white-space: nowrap;
-      width: 7%;
+      width: 4.5%;
     }
     .p-table td.nm {
       font-weight: 700;
       white-space: nowrap;
-      width: 13%;
+      width: 10.5%;
     }
     .p-table td.nm small {
       display: block;
-      font-size: 5.3pt;
+      font-size: 4.8pt;
       font-weight: 400;
       color: #64748B;
+      line-height: 1.05;
     }
-    .p-table td.num { text-align: right; white-space: nowrap; width: 7.5%; }
-    .p-table td.chg { text-align: right; font-weight: 800; white-space: nowrap; width: 7.5%; }
-    .p-table td.rsn { font-size: 6.5pt; color: #334155; line-height: 1.25; }
+    .p-table td.num { text-align: right; white-space: nowrap; width: 4.9%; }
+    .p-table td.p-pm-td { background: #E9EEF5; font-weight: 600; color: #334155; }
+    .p-table td.p-an-td { background: #F4F7FA; color: #475569; }
+    .p-table td.chg { text-align: right; font-weight: 800; white-space: nowrap; width: 5.5%; background: #FAFAFA; }
+    .p-table td.rsn { font-size: 5.9pt; color: #334155; line-height: 1.2; }
     .p-up { color: #C62828 !important; }
     .p-down { color: #1565C0 !important; }
     .p-flat { color: #64748B !important; }
     .p-flow-bar {
       background: #F8FAFC;
-      border: 0.6px solid #CBD5E1;
+      border: 0.5px solid #CBD5E1;
       border-left: 2.5px solid #1B365D;
-      padding: 3.5px 7px;
-      font-size: 6.8pt;
-      margin-bottom: 5px;
+      padding: 2.5px 6px;
+      font-size: 6.2pt;
+      margin-bottom: 4px;
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
     }
     .p-grid-2 {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 2px;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 7px;
+      margin-top: 1px;
     }
     .p-box {
-      border: 0.5px solid #CBD5E1;
+      border: 0.45px solid #CBD5E1;
       border-radius: 3px;
-      padding: 4px 6px;
+      padding: 3.5px 5.5px;
       background: #FFFFFF;
     }
     .p-list {
-      margin: 2px 0 0;
-      padding-left: 12px;
-      font-size: 6.6pt;
-      line-height: 1.32;
+      margin: 1.5px 0 0;
+      padding-left: 11px;
+      font-size: 5.9pt;
+      line-height: 1.25;
       color: #1F2937;
     }
-    .p-list li { margin-bottom: 2px; }
+    .p-list li { margin-bottom: 1.2px; }
     .p-foot {
-      margin-top: 6px;
-      padding-top: 3px;
-      border-top: 0.6px solid #CBD5E1;
+      margin-top: 4px;
+      padding-top: 2px;
+      border-top: 0.5px solid #CBD5E1;
       display: flex;
       justify-content: space-between;
-      font-size: 5.8pt;
+      font-size: 5.4pt;
       color: #64748B;
     }
   }
 </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <div class="eyebrow">WEEKLY ECONOMIC &amp; MARKET MONITOR</div>
-        <h1 id="reportTitle">WEEKLY FINANCIAL BRIEF</h1>
-        <div class="meta-line" id="reportMeta"></div>
+  <div class="sticky-top">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="eyebrow">WEEKLY ECONOMIC &amp; MARKET MONITOR</div>
+          <h1 id="reportTitle">WEEKLY FINANCIAL BRIEF</h1>
+          <div class="meta-line" id="reportMeta"></div>
+        </div>
+        <div class="controls">
+          <select id="weekSelect" class="week-select" aria-label="주차 선택"></select>
+          <button id="themeBtn" class="icon-btn" type="button">🌙 다크모드</button>
+          <button id="downloadHtmlBtn" class="icon-btn" type="button">⬇️ HTML 저장 (v4)</button>
+          <button id="printBtn" class="icon-btn" type="button" onclick="window.print()">🖨️ 인쇄/PDF</button>
+        </div>
       </div>
-      <div class="controls">
-        <select id="weekSelect" class="week-select" aria-label="주차 선택"></select>
-        <button id="themeBtn" class="icon-btn" type="button">🌙 다크모드</button>
-        <button id="downloadHtmlBtn" class="icon-btn" type="button">⬇️ HTML 저장 (v3)</button>
-        <button id="printBtn" class="icon-btn" type="button" onclick="window.print()">🖨️ 인쇄/PDF</button>
-      </div>
-    </div>
-  </header>
+    </header>
 
-  <nav class="nav-wrap" aria-label="섹션 바로가기">
-    <div class="nav-tabs">
-      <a class="nav-tab active" href="#kpi">핵심 요약</a>
-      <a class="nav-tab" href="#sec-equities">01 주식</a>
-      <a class="nav-tab" href="#sec-flows">수급</a>
-      <a class="nav-tab" href="#sec-bonds">02 채권</a>
-      <a class="nav-tab" href="#sec-fx">03 환율·원자재</a>
-      <a class="nav-tab" href="#sec-macro">04 거시·부동산</a>
-      <a class="nav-tab" href="#sec-schedule">06 일정</a>
-      <a class="nav-tab" href="#sec-finance">07 금융업 동향</a>
-    </div>
-  </nav>
+    <nav class="nav-wrap" aria-label="섹션 바로가기">
+      <div class="nav-tabs">
+        <a class="nav-tab active" href="#kpi">핵심 요약</a>
+        <a class="nav-tab" href="#sec-equities">01 주식</a>
+        <a class="nav-tab" href="#sec-flows">수급</a>
+        <a class="nav-tab" href="#sec-bonds">02 채권</a>
+        <a class="nav-tab" href="#sec-fx">03 환율·원자재·코인</a>
+        <a class="nav-tab" href="#sec-macro">04 거시·부동산</a>
+        <a class="nav-tab" href="#sec-schedule">06 일정</a>
+        <a class="nav-tab" href="#sec-finance">07 금융업 동향</a>
+      </div>
+    </nav>
+  </div>
 
   <main class="container" id="app"></main>
 
@@ -727,7 +749,7 @@
   </footer>
 
 <script>
-const REPORTS = [{"meta":{"weekId":"2026-12-W3","year":2026,"month":12,"weekNumber":3,"monthLabel":"12월","prevMonthLabel":"11월말","prevMonthEnd":"2026-11-30","weekLabel":"3주차","targetDate":"2026-12-18","prevFriday":"2026-12-11","columns":[{"date":"2026-11-30","dayLabel":"11/30","weekday":"월","kind":"prevMonth","groupLabel":"11월말"},{"date":"2026-12-04","dayLabel":"4일","weekday":"금","kind":"anchor"},{"date":"2026-12-11","dayLabel":"11일","weekday":"금","kind":"anchor"},{"date":"2026-12-14","dayLabel":"14일","weekday":"월","kind":"current"},{"date":"2026-12-15","dayLabel":"15일","weekday":"화","kind":"current"},{"date":"2026-12-16","dayLabel":"16일","weekday":"수","kind":"current"},{"date":"2026-12-17","dayLabel":"17일","weekday":"목","kind":"current"},{"date":"2026-12-18","dayLabel":"18일","weekday":"금","kind":"current"}],"anchorDates":["2026-12-04","2026-12-11"],"weekDates":["2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18"],"reportTitle":"WEEKLY FINANCIAL BRIEF","subtitle":"주간 주요 경제지표 및 시장 동향","generatedAt":"2026-12-18T08:11:28.977Z"},"sections":[{"id":"equities","number":"01","title":"주식시장","unitNote":"종가 · 주간변동(%)","rows":[{"key":"kospi","label":"KOSPI","decimals":2,"changeType":"pct","market":"KR","source":"Yahoo Finance (^KS11)","values":{"2026-11-30":5221.169921875,"2026-12-04":5241.5498046875,"2026-12-11":5064.31982421875,"2026-12-14":5131.240234375,"2026-12-15":5010.0400390625,"2026-12-16":5039.68994140625,"2026-12-17":5153.66015625,"2026-12-18":5150.47998046875},"latestDate":"2026-12-18","latestVal":5150.47998046875,"weeklyChange":1.7},{"key":"kosdaq","label":"KOSDAQ","decimals":2,"changeType":"pct","market":"KR","source":"Yahoo Finance (^KQ11)","values":{"2026-11-30":736.5499877929688,"2026-12-04":711.3900146484375,"2026-12-11":707.8800048828125,"2026-12-14":734.1699829101562,"2026-12-15":740.52001953125,"2026-12-16":732.52001953125,"2026-12-17":743.4600219726562,"2026-12-18":746.9199829101562},"latestDate":"2026-12-18","latestVal":746.9199829101562,"weeklyChange":5.52},{"key":"sp500","label":"S&P500","decimals":2,"changeType":"pct","market":"US","source":"Yahoo Finance (^GSPC)","values":{"2026-11-30":7344.72998046875,"2026-12-04":7297.06982421875,"2026-12-11":7066.169921875,"2026-12-14":6984.580078125,"2026-12-15":6893.4599609375,"2026-12-16":6974.080078125,"2026-12-17":7196.60009765625,"2026-12-18":null},"latestDate":"2026-12-17","latestVal":7196.60009765625,"weeklyChange":1.85},{"key":"nasdaq","label":"NASDAQ","decimals":2,"changeType":"pct","market":"US","source":"Yahoo Finance (^IXIC)","values":{"2026-11-30":24479.2109375,"2026-12-04":24186.779296875,"2026-12-11":23587.9609375,"2026-12-14":23308.75,"2026-12-15":23106.4296875,"2026-12-16":23448.5,"2026-12-17":24420.1796875,"2026-12-18":null},"latestDate":"2026-12-17","latestVal":24420.1796875,"weeklyChange":3.53}]},{"id":"flows","number":"01-2","title":"국내 증시 수급","unitNote":"순매수(억원) · 주간 누적","rows":[{"key":"kospi_foreign","label":"KOSPI 외국인","decimals":0,"changeType":"sum","market":"KR","source":"네이버 금융 (KOSPI 수급)","values":{"2026-11-30":null,"2026-12-04":null,"2026-12-11":null,"2026-12-14":null,"2026-12-15":null,"2026-12-16":null,"2026-12-17":-4312,"2026-12-18":-2952},"latestDate":"2026-12-18","latestVal":-2952,"weeklyChange":-7264},{"key":"kospi_inst","label":"KOSPI 기관","decimals":0,"changeType":"sum","market":"KR","source":"네이버 금융 (KOSPI 수급)","values":{"2026-11-30":null,"2026-12-04":null,"2026-12-11":null,"2026-12-14":null,"2026-12-15":null,"2026-12-16":null,"2026-12-17":8482,"2026-12-18":4227},"latestDate":"2026-12-18","latestVal":4227,"weeklyChange":12709},{"key":"kosdaq_foreign","label":"KOSDAQ 외국인","decimals":0,"changeType":"sum","market":"KR","source":"네이버 금융 (KOSDAQ 수급)","values":{"2026-11-30":null,"2026-12-04":null,"2026-12-11":null,"2026-12-14":null,"2026-12-15":null,"2026-12-16":null,"2026-12-17":337,"2026-12-18":726},"latestDate":"2026-12-18","latestVal":726,"weeklyChange":1063},{"key":"kosdaq_inst","label":"KOSDAQ 기관","decimals":0,"changeType":"sum","market":"KR","source":"네이버 금융 (KOSDAQ 수급)","values":{"2026-11-30":null,"2026-12-04":null,"2026-12-11":null,"2026-12-14":null,"2026-12-15":null,"2026-12-16":null,"2026-12-17":894,"2026-12-18":1052},"latestDate":"2026-12-18","latestVal":1052,"weeklyChange":1946}]},{"id":"bonds","number":"02","title":"채권시장","unitNote":"금리(%) · 주간변동(bp) · 국고채 3/10/30Y · 미국채 3/10Y","rows":[{"key":"kr_3y","label":"국고채 3Y","decimals":3,"changeType":"bp","market":"KR","source":"네이버 금융 (KR3YT=RR)","values":{"2026-11-30":3.672,"2026-12-04":3.74,"2026-12-11":3.557,"2026-12-14":3.557,"2026-12-15":3.515,"2026-12-16":3.478,"2026-12-17":3.503,"2026-12-18":null},"latestDate":"2026-12-17","latestVal":3.503,"weeklyChange":-5.4},{"key":"kr_10y","label":"국고채 10Y","decimals":3,"changeType":"bp","market":"KR","source":"네이버 금융 (KR10YT=RR)","values":{"2026-11-30":3.84,"2026-12-04":3.93,"2026-12-11":3.645,"2026-12-14":3.654,"2026-12-15":3.588,"2026-12-16":3.575,"2026-12-17":3.633,"2026-12-18":null},"latestDate":"2026-12-17","latestVal":3.633,"weeklyChange":-1.2},{"key":"kr_30y","label":"국고채 30Y","decimals":3,"changeType":"bp","market":"KR","source":"네이버 금융 (KR30YT=RR)","values":{"2026-11-30":3.887,"2026-12-04":4.01,"2026-12-11":3.814,"2026-12-14":3.795,"2026-12-15":3.785,"2026-12-16":3.801,"2026-12-17":3.865,"2026-12-18":null},"latestDate":"2026-12-17","latestVal":3.865,"weeklyChange":5.1},{"key":"us_3y","label":"미국채 3Y","decimals":2,"changeType":"bp","market":"US","source":"미 연준 FRED (DGS3)","values":{"2026-11-30":4.74,"2026-12-04":4.81,"2026-12-11":4.72,"2026-12-14":4.7,"2026-12-15":4.66,"2026-12-16":4.7,"2026-12-17":null,"2026-12-18":null},"latestDate":"2026-12-16","latestVal":4.7,"weeklyChange":-2},{"key":"us_10y","label":"미국채 10Y","decimals":2,"changeType":"bp","market":"US","source":"미 연준 FRED (DGS10)","values":{"2026-11-30":4.93,"2026-12-04":5.01,"2026-12-11":4.88,"2026-12-14":4.86,"2026-12-15":4.84,"2026-12-16":4.9,"2026-12-17":null,"2026-12-18":null},"latestDate":"2026-12-16","latestVal":4.9,"weeklyChange":2}]},{"id":"fx_commodities","number":"03","title":"환율·원자재·가상자산","unitNote":"원/달러(원) · WTI($/bbl) · 금($/oz) · BTC($)","rows":[{"key":"usdkrw","label":"원/달러","decimals":2,"changeType":"diff","unit":"원","market":"KR","source":"Yahoo Finance (KRW=X)","values":{"2026-11-30":1331.469970703125,"2026-12-04":1316.3900146484375,"2026-12-11":1325.9100341796875,"2026-12-14":1323.3199462890625,"2026-12-15":1323.239990234375,"2026-12-16":1340.8900146484375,"2026-12-17":1353.199951171875,"2026-12-18":1342.3299560546875},"latestDate":"2026-12-18","latestVal":1342.3299560546875,"weeklyChange":16.42},{"key":"wti","label":"WTI","decimals":2,"changeType":"pct","market":"US","source":"Yahoo Finance (CL=F)","values":{"2026-11-30":82.4000015258789,"2026-12-04":83.1500015258789,"2026-12-11":77.19999694824219,"2026-12-14":77.5199966430664,"2026-12-15":76.08000183105469,"2026-12-16":78.33999633789062,"2026-12-17":81.51000213623047,"2026-12-18":80.52999877929688},"latestDate":"2026-12-18","latestVal":80.52999877929688,"weeklyChange":4.31},{"key":"gold","label":"국제 금","decimals":2,"changeType":"pct","market":"US","source":"Yahoo Finance (GC=F)","values":{"2026-11-30":3665.800048828125,"2026-12-04":3783.300048828125,"2026-12-11":3743.699951171875,"2026-12-14":3689.60009765625,"2026-12-15":3738.10009765625,"2026-12-16":3638.800048828125,"2026-12-17":3734.60009765625,"2026-12-18":3691.699951171875},"latestDate":"2026-12-18","latestVal":3691.699951171875,"weeklyChange":-1.39},{"key":"btc_usd","label":"BTC ($)","decimals":0,"changeType":"pct","market":"GLOBAL","source":"Yahoo Finance (BTC-USD)","values":{"2026-11-30":59535.66015625,"2026-12-04":45358.2890625,"2026-12-11":46930.4453125,"2026-12-14":45696.640625,"2026-12-15":44234.39453125,"2026-12-16":43988.5390625,"2026-12-17":45091.55078125,"2026-12-18":44828.8515625},"latestDate":"2026-12-18","latestVal":44828.8515625,"weeklyChange":-4.48}]}],"macro":{"kr_base_rate":{"value":3.25,"change_bp":25,"effective_date":"2026-11-26","source":"한국은행 (BOK)"},"us_base_rate":{"value":4.25,"change_bp":25,"effective_date":"2026-12-10","source":"미 연준 FRED (DFEDTARU)"},"kr_cpi_yoy":{"value":2.7,"period":"26-11","source":"통계청 (KOSIS)"},"us_cpi_yoy":{"value":3.7,"period":"26-11","source":"미 연준 FRED (CPIAUCSL)"},"updatedAt":"2026-12-18T07:03:00.000Z"},"realestate":{"source":"한국부동산원 R-ONE · KB부동산 (매주 목요일 공표)","latest":{"index":103.26,"date":"2026-12-07"},"prev1w":{"index":103.31,"date":"2026-11-30"},"prev4w":{"index":103.28,"date":"2026-11-09"},"prevYearEnd":{"index":94.86,"date":"2025-12-29"},"weeklyIndicators":[{"label":"서울 아파트 매매 (전주비)","value":"-0.10%","source":"한국부동산원 주간동향 (12/14 조사)","comment":"3주 연속 하락·낙폭 확대(송파 -0.76%, 강남 -0.45%)"},{"label":"서울 아파트 매매 (민간)","value":"-0.02%","source":"KB부동산 주간동향 (12/14 조사)","comment":"97주 만에 하락 전환, 매수 심리 위축 뚜렷"},{"label":"서울 매수우위지수","value":"42.3 (-2.1p)","source":"KB부동산 주간동향 (12/14 조사)","comment":"4주 연속 하락, 기준선(100) 하회로 매도자 우위 심화"},{"label":"서울 아파트 전세 동향","value":"96주 연속 상승","source":"한국부동산원·언론 보도 종합","comment":"매매가 하락 속 전·월세가 상승세 지속(탈동조화)"}]},"schedule":[{"country":"유럽·영국","datetime":"12-17 21:00 / 22:15","event":"영란은행(BOE)·유럽중앙은행(ECB) 기준금리 결정 및 라가르드 총재 기자회견"},{"country":"미국","datetime":"12-17 22:30","event":"주간 신규 실업수당 청구건수 · 12월 필라델피아 연은 제조업지수"}],"metricComments":{"kospi":"주초 AI 규제 우려로 약세 출발했으나, 미 반도체주 훈풍과 삼성전자·SK하이닉스 중심 기관 저가 매수세 유입으로 상승 전환","kosdaq":"반도체 소부장·성장주 투자심리 개선과 외국인·기관의 동반 순매수 유입이 지수 강세 견인","sp500":"주초 근원 생산자물가(PPI) 부담·AI 수익성 우려로 조정받았으나, 주 후반 기술·반도체주 급반등으로 상승 전환","nasdaq":"AI 규제 우려 소화 이후 마이크론 실적 기대감과 대형 반도체·AI 기술주 반발 매수세 유입으로 강세","kospi_foreign":"원/달러 환율 상승(원화 약세)과 AI 규제·연말 북클로징 경계감으로 차익실현 매도세 지속","kospi_inst":"주중 지수 하락을 저가 매수 기회로 삼아 반도체·대형주 중심으로 대규모 순매수 유입","kosdaq_foreign":"글로벌 기술주 반등에 연동해 코스닥 성장주·IT 업종 중심으로 순매수 유입","kosdaq_inst":"연말 수급 개선 및 중소형 기술주 반등 흐름에 맞춰 연속 순매수 확대","kr_3y":"주초 증시 변동성 확대에 따른 안전자산 선호로 하락했으나, 주 후반 미 금리 반등·외국인 국채선물 매도로 하락폭 축소","kr_10y":"주중 안전자산 매수세로 내렸으나, 17일 미 국채금리 상승과 국제유가 급반등에 따른 인플레 경계감으로 반등","kr_30y":"국제유가 급반등에 따른 물가 우려와 미 장기금리 상승 연동으로 장기물 투자심리 약화(금리 상승)","us_3y":"도매물가 둔화 신호에 따른 단기 금리 부담 완화로 주간 기준 소폭 하락","us_10y":"근원물가 부담 잔존과 주 후반 국제유가 급반등에 따른 인플레이션 재자극 우려로 장기금리 상승","usdkrw":"미 연준 금리 인상(4.25%) 이후 강달러 기조와 국내 증시 외국인 순매도(달러 수요)가 겹치며 상승 압력 확대","wti":"주초 공급과잉 전망에 하락했으나, 중동 유조선 피격(지정학 리스크)과 미 원유재고 감소가 겹치며 급반등","gold":"미 기준금리 인상·강달러 기조 및 미 국채금리 반등으로 무이자 자산인 금의 보유 매력 약화","btc_usd":"미 연준 금리 인상 이후 유동성 긴축 경계감과 위험자산 회피 심리 확산, 파생상품 미결제약정 급증에 따른 변동성·매도 압력 지속"},"comments":{"equities":"주초 AI 규제·수익성 우려로 동반 약세였으나, 주 후반 마이크론 실적 기대 등 반도체·기술주 반등과 국내 기관 저가 매수세 유입으로 일제히 상승 전환.","bonds":"주초 안전자산 선호로 하락했으나, 주 후반 국제유가 급반등(인플레 경계)과 외국인 국채 매도세가 겹치며 장기물 중심 금리 반등.","fx_commodities":"미 금리 인상 후 강달러·외인 증시 매도로 원/달러 상승, 중동 유조선 피격·원유재고 감소로 WTI 급반등. 반면 금·BTC는 강달러·긴축 경계감에 약세.","finance_industry":"• [저축은행] 금융위, 지역·법인대출(최대 150억원) 및 대형사 주식투자 한도 완화 추진과 함께 레버리지 상품 투자 규제 강화 병행.\n• [증권] 금융위, 증권사 유동성 관리 강화를 위한 '금융투자업규정' 개정안 의결.\n• [보험] 금감원 '보험모집감독반' 신설 및 보험사 위험관리 공시 확대 추진."},"newsContext":{"collectedAt":"2026-12-18T07:02:55.218Z","date":"2026-12-18","categories":{"equities":[{"title":"반도체 훈풍에 코스피 상승 마감…5,100선 회복 - 연합뉴스TV","source":"연합뉴스TV","pubDate":"Thu, 17 Dec 2026 07:56:00 GMT","link":"https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9UU041S0VpZXlkTzlzS2hla2MyLXRZU3J6Y2E5VVo1RHhLUDU1N1EwRW9uc0lWM3FWU1VHZHItX0c1YkExWEpHdG5taERRZnBGbzkzZHdwUENMXzktMThYeEV4RVlsRFU?oc=5"},{"title":"코스피, 2.36% 하락 마감‥막판 반등하며 '5천피' 턱걸이 - MBC 뉴스","source":"MBC 뉴스","pubDate":"Tue, 15 Dec 2026 06:54:47 GMT","link":"https://news.google.com/rss/articles/CBMidkFVX3lxTFBIMDl5cHNiRXNmZ3ZKYzVNdG1SWG5MVWdpUmJOWUxoT21HbG9xYzdaYlBZM09UeUFWRkFZTUVBM1ZBak9saDJWLWVsUWtEMFZMem4zYkxmVndVaUE1eEQybHIwWFNDa2pjRkQ5TzBvTUZoNnZBTmfSAXZBVV95cUxOOUpvc0VXcWF4Z2xaNEdmMmM4TlJkZy1nUzZfbGZhSVE2NFltQ2xSNE1NSkdZcnhGazg2eXhSWFQwMUFlcjkyaEl0TmRpVDllTzU1cWJvWGtmSWkyQndwVnRiNS1TaWZkUWtYcU1LOE5GNTNlS3pn?oc=5"},{"title":"코스피, 2.4% 내린 5,010 마감…5천 선 간신히 사수 - KBS 뉴스","source":"KBS 뉴스","pubDate":"Tue, 15 Dec 2026 06:49:00 GMT","link":"https://news.google.com/rss/articles/CBMiW0FVX3lxTE1SaWEyaEtlZE5iRHV2UV9QYXZ3VHRkZDlGVHdKb1dlenZ2dHlJVVR5Y081YWxfN25uVEdqWkhlVFMxMHIzVWhKdkZzWlRpZTk2dGkwNEF5V0tkSDg?oc=5"},{"title":"코스피, 2.25% 오른 5,153선 마감 - YTN","source":"YTN","pubDate":"Thu, 17 Dec 2026 06:43:00 GMT","link":"https://news.google.com/rss/articles/CBMidkFVX3lxTE9hWnUxc05zaThfYXFEbmJJbmhWaVhlNVliZXllcHJRRksycGFSWVBmUXRsU2V1ZV96UlhUVDY1d3lkVzNWUzhMOGtmZlJFZGV2aXNneHlpYkxqLV9vcDBZUEJ5bEYwcHRYOGREcjhqaE5aNjRzMVE?oc=5"},{"title":"‘반등 성공’ 코스피, 5000선 되찾고 마감…코스닥은 1%대 내려 - 매일경제 마켓","source":"매일경제 마켓","pubDate":"Wed, 16 Dec 2026 06:51:11 GMT","link":"https://news.google.com/rss/articles/CBMiUkFVX3lxTFBseVl4S1ZBMlN0aHhEM0szZEctUjZqUDFkNHNlak54empTODVpMjJtZzZqMFhtZUVBaEdTcVY0dkNZWDNGNjRtcHZldXE5b0h5d0E?oc=5"},{"title":"AI 규제 우려에…코스피, 5000선 턱걸이 마감 - 전자신문","source":"전자신문","pubDate":"Wed, 16 Dec 2026 06:46:14 GMT","link":"https://news.google.com/rss/articles/CBMiTkFVX3lxTE5KbHYwWVg2N0pab09pdGl6aXZiZWRwWTBVdFJJMm5TRnVBeVMtUHZwUlZLT2FyZ29zVHlwa3ZfZmVfal83bkVuajlzV09BZw?oc=5"},{"title":"코스피, 간신히 반등해 5,000선 사수…코스닥 1% 하락(종합) - 연합뉴스","source":"연합뉴스","pubDate":"Wed, 16 Dec 2026 07:02:00 GMT","link":"https://news.google.com/rss/articles/CBMiW0FVX3lxTE16NU5IZFIwUkljN28xcElRWkYyX3pBelBfdFRybW5ROHVYSlpJNHZiWDdzMUx2UGhwbUpNUDVDZ1JhYjdWXzBISjRPd2JQZVBGUFVqbXlqenItcFnSAWBBVV95cUxNa1Z5eHRqdmw5S1FaZzQ4Q0JIV042cFJPUmdhNGxtcnVVTEY1b2xBNHdOM0tqbGtSZHR0Q3pYV2pRMWxwWHlLMFpEZGpudkdwLXlHbGlEd1hnUmZRVGxpY3Y?oc=5"},{"title":"[마감시황] 삼전닉스 상승에 코스피 0.59↑…반등에도 589종목 하락 - 뉴스핌","source":"뉴스핌","pubDate":"Wed, 16 Dec 2026 07:06:00 GMT","link":"https://news.google.com/rss/articles/CBMiXEFVX3lxTE5ZazhEc3FNTzhvMDFjOWgyM25JblhieDlQYXBDREcxRWp3VkhGd1FXWWo3UmRMR1hWYlgzOEdoSUJ2R2VCdDVRdFBmVVBPbFFKZk1Jd0FBbi1SRzR1?oc=5"}],"bonds":[{"title":"국고채 금리 일제히 상승…美 금리 반등·유가 상승(종합) - 연합뉴스","source":"연합뉴스","pubDate":"Thu, 17 Dec 2026 07:48:08 GMT","link":"https://news.google.com/rss/articles/CBMiW0FVX3lxTE9GN2pFWkJYWWhITV8zaUIxR2hsU21TaW1ZVUdJZWxwZ1Z5UU9WQ1VkcGdUWlNIcUFwelkydmtoUTFWZWdKdTRzYWZUX2pVc3NIdUJMbEZmWUhJN1k?oc=5"},{"title":"국고채 금리 일제히 상승…美 국채·유가 상승에 장기물 약세 - 산경투데이","source":"산경투데이","pubDate":"Thu, 17 Dec 2026 08:05:21 GMT","link":"https://news.google.com/rss/articles/CBMicEFVX3lxTE85QTZDM2p3VDVYaV9wazVhTW9UWFNMNzRDUC1YaU1SODhqSXNiQ0R4dlNHRGhOdUU0Y2tfNTlSd1ZVZEpULW9hWkFPWWg5UlhXb2k0eEdHTnA3T01fcXhWam5qMUlSRGpwZ05ibWNDMFHSAXRBVV95cUxNbG1NcXRaQXF6V0FRc243SW5tVVRxWkdQZThoQVR5dld6cS0tV1cwUlptTlNQQVFFc21qSzhYd05OaGxFSW01R2xPVEw1aDh5WHJvSDhCcjMtQ3llemlfRUxMd2k4TUx6VThkVXlvdEJ1QnJkVg?oc=5"},{"title":"삼성증권 \"최근 국고채 강세 2022년 말과 유사…금리 반등 경계\" - 매일경제 마켓","source":"매일경제 마켓","pubDate":"Thu, 17 Dec 2026 07:10:48 GMT","link":"https://news.google.com/rss/articles/CBMiUkFVX3lxTE40eXpsVUstZWhCYnhyeUpnLTUxMElvRDNINHp0SXFPeXFTMXoxc0pBU3JRcTJKamNVTng5eXlybXhWWUJIa19CS3VGdDV4dnVkSUE?oc=5"},{"title":"美금리 약세에 外人 매도세까지…국고 3년 4.9bp↑ - KB Think","source":"KB Think","pubDate":"Fri, 18 Dec 2026 02:05:11 GMT","link":"https://news.google.com/rss/articles/CBMickFVX3lxTE83WDRjVV9hc2RmSmpLcktvUmlPMDVXalBvVks3c2FvRXNCdEt2NjVERXNjQkZmS2xndkVYR19WQlQzVjlMcjZxTVBFenVzRV9PckdzVVdQUE5xZk5xOU96cFh3VzdmSDVMVDRqVjBVODgyZw?oc=5"},{"title":"채권시장 강세…국고채 3년물 금리 연 3.531% 마감 - nbn 시사경제","source":"nbn 시사경제","pubDate":"Wed, 16 Dec 2026 00:39:28 GMT","link":"https://news.google.com/rss/articles/CBMiakFVX3lxTE81WHNVQkdqcXNZUzVfTUlKejNnQ19UQUwycjdsU2h1M0FHVEdOTXF5OThxbEp5LUVsZ19yaVRyU2g0OGpRTWxVMjUxMWY3RzFDc3JaRnpqeGdoY3B0S1doWllMRWFFN1ZRZ0E?oc=5"},{"title":"코스피 상승폭 축소에 국고채 금리 장기물은 하락(종합) - 연합뉴스","source":"연합뉴스","pubDate":"Mon, 14 Dec 2026 08:02:33 GMT","link":"https://news.google.com/rss/articles/CBMiW0FVX3lxTE9BNUJJY1RFc0IyVG03eUdIMnJfOTVqcFZXUnJYeXk0NlpHUEItUEVaYS1IaDB3bGNMRFpWVzZEbzF3OVl5UlJYYnZPLVc1dE15YWpRRnV1R1kyelE?oc=5"},{"title":"국고채 금리 일제히 상승…3년물 장중 연 3.549% - 매일경제 마켓","source":"매일경제 마켓","pubDate":"Fri, 18 Dec 2026 02:42:30 GMT","link":"https://news.google.com/rss/articles/CBMiUkFVX3lxTE5ud183V3ZGell4eHRaSlB1ZmRYeUwxQXlud3JZTVZJQ0RqN0JkTVJ1aUFuc000X0E3WWItekFadGZVWi1jUVNrc0FrMURrTWNfZ0E?oc=5"},{"title":"AI 자금조달 불안에 국고채 금리 일제히 하락…장기채 강세 - 산경투데이","source":"산경투데이","pubDate":"Fri, 11 Dec 2026 08:20:10 GMT","link":"https://news.google.com/rss/articles/CBMicEFVX3lxTE1IdWw3cU5peUczeHJuTkMyYVFRM3BmQ0R0MW1wZlpJeGpmcjU1TXhHREVmUkZhSXdIbzFvNkJ0ZWpmd3RZNnMxTVVfTGUzcFdNUTNEeTZYZ1ZyR3NxblFmZ3hRcFlNOVVUeWVtWjVPNjHSAXRBVV95cUxPOVFqNDNMNjRMTTJoTERuN2lnR3dGNERTM3lXc2dMVXpNT18xWThYMnlYTHhpZlFrZ0p5c2JpMjJuSm51V1FiVl91dUxQd0JtSGQwQjBkSjRmOTY0RGQzX2R1TjVYN2FUclZSYW5uQVRCeV9sQw?oc=5"}],"fx_commodities":[{"title":"원달러 환율 1344.8원 마감…WTI 4.05%↑, 국제 금 2.63%↑ - 중기이코노미","source":"중기이코노미","pubDate":"Fri, 18 Dec 2026 01:03:11 GMT","link":"https://news.google.com/rss/articles/CBMiakFVX3lxTE91SkdxLVpZWUQxVXVfOWM5RnFOUUtXMDRmUVVMamQzQ3VhLUk1TmFBckVnYVRvcWxwX1ZkZXJ3ZFQ5My1FYlRFMVIxQjdDdmg0M201YWlDbFRzeDZNMFI4bThudzZLUWtCNGc?oc=5"},{"title":"국제유가 4개월 만에 최저…WTI 배럴당 76달러로 떨어져 - 부산일보","source":"부산일보","pubDate":"Wed, 16 Dec 2026 00:03:47 GMT","link":"https://news.google.com/rss/articles/CBMieEFVX3lxTFBjbFB3bDhBc3FZcGxLUU9BeHZhT25FLVJCZUlic1YxZmRHekdVcDVrT2dFcmJIdlNhRVpqRm5IYkg1bzJ4R1ljaE1HYVRIcXd1X0RBOWVwekJZLXVUYUxUUzZ2eDdlTF83NlllWmM3NHB1dEtZZWhZTg?oc=5"},{"title":"[서학개미 생존공식] 원·달러 1,350원 아래로…엔저·강달러 경계는 여전 - 코인리더스","source":"코인리더스","pubDate":"Thu, 17 Dec 2026 05:47:53 GMT","link":"https://news.google.com/rss/articles/CBMiSkFVX3lxTFB1MU5KRHFzbUE0NnJXU25DMzJ0V2lmMVRTTUF2NTlkWmlmVXdwQTlDb1gtQXl1UDZHcjNBUnlKQV91V3ZBVnExUXBn?oc=5"},{"title":"국제유가 20% 급락에도 엇갈린 LCC 주가…11월 급등, 6월엔 하락 - 이투데이","source":"이투데이","pubDate":"Thu, 17 Dec 2026 08:19:00 GMT","link":"https://news.google.com/rss/articles/CBMiVEFVX3lxTE13T2tVd0NNU2hZWEctSDJuSXU1Wno5b1pkNksxeVplMi1mTEhqMFRqb0duTVhlT3lXc1hHbVFEeldOWFVxSWRZYzM1R0I2dEVGX0tCeA?oc=5"},{"title":"WTI 76달러·브렌트유 83달러…국제유가 8월 초 이후 최저 - news.sbs.co.kr","source":"news.sbs.co.kr","pubDate":"Tue, 15 Dec 2026 21:44:00 GMT","link":"https://news.google.com/rss/articles/CBMiZkFVX3lxTE1zdlgyb0UtdzN4cC1TbTh0NURKRXZueER0UGVnaXY2azlFY0EzcnFKaW9iZDE1VjQ3Z2t0b3A4U3dDSlF6aTJleWVOa2ZSaGgxbFVMS3FsYlZoMFdrTTNfc0JUMmo3UQ?oc=5"},{"title":"[오늘의 경제뉴스] 국제 금값 13% 내릴 때 국내 24% 하락…왜? - 뉴스버스","source":"뉴스버스","pubDate":"Sun, 13 Dec 2026 22:20:53 GMT","link":"https://news.google.com/rss/articles/CBMiakFVX3lxTE5HT2k5djJ5ZThiOFdjeXdtVW9KRmgxSmQ2MzJJQmc1dGhzc29LaE1XZDJKRXRTWUVSZTFsOGtVMmZyREhBd1I2X25JZUJIN2RzbUpKY2xLaTdyZzVnb1pfejFWUndLTV82UlHSAW5BVV95cUxNQUw5b3k1RU9Nc2RuYUNDTGh4SU5MSlhIUUUwN1lQZXRkVXlYR3FhTzJadjJWMHN5SjFxNHpESHdabVhhcU9nS2ZyNDZ0UENLeWVFVnlHSDlJc0R3R0J0OFZxT3l3blFaQzZNVGx0QQ?oc=5"},{"title":"WTI 유가 전망 — 80달러와 100달러가 가르는 2026년 4분기 - Mitrade","source":"Mitrade","pubDate":"Wed, 16 Dec 2026 08:00:00 GMT","link":"https://news.google.com/rss/articles/CBMijgFBVV95cUxOVFp1NlhIbXFFdWtFZVNHeUFNdHExVEo5RFhNa3d2bk1ERkN1RjBmdGQ5SlQ3QTBmblRVcTNKNjlpMU1abE5sa0hlMXl0RnhYT2RldU54Zl9xTWh1M1NPN2g4X09yUDB2OW5wRmRyeDNsZzM0eVo5TlhiSjk3MFlDdHdPa2x0VDY3X1hhQjhR?oc=5"},{"title":"\"원·달러 환율 1250원이 적정…막대한 경상흑자가 떠받칠 것\" - 블루밍비트","source":"블루밍비트","pubDate":"Thu, 17 Dec 2026 09:23:20 GMT","link":"https://news.google.com/rss/articles/CBMiUEFVX3lxTE93ZlVDVm9DdWNTVU52Wk5MMWRvd1pJZG5SNUVEc3FrS19mQjk5YTBzbGxTU29kUC12UDBWNDJ4OHRNaEJUU0FZZWI4R255WTNG?oc=5"}],"realestate":[{"title":"민간통계서도 꺾였다…KB부동산 \"서울 집값 97주 만에 하락 전환\" - 연합인포맥스","source":"연합인포맥스","pubDate":"Thu, 17 Dec 2026 06:19:37 GMT","link":"https://news.google.com/rss/articles/CBMicEFVX3lxTFBVSXdhQTBvNjBGUndielRpZ0I1TkkzVEd6OGhzdUYxTl9aM3pyTUJ1TUExLTRIYzZna3psWWdaVGhXTW9JdEtNbkFmVmJuZXhDdlVjNUJGUHBsUHZEcU5lX2RZZlkza3d6XzZVN1BXU2w?oc=5"},{"title":"[이슈체크] 서울 집값 하락 가속…질서 있는 안정 가능할까 - 조세금융신문","source":"조세금융신문","pubDate":"Thu, 17 Dec 2026 05:02:42 GMT","link":"https://news.google.com/rss/articles/CBMiY0FVX3lxTE9EbUR1NDVTNGhCcTMxZFRQYUJRQ01MZU5DTUV5VlplU1A2UFBGeHZtOExaWkFJOF9Wd3gySTNsTXFGaS15c3JqX2hYTkRHdFY1NjNjWm9BSTVCcFRFRld5RW5GYw?oc=5"},{"title":"[N2 포커스] 2년 달린 서울 집값 '숨 고르기'…\"추세 하락 근거는 미약\" - 뉴스투데이","source":"뉴스투데이","pubDate":"Fri, 11 Dec 2026 08:00:00 GMT","link":"https://news.google.com/rss/articles/CBMiXkFVX3lxTE9ZcFcyckdkSzJscUJmWFFHRWdqdXI1aWlRSms0cVRCMUtGYjlmUmhING44RUlITk5rVXNBcmFYNVVUOXlyT0xJaFhJcXBmVk5Semt1MVhnYkY0QmJjWEE?oc=5"},{"title":"꺾인 매수심리에 집값도 휘청…서울 매수우위지수 44.4 ‘연중 최저’ [코주부] - 서울경제","source":"서울경제","pubDate":"Fri, 11 Dec 2026 22:40:00 GMT","link":"https://news.google.com/rss/articles/CBMiUkFVX3lxTE52YW5adk1VSFV4OEZrVmtRd3BqVDJ2Z3RBNThJSS1VaWw0MWRlMDhCTWVrSmVRbXp3M2lkZ0ZpRmgzX3N4LUMyOFJ3dWxndFZCVEHSAVNBVV95cUxPOUR2Ry1aRjdUbXpyMmhRcUZKUldaM0ZROWlwVnhicUFFUVBnUTNsYXJNZEtvd0RqS0F2SzBETXNyVzJSaGNuOTF0akN3NVZxdlJhRQ?oc=5"},{"title":"\"서울 집값 뭘 믿어야 해?\"…여긴 \"하락\" 저긴 \"상승\" 통계 엇박자 - 머니투데이","source":"머니투데이","pubDate":"Sun, 13 Dec 2026 18:37:00 GMT","link":"https://news.google.com/rss/articles/CBMiakFVX3lxTFAzbXkwb05yN29wM3BTWmpOeXRFeEhwUnE1ZFFXZzVzanJjOEdudXBOWGhTa3pualhoOUVUT3A5RFNiMkFzSHJvaUotcnp2cjF0b3BId2NSVjFMNVRjSW4zSUxza3oyQ2JKVmfSAW9BVV95cUxNcVViZ2xfbGNrUjVCUncxNFhjbExuQktqYnItMmlhMGhuUkpBOVpfMG5tX0ZhVXZGTk5HNk1KaU9yQy1lLTM2NWNUYlF3YWtWclJUSmtnalBRTzdndnVtb2dKZ1FvUldQdFpDdWlKLWs?oc=5"},{"title":"서울 아파트 매매가 97주 만에 하락 전환…매수우위지수 4주째 내리막 - 공감신문","source":"공감신문","pubDate":"Thu, 17 Dec 2026 08:14:39 GMT","link":"https://news.google.com/rss/articles/CBMiaEFVX3lxTE1nOFdQcHJOeE5sb1VTQmd4YksxV3A3OGw1dEZDbVUyWjFqVVY0UWJkX0JvZDR3T3BjaVJ5X2lGQ2FIbGNYaW1PMkhJd0lIZGVpbFNNTzcwMi1WTHQ3bzQ0VUhBN0dWeWZj?oc=5"},{"title":"“집값 오른다더니 이젠 팔겠다는 사람만”…서울 아파트 시장에 무슨 일이 - 핀포인트뉴스","source":"핀포인트뉴스","pubDate":"Sun, 13 Dec 2026 02:48:47 GMT","link":"https://news.google.com/rss/articles/CBMic0FVX3lxTFA4Vmd1RFVDaVVSMFpMV081MU1kYjhMQzgzTWdHcXZIRTlWWDd6amNodlZPdUZZZVhBWjhjMDBiSGJWZUpmUjRfQlBiLW5JWF94UHh2UnNiTHRCcW5ZUXFGNW0xX2FrTmhuYlNYMFRYUHlSUWvSAXdBVV95cUxPUFQwU0o5em1RUGhZdlZpSWgyMEhxSjhPenYwdGRjSXdWX3NPSDcxMjdwdjA2bWpMRHhERkpjU1gxanotWFcxaWJHdHY4ZU1KbnNHX2JnWmJkS1JtcHc2S0F5M0JyYjZJMkZ3T1FWN1RXQ28xdXlDWQ?oc=5"},{"title":"서울 아파트값 2주 연속 하락, 전세가는 96주째 상승 - kmjournal","source":"kmjournal","pubDate":"Wed, 16 Dec 2026 01:18:47 GMT","link":"https://news.google.com/rss/articles/CBMia0FVX3lxTE9xVVRQcWJkVktsbERZalBEdzFuQUpFTTV4SDFWOVEzV21kQU1mbXFlSFpvdjhEVkNKT2Fqb3lNNWdOVUdmTXR3QmhNZV9NWGZtVE1UM0NQSnVTdmhMZlBwSlZMNXBsWEtJVkFB?oc=5"}],"finance_industry":[{"title":"[현장] 인터넷은행 10년, AI 디지털뱅크로 전환…규제체계 손질 목소리 - 투데이신문","source":"투데이신문","pubDate":"Tue, 15 Dec 2026 06:32:42 GMT","link":"https://news.google.com/rss/articles/CBMia0FVX3lxTFB3WURSRGRFZGc3TXBGWUh2Q0xWN21pWlg4aUQ1R2tNM1dRb25wS09vdm5PTi0yQXNncGRfZ2VYODB1U24zM2gwZ2VXWXZJVTVVWE1wQWczd25STjdubzVnWk5IWEd2QUVCMjlr0gFvQVVfeXFMTmZ3SUFFcXduT01JcHJBRVhjTDRNU0c4eEhrazVBMGhMZnlrZnJxSDVIaHNrSWZUTG1MSVMxNkpKSmZSaVJhZmFvRHdGOFJIOTJ1cS1YVlVQbzF0amNlOGEwcXhLdHhMdG5faFFWNVRr?oc=5"},{"title":"보험사 위험관리 공시 확대… “시장 감시 기능 높인다” - 한국보험신문","source":"한국보험신문","pubDate":"Sun, 13 Dec 2026 15:00:00 GMT","link":"https://news.google.com/rss/articles/CBMia0FVX3lxTFA4TElmWHc1ZElQNzkyYUlTMHYxZDlIQXpHWXR0QmQ2b3MxSjVYWDFyZEQ2N3ZNSFl6eGE1SWJ4NnFUT2lHcXdqVTBGejFCbW5zckdoY284V1llQlhCRDhYbkRsUXozZlFwam5v0gFvQVVfeXFMTVczSFFmM3VPSV9tZGlPMG1nbDlYMGFXYXZnaTFDalJ2Ul9SZmwtcDNRdVoydXZfS1pKMWw3Vm1pOVhNdHVCZVBETHhwekZjb1BmWUMzTTJPTjF1WTdzM3NiWXFYSWdTTU94X1lvVnpj?oc=5"},{"title":"금융위, 저축은행 레버리지 상품 투자 규제 강화 - 서울경제TV","source":"서울경제TV","pubDate":"Wed, 16 Dec 2026 00:12:38 GMT","link":"https://news.google.com/rss/articles/CBMiZEFVX3lxTE1CbkNubm15OGg5WDJoVkJsVktWck5TdVVfUnRkWUVSSEI4aVY3Zk1aanRaVW93TGpoU01oWWJmczFzclVKT2tqR1NKWXQwLUxqbFJZZWdUVkp0Z1hwYW9PMFpEMGE?oc=5"},{"title":"저축은행 규제 두 갈래 손질…지역대출 문턱 낮추고 레버리지 위험 더 본다 - 조세일보","source":"조세일보","pubDate":"Tue, 15 Dec 2026 21:30:00 GMT","link":"https://news.google.com/rss/articles/CBMidEFVX3lxTFBSamtmTjhUYnlTV1ZaRUdueU9VZzkxZjFDLS1CTFJ5RThHWGVNUjgyYmJKeXYyRzNybHFqc0s4dnhoaHpuLVlhbEQ4cjlFZk1sYmhhdDA0RFRMQ0NQbkpVeFVzQklEWmp2OXU1VUVqN1N2cElD?oc=5"},{"title":"증권사 유동성 관리 강화 위한 '금융투자업규정' 개정안 의결 - Daily NTN","source":"Daily NTN","pubDate":"Thu, 17 Dec 2026 00:44:09 GMT","link":"https://news.google.com/rss/articles/CBMiakFVX3lxTE80SGR5eHZXdWFvanplb2tPQkczT0pBV3I2S2xYSkNiM3VNbE1VbnZ2MHFJM1hLOGtEc1F4azVaRG52dmJZYm1CNThzUDhYN1VxMlVvRkNnNWg5enowYllTbEZIcWoxNTE0NHc?oc=5"},{"title":"[손보 결산] '이익의 질' 키우고 '자본 규제' 직면한 시험대 - www.ebn.co.kr","source":"www.ebn.co.kr","pubDate":"Thu, 17 Dec 2026 06:01:02 GMT","link":"https://news.google.com/rss/articles/CBMiaEFVX3lxTFB5SnVWWkNUNno0dFkyRGktdnBoRGRIb3dBSTNldFBIMy1tRmdrRzlDR2FwX01pWEF5aXdLVlVEQkZZNldhNmJyZW1MbDNBS2JRdjhnY09KZVRSR2JYR284ZjE4Z0FYdjdm?oc=5"},{"title":"저축은행 대출·투자 규제 완화…법인 대출 한도 최대 150억원 - 이투데이","source":"이투데이","pubDate":"Tue, 15 Dec 2026 21:00:00 GMT","link":"https://news.google.com/rss/articles/CBMiVEFVX3lxTFBjSTV4T0tVYlU3OEJpTUJCX2NCT2lQQUV6R0c4UmlDZ0lBSW02LU5EUk5FeXM2RFFqYnZiWDJjV0FkSXp0azZBTWxmLXlHa3dhak10dg?oc=5"},{"title":"대형 저축은행 주식한도 2배, 자본규제는 빠졌다 - 세이프머니","source":"세이프머니","pubDate":"Thu, 17 Dec 2026 02:25:23 GMT","link":"https://news.google.com/rss/articles/CBMibkFVX3lxTE0yeW9BTG12czViUGRfZ2NpOWIwa01qb0J4b0J1U01XLXNXSGVselpnMm4wQy1sU2NWcWx5elIzX1JYLWp6ZWZlcV9xcUxEQW5PVEJaRE54cmxJSjFWNnQtdTMwR0NjWXJmMmtWRDR3?oc=5"}]}}}];
+const REPORTS = [{"meta":{"weekId":"2026-12-W3","year":2026,"month":12,"weekNumber":3,"monthLabel":"12월","prevMonthLabel":"11월말","prevMonthEnd":"2026-11-30","weekLabel":"3주차","targetDate":"2026-12-18","prevFriday":"2026-12-11","columns":[{"date":"2026-11-30","dayLabel":"11/30","weekday":"월","kind":"prevMonth","groupLabel":"11월말"},{"date":"2026-12-04","dayLabel":"4일","weekday":"금","kind":"anchor"},{"date":"2026-12-11","dayLabel":"11일","weekday":"금","kind":"anchor"},{"date":"2026-12-14","dayLabel":"14일","weekday":"월","kind":"current"},{"date":"2026-12-15","dayLabel":"15일","weekday":"화","kind":"current"},{"date":"2026-12-16","dayLabel":"16일","weekday":"수","kind":"current"},{"date":"2026-12-17","dayLabel":"17일","weekday":"목","kind":"current"},{"date":"2026-12-18","dayLabel":"18일","weekday":"금","kind":"current"}],"anchorDates":["2026-12-04","2026-12-11"],"weekDates":["2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18"],"reportTitle":"WEEKLY FINANCIAL BRIEF","subtitle":"주간 주요 경제지표 및 시장 동향","generatedAt":"2026-12-18T08:50:53.422Z"},"sections":[{"id":"equities","number":"01","title":"주식시장","unitNote":"종가 · 주간변동(%)","rows":[{"key":"kospi","label":"KOSPI","decimals":2,"changeType":"pct","market":"KR","source":"Yahoo Finance (^KS11)","values":{"2026-11-30":5221.169921875,"2026-12-04":5241.5498046875,"2026-12-11":5064.31982421875,"2026-12-14":5131.240234375,"2026-12-15":5010.0400390625,"2026-12-16":5039.68994140625,"2026-12-17":5153.66015625,"2026-12-18":5150.47998046875},"latestDate":"2026-12-18","latestVal":5150.47998046875,"weeklyChange":1.7},{"key":"kosdaq","label":"KOSDAQ","decimals":2,"changeType":"pct","market":"KR","source":"Yahoo Finance (^KQ11)","values":{"2026-11-30":736.5499877929688,"2026-12-04":711.3900146484375,"2026-12-11":707.8800048828125,"2026-12-14":734.1699829101562,"2026-12-15":740.52001953125,"2026-12-16":732.52001953125,"2026-12-17":743.4600219726562,"2026-12-18":746.9199829101562},"latestDate":"2026-12-18","latestVal":746.9199829101562,"weeklyChange":5.52},{"key":"sp500","label":"S&P500","decimals":2,"changeType":"pct","market":"US","source":"Yahoo Finance (^GSPC)","values":{"2026-11-30":7344.72998046875,"2026-12-04":7297.06982421875,"2026-12-11":7066.169921875,"2026-12-14":6984.580078125,"2026-12-15":6893.4599609375,"2026-12-16":6974.080078125,"2026-12-17":7196.60009765625,"2026-12-18":null},"latestDate":"2026-12-17","latestVal":7196.60009765625,"weeklyChange":1.85},{"key":"nasdaq","label":"NASDAQ","decimals":2,"changeType":"pct","market":"US","source":"Yahoo Finance (^IXIC)","values":{"2026-11-30":24479.2109375,"2026-12-04":24186.779296875,"2026-12-11":23587.9609375,"2026-12-14":23308.75,"2026-12-15":23106.4296875,"2026-12-16":23448.5,"2026-12-17":24420.1796875,"2026-12-18":null},"latestDate":"2026-12-17","latestVal":24420.1796875,"weeklyChange":3.53}]},{"id":"flows","number":"01-2","title":"국내 증시 수급","unitNote":"순매수(억원) · 주간 누적","rows":[{"key":"kospi_foreign","label":"KOSPI 외국인","decimals":0,"changeType":"sum","market":"KR","source":"네이버 금융 (KOSPI 수급)","values":{"2026-11-30":null,"2026-12-04":null,"2026-12-11":null,"2026-12-14":null,"2026-12-15":null,"2026-12-16":null,"2026-12-17":-4312,"2026-12-18":-2904},"latestDate":"2026-12-18","latestVal":-2904,"weeklyChange":-7216},{"key":"kospi_inst","label":"KOSPI 기관","decimals":0,"changeType":"sum","market":"KR","source":"네이버 금융 (KOSPI 수급)","values":{"2026-11-30":null,"2026-12-04":null,"2026-12-11":null,"2026-12-14":null,"2026-12-15":null,"2026-12-16":null,"2026-12-17":8482,"2026-12-18":4220},"latestDate":"2026-12-18","latestVal":4220,"weeklyChange":12702},{"key":"kosdaq_foreign","label":"KOSDAQ 외국인","decimals":0,"changeType":"sum","market":"KR","source":"네이버 금융 (KOSDAQ 수급)","values":{"2026-11-30":null,"2026-12-04":null,"2026-12-11":null,"2026-12-14":null,"2026-12-15":null,"2026-12-16":null,"2026-12-17":337,"2026-12-18":726},"latestDate":"2026-12-18","latestVal":726,"weeklyChange":1063},{"key":"kosdaq_inst","label":"KOSDAQ 기관","decimals":0,"changeType":"sum","market":"KR","source":"네이버 금융 (KOSDAQ 수급)","values":{"2026-11-30":null,"2026-12-04":null,"2026-12-11":null,"2026-12-14":null,"2026-12-15":null,"2026-12-16":null,"2026-12-17":894,"2026-12-18":1051},"latestDate":"2026-12-18","latestVal":1051,"weeklyChange":1945}]},{"id":"bonds","number":"02","title":"채권시장","unitNote":"금리(%) · 주간변동(bp) · 국고채 3/10/30Y · 미국채 3/10Y","rows":[{"key":"kr_3y","label":"국고채 3Y","decimals":3,"changeType":"bp","market":"KR","source":"네이버 금융 (KR3YT=RR)","values":{"2026-11-30":3.672,"2026-12-04":3.74,"2026-12-11":3.557,"2026-12-14":3.557,"2026-12-15":3.515,"2026-12-16":3.478,"2026-12-17":3.503,"2026-12-18":null},"latestDate":"2026-12-17","latestVal":3.503,"weeklyChange":-5.4},{"key":"kr_10y","label":"국고채 10Y","decimals":3,"changeType":"bp","market":"KR","source":"네이버 금융 (KR10YT=RR)","values":{"2026-11-30":3.84,"2026-12-04":3.93,"2026-12-11":3.645,"2026-12-14":3.654,"2026-12-15":3.588,"2026-12-16":3.575,"2026-12-17":3.633,"2026-12-18":null},"latestDate":"2026-12-17","latestVal":3.633,"weeklyChange":-1.2},{"key":"kr_30y","label":"국고채 30Y","decimals":3,"changeType":"bp","market":"KR","source":"네이버 금융 (KR30YT=RR)","values":{"2026-11-30":3.887,"2026-12-04":4.01,"2026-12-11":3.814,"2026-12-14":3.795,"2026-12-15":3.785,"2026-12-16":3.801,"2026-12-17":3.865,"2026-12-18":null},"latestDate":"2026-12-17","latestVal":3.865,"weeklyChange":5.1},{"key":"us_3y","label":"미국채 3Y","decimals":2,"changeType":"bp","market":"US","source":"미 연준 FRED (DGS3)","values":{"2026-11-30":4.74,"2026-12-04":4.81,"2026-12-11":4.72,"2026-12-14":4.7,"2026-12-15":4.66,"2026-12-16":4.7,"2026-12-17":null,"2026-12-18":null},"latestDate":"2026-12-16","latestVal":4.7,"weeklyChange":-2},{"key":"us_10y","label":"미국채 10Y","decimals":2,"changeType":"bp","market":"US","source":"미 연준 FRED (DGS10)","values":{"2026-11-30":4.93,"2026-12-04":5.01,"2026-12-11":4.88,"2026-12-14":4.86,"2026-12-15":4.84,"2026-12-16":4.9,"2026-12-17":null,"2026-12-18":null},"latestDate":"2026-12-16","latestVal":4.9,"weeklyChange":2}]},{"id":"fx_commodities","number":"03","title":"환율·원자재·가상자산","unitNote":"원/달러(원) · WTI($/bbl) · 금($/oz) · BTC($) · 스테이블코인($B/원)","rows":[{"key":"usdkrw","label":"원/달러","decimals":2,"changeType":"diff","unit":"원","market":"KR","source":"Yahoo Finance (KRW=X)","values":{"2026-11-30":1331.469970703125,"2026-12-04":1316.3900146484375,"2026-12-11":1325.9100341796875,"2026-12-14":1323.3199462890625,"2026-12-15":1323.239990234375,"2026-12-16":1340.8900146484375,"2026-12-17":1353.199951171875,"2026-12-18":1345.6400146484375},"latestDate":"2026-12-18","latestVal":1345.6400146484375,"weeklyChange":19.73},{"key":"wti","label":"WTI","decimals":2,"changeType":"pct","market":"US","source":"Yahoo Finance (CL=F)","values":{"2026-11-30":82.4000015258789,"2026-12-04":83.1500015258789,"2026-12-11":77.19999694824219,"2026-12-14":77.5199966430664,"2026-12-15":76.08000183105469,"2026-12-16":78.33999633789062,"2026-12-17":81.51000213623047,"2026-12-18":80.30999755859375},"latestDate":"2026-12-18","latestVal":80.30999755859375,"weeklyChange":4.03},{"key":"gold","label":"국제 금","decimals":2,"changeType":"pct","market":"US","source":"Yahoo Finance (GC=F)","values":{"2026-11-30":3665.800048828125,"2026-12-04":3783.300048828125,"2026-12-11":3743.699951171875,"2026-12-14":3689.60009765625,"2026-12-15":3738.10009765625,"2026-12-16":3638.800048828125,"2026-12-17":3734.60009765625,"2026-12-18":3687.10009765625},"latestDate":"2026-12-18","latestVal":3687.10009765625,"weeklyChange":-1.51},{"key":"btc_usd","label":"BTC ($)","decimals":0,"changeType":"pct","market":"GLOBAL","source":"Yahoo Finance (BTC-USD)","values":{"2026-11-30":59535.66015625,"2026-12-04":45358.2890625,"2026-12-11":46930.4453125,"2026-12-14":45696.640625,"2026-12-15":44234.39453125,"2026-12-16":43988.5390625,"2026-12-17":44772.53515625,"2026-12-18":44700.53125},"latestDate":"2026-12-18","latestVal":44700.53125,"weeklyChange":-4.75},{"key":"usdt_mcap","label":"USDT 시총 ($B)","decimals":2,"changeType":"pct","market":"GLOBAL","source":"DefiLlama (USDT)","values":{"2026-11-30":173.67,"2026-12-04":173.08,"2026-12-11":172.31,"2026-12-14":172.42,"2026-12-15":172.41,"2026-12-16":172.45,"2026-12-17":171.69,"2026-12-18":171.66},"latestDate":"2026-12-18","latestVal":171.66,"weeklyChange":-0.38},{"key":"usdc_mcap","label":"USDC 시총 ($B)","decimals":2,"changeType":"pct","market":"GLOBAL","source":"DefiLlama (USDC)","values":{"2026-11-30":69.38,"2026-12-04":68.48,"2026-12-11":69.61,"2026-12-14":69.67,"2026-12-15":69.61,"2026-12-16":69.05,"2026-12-17":69.16,"2026-12-18":69.26},"latestDate":"2026-12-18","latestVal":69.26,"weeklyChange":-0.5},{"key":"usdt_krw","label":"원화 USDT (원)","decimals":0,"changeType":"diff","unit":"원","market":"KR","source":"업비트 (KRW-USDT)","values":{"2026-11-30":1348,"2026-12-04":1382,"2026-12-11":1356,"2026-12-14":1349,"2026-12-15":1359,"2026-12-16":1374,"2026-12-17":1355,"2026-12-18":1361},"latestDate":"2026-12-18","latestVal":1361,"weeklyChange":5}]}],"macro":{"kr_base_rate":{"value":3.25,"change_bp":25,"effective_date":"2026-11-26","source":"한국은행 (BOK)"},"us_base_rate":{"value":4.25,"change_bp":25,"effective_date":"2026-12-10","source":"미 연준 FRED (DFEDTARU)"},"kr_cpi_yoy":{"value":2.7,"period":"26-11","source":"통계청 (KOSIS)"},"us_cpi_yoy":{"value":3.7,"period":"26-11","source":"미 연준 FRED (CPIAUCSL)"},"updatedAt":"2026-12-18T07:03:00.000Z"},"realestate":{"source":"한국부동산원 R-ONE · KB부동산 (매주 목요일 공표)","latest":{"index":103.26,"date":"2026-12-07"},"prev1w":{"index":103.31,"date":"2026-11-30"},"prev4w":{"index":103.28,"date":"2026-11-09"},"prevYearEnd":{"index":94.86,"date":"2025-12-29"},"weeklyIndicators":[{"label":"서울 아파트 매매 (전주비)","value":"-0.10%","source":"한국부동산원 주간동향 (12/14 조사)","comment":"3주 연속 하락·낙폭 확대(송파 -0.76%, 강남 -0.45%)"},{"label":"서울 아파트 매매 (민간)","value":"-0.02%","source":"KB부동산 주간동향 (12/14 조사)","comment":"97주 만에 하락 전환, 매수 심리 위축 뚜렷"},{"label":"서울 매수우위지수","value":"42.3 (-2.1p)","source":"KB부동산 주간동향 (12/14 조사)","comment":"4주 연속 하락, 기준선(100) 하회로 매도자 우위 심화"},{"label":"서울 아파트 전세 동향","value":"96주 연속 상승","source":"한국부동산원·언론 보도 종합","comment":"매매가 하락 속 전·월세가 상승세 지속(탈동조화)"}]},"schedule":[{"country":"유럽·영국","datetime":"12-17 21:00 / 22:15","event":"영란은행(BOE)·유럽중앙은행(ECB) 기준금리 결정 및 라가르드 총재 기자회견"},{"country":"미국","datetime":"12-17 22:30","event":"주간 신규 실업수당 청구건수 · 12월 필라델피아 연은 제조업지수"}],"metricComments":{"kospi":"주초 AI 규제 우려로 약세 출발했으나, 미 반도체주 훈풍과 삼성전자·SK하이닉스 중심 기관 저가 매수세 유입으로 상승 전환","kosdaq":"반도체 소부장·성장주 투자심리 개선과 외국인·기관의 동반 순매수 유입이 지수 강세 견인","sp500":"주초 근원 생산자물가(PPI) 부담·AI 수익성 우려로 조정받았으나, 주 후반 기술·반도체주 급반등으로 상승 전환","nasdaq":"AI 규제 우려 소화 이후 마이크론 실적 기대감과 대형 반도체·AI 기술주 반발 매수세 유입으로 강세","kospi_foreign":"원/달러 환율 상승(원화 약세)과 AI 규제·연말 북클로징 경계감으로 차익실현 매도세 지속","kospi_inst":"주중 지수 하락을 저가 매수 기회로 삼아 반도체·대형주 중심으로 대규모 순매수 유입","kosdaq_foreign":"글로벌 기술주 반등에 연동해 코스닥 성장주·IT 업종 중심으로 순매수 유입","kosdaq_inst":"연말 수급 개선 및 중소형 기술주 반등 흐름에 맞춰 연속 순매수 확대","kr_3y":"주초 증시 변동성 확대에 따른 안전자산 선호로 하락했으나, 주 후반 미 금리 반등·외국인 국채선물 매도로 하락폭 축소","kr_10y":"주중 안전자산 매수세로 내렸으나, 17일 미 국채금리 상승과 국제유가 급반등에 따른 인플레 경계감으로 반등","kr_30y":"국제유가 급반등에 따른 물가 우려와 미 장기금리 상승 연동으로 장기물 투자심리 약화(금리 상승)","us_3y":"도매물가 둔화 신호에 따른 단기 금리 부담 완화로 주간 기준 소폭 하락","us_10y":"근원물가 부담 잔존과 주 후반 국제유가 급반등에 따른 인플레이션 재자극 우려로 장기금리 상승","usdkrw":"미 연준 금리 인상(4.25%) 이후 강달러 기조와 국내 증시 외국인 순매도(달러 수요)가 겹치며 상승 압력 확대","wti":"주초 공급과잉 전망에 하락했으나, 중동 유조선 피격(지정학 리스크)과 미 원유재고 감소가 겹치며 급반등","gold":"미 기준금리 인상·강달러 기조 및 미 국채금리 반등으로 무이자 자산인 금의 보유 매력 약화","btc_usd":"미 연준 금리 인상 이후 유동성 긴축 경계감과 위험자산 회피 심리 확산, 파생상품 미결제약정 급증에 따른 변동성·매도 압력 지속","usdt_mcap":"비트코인 조정에 따른 가상자산 시장 대기 자금 이탈과 미 스테이블코인 허가제(인가 접수) 도입 관망세로 발행량 소폭 감소","usdc_mcap":"미 연방 스테이블코인 인가 접수 등 제도권 편입 기대에도 연말 위험자산 자금 유출과 실사용 경쟁 심화로 시총 소폭 축소","usdt_krw":"원/달러 환율 상승과 국내 투자자의 디지털 달러·저가 매수 수요가 겹치며 시장 환율 대비 김치프리미엄(+1.4% 수준) 유지"},"comments":{"equities":"주초 AI 규제·수익성 우려로 동반 약세였으나, 주 후반 마이크론 실적 기대 등 반도체·기술주 반등과 국내 기관 저가 매수세 유입으로 일제히 상승 전환.","bonds":"주초 안전자산 선호로 하락했으나, 주 후반 국제유가 급반등(인플레 경계)과 외국인 국채 매도세가 겹치며 장기물 중심 금리 반등.","fx_commodities":"강달러·외인 증시 매도로 원/달러 상승, 중동 유조선 피격·원유재고 감소로 WTI 급반등. 금·BTC 약세 속 USDT·USDC 시총도 소폭 감소하며 코인 유동성 숨고르기.","finance_industry":"• [저축은행] 금융위, 지역·법인대출(최대 150억원) 및 대형사 주식투자 한도 완화 추진과 함께 레버리지 상품 투자 규제 강화 병행.\n• [증권·보험] 금융위, 증권사 유동성 관리 강화 '금융투자업규정' 개정안 의결 / 금감원 '보험모집감독반' 신설.\n• [스테이블코인] 미국 스테이블코인 허가제 시동(테더·서클 인가 접수 개시) 및 국내 은행권(케이뱅크 등) 블록체인 송금망 확장 움직임."},"newsContext":{"collectedAt":"2026-12-18T08:50:41.314Z","date":"2026-12-18","categories":{"equities":[{"title":"반도체 훈풍에 코스피 상승 마감…5,100선 회복 - 연합뉴스TV","source":"연합뉴스TV","pubDate":"Thu, 17 Dec 2026 07:56:00 GMT","link":"https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9UU041S0VpZXlkTzlzS2hla2MyLXRZU3J6Y2E5VVo1RHhLUDU1N1EwRW9uc0lWM3FWU1VHZHItX0c1YkExWEpHdG5taERRZnBGbzkzZHdwUENMXzktMThYeEV4RVlsRFU?oc=5"},{"title":"코스피, 종일 등락 반복하다 약보합 마감‥코스닥은 소폭 상승 - MBC 뉴스","source":"MBC 뉴스","pubDate":"Fri, 18 Dec 2026 07:19:28 GMT","link":"https://news.google.com/rss/articles/CBMidkFVX3lxTE02UFBuT0N0U0ZObWl4bGVPUHZxNUJsaERHa0NocF91R0Q0SUZuWHhnMEFoZnloQzExU2FWSzVfZzUzcDNUYWxjWHNManpXSkxJNVhxY2dJWTRTR1V5MXhueExyalpGUkFjbE0xNmZJaXE3Z3F3MHfSAXZBVV95cUxNTlN1SmhDd3VtWk5nVzQxQTJkbTUtdmY1UUdweFk2Vks3LThuZjJSU3dVV0xNYms5Tm4xbEJoMVo0VjY1LUdLeElNWWVEVFExbTg0NzRUUVlsc2dNZG8yRFZ0VFQyYWVHVHZremtUVE9ZOTdaR3N3?oc=5"},{"title":"코스피, 0.06% 내려 5,150선 마감…코스닥 0.5% 상승 - 연합뉴스","source":"연합뉴스","pubDate":"Fri, 18 Dec 2026 06:37:08 GMT","link":"https://news.google.com/rss/articles/CBMiW0FVX3lxTE5saUxNckRXX3g2T3VjX1dqcG1XT0UxaG40VkExWDBGYmVLQkNCc0Z3SzZ2Ynlqdi1Jb044Tzg0VkJEbExsb3ZSNGU3NmVEX1Z2dlVMYWZnam41Uk3SAWBBVV95cUxOdGh3WlQ3aTJmYnlVOXFsZ0lnSXl3SGtab2YtZGdlTWtxNGNWUGt0XzYxZUVpRGozRFJFV19DUG1RS001Z3BfWWRMVjNHQ2FSUms1Sy1nUDRsaXo0clBNc1A?oc=5"},{"title":"코스피, 2.4% 내린 5,010 마감…5천 선 간신히 사수 - KBS 뉴스","source":"KBS 뉴스","pubDate":"Tue, 15 Dec 2026 06:49:00 GMT","link":"https://news.google.com/rss/articles/CBMiW0FVX3lxTE1SaWEyaEtlZE5iRHV2UV9QYXZ3VHRkZDlGVHdKb1dlenZ2dHlJVVR5Y081YWxfN25uVEdqWkhlVFMxMHIzVWhKdkZzWlRpZTk2dGkwNEF5V0tkSDg?oc=5"},{"title":"코스피, 2.25% 오른 5,153선 마감 - YTN","source":"YTN","pubDate":"Thu, 17 Dec 2026 06:43:00 GMT","link":"https://news.google.com/rss/articles/CBMidkFVX3lxTE9hWnUxc05zaThfYXFEbmJJbmhWaVhlNVliZXllcHJRRksycGFSWVBmUXRsU2V1ZV96UlhUVDY1d3lkVzNWUzhMOGtmZlJFZGV2aXNneHlpYkxqLV9vcDBZUEJ5bEYwcHRYOGREcjhqaE5aNjRzMVE?oc=5"},{"title":"AI 규제 우려에…코스피, 5000선 턱걸이 마감 - 전자신문","source":"전자신문","pubDate":"Wed, 16 Dec 2026 06:46:14 GMT","link":"https://news.google.com/rss/articles/CBMiTkFVX3lxTE5KbHYwWVg2N0pab09pdGl6aXZiZWRwWTBVdFJJMm5TRnVBeVMtUHZwUlZLT2FyZ29zVHlwa3ZfZmVfal83bkVuajlzV09BZw?oc=5"},{"title":"코스피, 5,000선 강보합 마감…코스닥은 하락 - 연합뉴스TV","source":"연합뉴스TV","pubDate":"Wed, 16 Dec 2026 09:50:00 GMT","link":"https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBsWlUxRlhVSmNwRHRmN0gyVGx6VDdsdFY3ZEZwNUdaMXZEUUJ4R09RYjJjanRpNHlVWTc4MGcxQVZXSVFYWjdLYjVxLS11X1UtT2oxY0dhRWVQcFFuQVp1LW5BRDExOFU?oc=5"},{"title":"코스피, 2.36% 하락 마감‥막판 반등하며 '5천피' 턱걸이 - MBC 뉴스","source":"MBC 뉴스","pubDate":"Tue, 15 Dec 2026 06:54:47 GMT","link":"https://news.google.com/rss/articles/CBMidkFVX3lxTFBIMDl5cHNiRXNmZ3ZKYzVNdG1SWG5MVWdpUmJOWUxoT21HbG9xYzdaYlBZM09UeUFWRkFZTUVBM1ZBak9saDJWLWVsUWtEMFZMem4zYkxmVndVaUE1eEQybHIwWFNDa2pjRkQ5TzBvTUZoNnZBTmfSAXZBVV95cUxOOUpvc0VXcWF4Z2xaNEdmMmM4TlJkZy1nUzZfbGZhSVE2NFltQ2xSNE1NSkdZcnhGazg2eXhSWFQwMUFlcjkyaEl0TmRpVDllTzU1cWJvWGtmSWkyQndwVnRiNS1TaWZkUWtYcU1LOE5GNTNlS3pn?oc=5"}],"bonds":[{"title":"국고채 금리 일제히 상승…美 금리 반등·유가 상승(종합) - 연합뉴스","source":"연합뉴스","pubDate":"Thu, 17 Dec 2026 07:48:08 GMT","link":"https://news.google.com/rss/articles/CBMiW0FVX3lxTE9GN2pFWkJYWWhITV8zaUIxR2hsU21TaW1ZVUdJZWxwZ1Z5UU9WQ1VkcGdUWlNIcUFwelkydmtoUTFWZWdKdTRzYWZUX2pVc3NIdUJMbEZmWUhJN1k?oc=5"},{"title":"국고채 금리 일제히 상승…외인 국채선물 매도 지속(종합) - 매일경제 마켓","source":"매일경제 마켓","pubDate":"Fri, 18 Dec 2026 07:45:16 GMT","link":"https://news.google.com/rss/articles/CBMiUkFVX3lxTE5xQ1JwSW5oN3NtR243YVBUNGNhWS1DeXc4aUlUTHFsQmpObXZWWkZ0eXRJU1RIaGYyTW5ydVBqbFdhYWVBeWtXWFUzYnMxaVB3aFE?oc=5"},{"title":"국고채 금리 일제히 상승…美 국채·유가 상승에 장기물 약세 - 산경투데이","source":"산경투데이","pubDate":"Thu, 17 Dec 2026 08:05:21 GMT","link":"https://news.google.com/rss/articles/CBMicEFVX3lxTE85QTZDM2p3VDVYaV9wazVhTW9UWFNMNzRDUC1YaU1SODhqSXNiQ0R4dlNHRGhOdUU0Y2tfNTlSd1ZVZEpULW9hWkFPWWg5UlhXb2k0eEdHTnA3T01fcXhWam5qMUlSRGpwZ05ibWNDMFHSAXRBVV95cUxNbG1NcXRaQXF6V0FRc243SW5tVVRxWkdQZThoQVR5dld6cS0tV1cwUlptTlNQQVFFc21qSzhYd05OaGxFSW01R2xPVEw1aDh5WHJvSDhCcjMtQ3llemlfRUxMd2k4TUx6VThkVXlvdEJ1QnJkVg?oc=5"},{"title":"[채권-마감] 금리 상승…美 국채 금리 급등·外人 대거 매도 - KB Think","source":"KB Think","pubDate":"Fri, 18 Dec 2026 07:57:55 GMT","link":"https://news.google.com/rss/articles/CBMickFVX3lxTE93RVdwZkRiN3dGQzVCcDFwTUVsMjdtTk1RMXpHTHZoRXpWN054Mkk4M3gySXFHWTQ4RWlMWmNwWUFXMV8zZURRQjQyUU1rU1BBRWJpWVlucmhyVzNwMjU3dlZOUlJPbmRrdmdfV05OMVFodw?oc=5"},{"title":"채권시장 강세…국고채 3년물 금리 연 3.531% 마감 - nbn 시사경제","source":"nbn 시사경제","pubDate":"Wed, 16 Dec 2026 00:39:28 GMT","link":"https://news.google.com/rss/articles/CBMiakFVX3lxTE81WHNVQkdqcXNZUzVfTUlKejNnQ19UQUwycjdsU2h1M0FHVEdOTXF5OThxbEp5LUVsZ19yaVRyU2g0OGpRTWxVMjUxMWY3RzFDc3JaRnpqeGdoY3B0S1doWllMRWFFN1ZRZ0E?oc=5"},{"title":"코스피 상승폭 축소에 국고채 금리 장기물은 하락(종합) - 연합뉴스","source":"연합뉴스","pubDate":"Mon, 14 Dec 2026 08:02:33 GMT","link":"https://news.google.com/rss/articles/CBMiW0FVX3lxTE9BNUJJY1RFc0IyVG03eUdIMnJfOTVqcFZXUnJYeXk0NlpHUEItUEVaYS1IaDB3bGNMRFpWVzZEbzF3OVl5UlJYYnZPLVc1dE15YWpRRnV1R1kyelE?oc=5"},{"title":"삼성증권 \"최근 국고채 강세 2022년 말과 유사…금리 반등 경계\" - 매일경제 마켓","source":"매일경제 마켓","pubDate":"Thu, 17 Dec 2026 07:10:48 GMT","link":"https://news.google.com/rss/articles/CBMiUkFVX3lxTE40eXpsVUstZWhCYnhyeUpnLTUxMElvRDNINHp0SXFPeXFTMXoxc0pBU3JRcTJKamNVTng5eXlybXhWWUJIa19CS3VGdDV4dnVkSUE?oc=5"},{"title":"美금리 약세에 外人 매도세까지…국고 3년 4.9bp↑ - KB Think","source":"KB Think","pubDate":"Fri, 18 Dec 2026 02:05:11 GMT","link":"https://news.google.com/rss/articles/CBMickFVX3lxTE83WDRjVV9hc2RmSmpLcktvUmlPMDVXalBvVks3c2FvRXNCdEt2NjVERXNjQkZmS2xndkVYR19WQlQzVjlMcjZxTVBFenVzRV9PckdzVVdQUE5xZk5xOU96cFh3VzdmSDVMVDRqVjBVODgyZw?oc=5"}],"fx_commodities":[{"title":"원달러 환율 1344.8원 마감…WTI 4.05%↑, 국제 금 2.63%↑ - 중기이코노미","source":"중기이코노미","pubDate":"Fri, 18 Dec 2026 01:03:11 GMT","link":"https://news.google.com/rss/articles/CBMiakFVX3lxTE91SkdxLVpZWUQxVXVfOWM5RnFOUUtXMDRmUVVMamQzQ3VhLUk1TmFBckVnYVRvcWxwX1ZkZXJ3ZFQ5My1FYlRFMVIxQjdDdmg0M201YWlDbFRzeDZNMFI4bThudzZLUWtCNGc?oc=5"},{"title":"국제유가 4개월 만에 최저…WTI 배럴당 76달러로 떨어져 - 부산일보","source":"부산일보","pubDate":"Wed, 16 Dec 2026 00:03:47 GMT","link":"https://news.google.com/rss/articles/CBMieEFVX3lxTFBjbFB3bDhBc3FZcGxLUU9BeHZhT25FLVJCZUlic1YxZmRHekdVcDVrT2dFcmJIdlNhRVpqRm5IYkg1bzJ4R1ljaE1HYVRIcXd1X0RBOWVwekJZLXVUYUxUUzZ2eDdlTF83NlllWmM3NHB1dEtZZWhZTg?oc=5"},{"title":"[서학개미 생존공식] 원·달러 1,350원 아래로…엔저·강달러 경계는 여전 - 코인리더스","source":"코인리더스","pubDate":"Thu, 17 Dec 2026 05:47:53 GMT","link":"https://news.google.com/rss/articles/CBMiSkFVX3lxTFB1MU5KRHFzbUE0NnJXU25DMzJ0V2lmMVRTTUF2NTlkWmlmVXdwQTlDb1gtQXl1UDZHcjNBUnlKQV91V3ZBVnExUXBn?oc=5"},{"title":"국제유가 20% 급락에도 엇갈린 LCC 주가…11월 급등, 6월엔 하락 - 이투데이","source":"이투데이","pubDate":"Thu, 17 Dec 2026 08:19:00 GMT","link":"https://news.google.com/rss/articles/CBMiVEFVX3lxTE13T2tVd0NNU2hZWEctSDJuSXU1Wno5b1pkNksxeVplMi1mTEhqMFRqb0duTVhlT3lXc1hHbVFEeldOWFVxSWRZYzM1R0I2dEVGX0tCeA?oc=5"},{"title":"WTI 76달러·브렌트유 83달러…국제유가 8월 초 이후 최저 - news.sbs.co.kr","source":"news.sbs.co.kr","pubDate":"Tue, 15 Dec 2026 21:44:00 GMT","link":"https://news.google.com/rss/articles/CBMiZkFVX3lxTE1zdlgyb0UtdzN4cC1TbTh0NURKRXZueER0UGVnaXY2azlFY0EzcnFKaW9iZDE1VjQ3Z2t0b3A4U3dDSlF6aTJleWVOa2ZSaGgxbFVMS3FsYlZoMFdrTTNfc0JUMmo3UQ?oc=5"},{"title":"[오늘의 경제뉴스] 국제 금값 13% 내릴 때 국내 24% 하락…왜? - 뉴스버스","source":"뉴스버스","pubDate":"Sun, 13 Dec 2026 22:20:53 GMT","link":"https://news.google.com/rss/articles/CBMiakFVX3lxTE5HT2k5djJ5ZThiOFdjeXdtVW9KRmgxSmQ2MzJJQmc1dGhzc29LaE1XZDJKRXRTWUVSZTFsOGtVMmZyREhBd1I2X25JZUJIN2RzbUpKY2xLaTdyZzVnb1pfejFWUndLTV82UlHSAW5BVV95cUxNQUw5b3k1RU9Nc2RuYUNDTGh4SU5MSlhIUUUwN1lQZXRkVXlYR3FhTzJadjJWMHN5SjFxNHpESHdabVhhcU9nS2ZyNDZ0UENLeWVFVnlHSDlJc0R3R0J0OFZxT3l3blFaQzZNVGx0QQ?oc=5"},{"title":"WTI 유가 전망 — 80달러와 100달러가 가르는 2026년 4분기 - Mitrade","source":"Mitrade","pubDate":"Wed, 16 Dec 2026 08:00:00 GMT","link":"https://news.google.com/rss/articles/CBMijgFBVV95cUxOVFp1NlhIbXFFdWtFZVNHeUFNdHExVEo5RFhNa3d2bk1ERkN1RjBmdGQ5SlQ3QTBmblRVcTNKNjlpMU1abE5sa0hlMXl0RnhYT2RldU54Zl9xTWh1M1NPN2g4X09yUDB2OW5wRmRyeDNsZzM0eVo5TlhiSjk3MFlDdHdPa2x0VDY3X1hhQjhR?oc=5"},{"title":"\"원·달러 환율 1250원이 적정…막대한 경상흑자가 떠받칠 것\" - 블루밍비트","source":"블루밍비트","pubDate":"Thu, 17 Dec 2026 09:23:20 GMT","link":"https://news.google.com/rss/articles/CBMiUEFVX3lxTE93ZlVDVm9DdWNTVU52Wk5MMWRvd1pJZG5SNUVEc3FrS19mQjk5YTBzbGxTU29kUC12UDBWNDJ4OHRNaEJUU0FZZWI4R255WTNG?oc=5"}],"stablecoin":[{"title":"서클, 스테이블코인 선두…USDC 실사용 경쟁선 뒤처지다 - BeInCrypto","source":"BeInCrypto","pubDate":"Thu, 17 Dec 2026 16:37:49 GMT","link":"https://news.google.com/rss/articles/CBMic0FVX3lxTFBBYjdDN0dhQm9OYk9HVkJwWE1vc2RSenVCdzNfLXZFNUlTdUwzS0JPVlpySE9KMFA4RUFTQW00OHNhMzYwU0JIWkktTWtMZkNTV1EyY210SGlzSEUxTExsWWI1OXNjQU9pMldOUUUweWxZS0U?oc=5"},{"title":"[코인이담] 美 스테이블코인 허가제 시동…테더·서클 운명은? - Daum","source":"Daum","pubDate":"Tue, 15 Dec 2026 01:58:55 GMT","link":"https://news.google.com/rss/articles/CBMiRkFVX3lxTE5SNlVUQkQtMmU1NXpEVjhiLXhBbXRpcWRKaWZZd091Sm0yUzdWYTdzRjRCY29YT0hDdFBXbHFrSWMwMGljZVE?oc=5"},{"title":"테더(USDT)·서클(USDC) 미 인가 접수 개시…케이뱅크·스텔라루멘(XLM) 송금망 확장 - 제민일보","source":"제민일보","pubDate":"Tue, 15 Dec 2026 19:51:31 GMT","link":"https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5zQXJpTnphVXMzdUtqOEFoSXkzQm0tRjNrRUJ6TXF2NlQtdTdzUzlFU3BGeGhqdVpvaG9tQkhtLWVWS0FUQ1pCUGpra1VZT3YtSUI0dGhjT3g1M29yYzMtQWd5dS1GLUE?oc=5"},{"title":"조용히 몸집 불리는 스테이블코인 … 명확한 규제가 혁신 이끌어 - 매일경제 마켓","source":"매일경제 마켓","pubDate":"Wed, 16 Dec 2026 07:27:24 GMT","link":"https://news.google.com/rss/articles/CBMiUkFVX3lxTE1Xem5hUDFXdjF5U3BGWUZWaW94ZURfbkNNUVEtQTV4ZVR6bXZGZ2lDNWlaM052Ul9NWmR1ZzlFNVo3bHc5MW1ESnF3NU5feEwwTnc?oc=5"},{"title":"러시아 하원, 스테이블코인 VAT 면제안 가결…브라질은 고객자산 보호 강화 - 블루밍비트","source":"블루밍비트","pubDate":"Thu, 17 Dec 2026 19:20:28 GMT","link":"https://news.google.com/rss/articles/CBMiUEFVX3lxTE5XSlZYSVhyQWJsMVdhRHVNbkVsdEMwU0Rmb0UzZWEtbUxLRF94bWVZSW92amNSYXB2OWZ6UXI4Q3ZZQmtySzFWem1wM0xzTDZh?oc=5"},{"title":"\"현 VASP 규제론 원화스테이블코인 활성화 못해…별도 유통법 필요\"[인터뷰] - 이데일리","source":"이데일리","pubDate":"Tue, 15 Dec 2026 21:55:03 GMT","link":"https://news.google.com/rss/articles/CBMigAFBVV95cUxOQzdjYmROVkNlcTduN0JJUTQtSWpnMDJpeWQ5Q09RMjZnOXNHcDBuYXdxMGZjR1ZVVDZFOEZzSVBOSFU4LTB2bERxbW4wamd6MUpIVDBkeVh2UXpTVTA5OGdMZ0JEX3MyUWxsbXN5UmE1czRvbUdrN3ZZOURXZHhYRA?oc=5"},{"title":"'오픈USD' 출격… 글로벌 공룡기업 손잡고 스테이블코인 판 흔든다 - :: 위즈경제 ::","source":":: 위즈경제 ::","pubDate":"Tue, 15 Dec 2026 08:00:00 GMT","link":"https://news.google.com/rss/articles/CBMiVEFVX3lxTFBNVjQ0RFlwQTVVUnZTNEdEbU1SbENlYTJwdVluUGhBOGVTQUN4VHFGaEd5RUdQY19ma3ktYmQwTnJkQkJqaWR2Z3E0SkhIS3pZaUVJUQ?oc=5"},{"title":"서클, 브라질 중앙은행 문 두드렸다…USDC 직접 거래 추진 - 디지털투데이","source":"디지털투데이","pubDate":"Wed, 16 Dec 2026 05:52:46 GMT","link":"https://news.google.com/rss/articles/CBMic0FVX3lxTE1qOFlJQ0JreWhwRW9kSUxVcUpacHhpZkJBMkxNeGVzQmVURVhxOW1LRGc3bzlFLWpWYmJaUlYxVWRVNTFSYWtlRkVPdWs3eEwwOTZxdE1lcFdodFZUU1lJN0VXZDhDUUZpdk9ITUVNMkFCTlk?oc=5"}],"realestate":[{"title":"민간통계서도 꺾였다…KB부동산 \"서울 집값 97주 만에 하락 전환\" - 연합인포맥스","source":"연합인포맥스","pubDate":"Thu, 17 Dec 2026 06:19:37 GMT","link":"https://news.google.com/rss/articles/CBMicEFVX3lxTFBVSXdhQTBvNjBGUndielRpZ0I1TkkzVEd6OGhzdUYxTl9aM3pyTUJ1TUExLTRIYzZna3psWWdaVGhXTW9JdEtNbkFmVmJuZXhDdlVjNUJGUHBsUHZEcU5lX2RZZlkza3d6XzZVN1BXU2w?oc=5"},{"title":"[이슈체크] 서울 집값 하락 가속…질서 있는 안정 가능할까 - 조세금융신문","source":"조세금융신문","pubDate":"Thu, 17 Dec 2026 05:02:42 GMT","link":"https://news.google.com/rss/articles/CBMiY0FVX3lxTE9EbUR1NDVTNGhCcTMxZFRQYUJRQ01MZU5DTUV5VlplU1A2UFBGeHZtOExaWkFJOF9Wd3gySTNsTXFGaS15c3JqX2hYTkRHdFY1NjNjWm9BSTVCcFRFRld5RW5GYw?oc=5"},{"title":"서울 아파트값, 민간 통계서도 하락 전환…96주 연속 상승 끝 - 뉴시스","source":"뉴시스","pubDate":"Thu, 17 Dec 2026 08:20:00 GMT","link":"https://news.google.com/rss/articles/CBMiYEFVX3lxTFBIZDhzSjRncDFFb09FSTdWZGZGSWpxZG5MZTNYcXEtcl9qZllCQUNMSW0tTVVuZ0JyR05oU1ZRSnFuM01Yd2VHdDlsOEYzbkEydmJEZVM0dFJPNS1wV0t1ctIBeEFVX3lxTE8wM2tBTEhsdnpFRnBXR1ozOUotOUltanZaNjFtaTZRQ2pJWUlJZHJkTGFQOVd0SDdVd3M5amRKMUEwem9VdXVBNXhqZlB5N0RDRGdiZTNRemxIVmxDaDd0VEUtdjF0akhBWjNibVZ2WUExaHByczRqeg?oc=5"},{"title":"꺾인 매수심리에 집값도 휘청…서울 매수우위지수 44.4 ‘연중 최저’ [코주부] - 서울경제","source":"서울경제","pubDate":"Fri, 11 Dec 2026 22:40:00 GMT","link":"https://news.google.com/rss/articles/CBMiUkFVX3lxTE52YW5adk1VSFV4OEZrVmtRd3BqVDJ2Z3RBNThJSS1VaWw0MWRlMDhCTWVrSmVRbXp3M2lkZ0ZpRmgzX3N4LUMyOFJ3dWxndFZCVEHSAVNBVV95cUxPOUR2Ry1aRjdUbXpyMmhRcUZKUldaM0ZROWlwVnhicUFFUVBnUTNsYXJNZEtvd0RqS0F2SzBETXNyVzJSaGNuOTF0akN3NVZxdlJhRQ?oc=5"},{"title":"\"서울 집값 뭘 믿어야 해?\"…여긴 \"하락\" 저긴 \"상승\" 통계 엇박자 - 머니투데이","source":"머니투데이","pubDate":"Sun, 13 Dec 2026 18:37:00 GMT","link":"https://news.google.com/rss/articles/CBMiakFVX3lxTFAzbXkwb05yN29wM3BTWmpOeXRFeEhwUnE1ZFFXZzVzanJjOEdudXBOWGhTa3pualhoOUVUT3A5RFNiMkFzSHJvaUotcnp2cjF0b3BId2NSVjFMNVRjSW4zSUxza3oyQ2JKVmfSAW9BVV95cUxNcVViZ2xfbGNrUjVCUncxNFhjbExuQktqYnItMmlhMGhuUkpBOVpfMG5tX0ZhVXZGTk5HNk1KaU9yQy1lLTM2NWNUYlF3YWtWclJUSmtnalBRTzdndnVtb2dKZ1FvUldQdFpDdWlKLWs?oc=5"},{"title":"서울 아파트 매매가 97주 만에 하락 전환…매수우위지수 4주째 내리막 - 공감신문","source":"공감신문","pubDate":"Thu, 17 Dec 2026 08:14:39 GMT","link":"https://news.google.com/rss/articles/CBMiaEFVX3lxTE1nOFdQcHJOeE5sb1VTQmd4YksxV3A3OGw1dEZDbVUyWjFqVVY0UWJkX0JvZDR3T3BjaVJ5X2lGQ2FIbGNYaW1PMkhJd0lIZGVpbFNNTzcwMi1WTHQ3bzQ0VUhBN0dWeWZj?oc=5"},{"title":"“집값 오른다더니 이젠 팔겠다는 사람만”…서울 아파트 시장에 무슨 일이 - 핀포인트뉴스","source":"핀포인트뉴스","pubDate":"Sun, 13 Dec 2026 02:48:47 GMT","link":"https://news.google.com/rss/articles/CBMic0FVX3lxTFA4Vmd1RFVDaVVSMFpMV081MU1kYjhMQzgzTWdHcXZIRTlWWDd6amNodlZPdUZZZVhBWjhjMDBiSGJWZUpmUjRfQlBiLW5JWF94UHh2UnNiTHRCcW5ZUXFGNW0xX2FrTmhuYlNYMFRYUHlSUWvSAXdBVV95cUxPUFQwU0o5em1RUGhZdlZpSWgyMEhxSjhPenYwdGRjSXdWX3NPSDcxMjdwdjA2bWpMRHhERkpjU1gxanotWFcxaWJHdHY4ZU1KbnNHX2JnWmJkS1JtcHc2S0F5M0JyYjZJMkZ3T1FWN1RXQ28xdXlDWQ?oc=5"},{"title":"서울 아파트값 2주 연속 하락, 전세가는 96주째 상승 - kmjournal","source":"kmjournal","pubDate":"Wed, 16 Dec 2026 01:18:47 GMT","link":"https://news.google.com/rss/articles/CBMia0FVX3lxTE9xVVRQcWJkVktsbERZalBEdzFuQUpFTTV4SDFWOVEzV21kQU1mbXFlSFpvdjhEVkNKT2Fqb3lNNWdOVUdmTXR3QmhNZV9NWGZtVE1UM0NQSnVTdmhMZlBwSlZMNXBsWEtJVkFB?oc=5"}],"finance_industry":[{"title":"보험사 위험관리 공시 확대… “시장 감시 기능 높인다” - 한국보험신문","source":"한국보험신문","pubDate":"Sun, 13 Dec 2026 15:00:00 GMT","link":"https://news.google.com/rss/articles/CBMia0FVX3lxTFA4TElmWHc1ZElQNzkyYUlTMHYxZDlIQXpHWXR0QmQ2b3MxSjVYWDFyZEQ2N3ZNSFl6eGE1SWJ4NnFUT2lHcXdqVTBGejFCbW5zckdoY284V1llQlhCRDhYbkRsUXozZlFwam5v0gFvQVVfeXFMTVczSFFmM3VPSV9tZGlPMG1nbDlYMGFXYXZnaTFDalJ2Ul9SZmwtcDNRdVoydXZfS1pKMWw3Vm1pOVhNdHVCZVBETHhwekZjb1BmWUMzTTJPTjF1WTdzM3NiWXFYSWdTTU94X1lvVnpj?oc=5"},{"title":"PF 부실 막으려다 지역 자금줄 죄나…지방은행·2금융권 규제 부담 - 투데이신문","source":"투데이신문","pubDate":"Wed, 16 Dec 2026 23:40:54 GMT","link":"https://news.google.com/rss/articles/CBMia0FVX3lxTFBjOHJDOE52dndub2hSLS13MFRsOE1lSmh6Nl9ETFB1cEItS3E3TVdzVHdQV1R1YlRPM1NTMW1tWS1VSWh4Z09IbUFGeU5xZmR5NGEwWWt1dGZsT0Y5VFJEVGNKRWN2QjVpYzE00gFvQVVfeXFMUDc3bHJLMDd0ekNoNHFNdXlLT09rbFZKOEdKbTlyZmRGeEwxVF9xWkZlWW84d3ZJUGlfN1plQUVITmtlOGQyOXI5VzYtTFFYczRTa2Y5VS1jWTRuWkZLUWlFVC04Yl9rR0lDQmItdVU4?oc=5"},{"title":"금융위, 저축은행 레버리지 상품 투자 규제 강화 - 서울경제TV","source":"서울경제TV","pubDate":"Wed, 16 Dec 2026 00:12:38 GMT","link":"https://news.google.com/rss/articles/CBMiZEFVX3lxTE1CbkNubm15OGg5WDJoVkJsVktWck5TdVVfUnRkWUVSSEI4aVY3Zk1aanRaVW93TGpoU01oWWJmczFzclVKT2tqR1NKWXQwLUxqbFJZZWdUVkp0Z1hwYW9PMFpEMGE?oc=5"},{"title":"저축은행 규제 두 갈래 손질…지역대출 문턱 낮추고 레버리지 위험 더 본다 - 조세일보","source":"조세일보","pubDate":"Tue, 15 Dec 2026 21:30:00 GMT","link":"https://news.google.com/rss/articles/CBMidEFVX3lxTFBSamtmTjhUYnlTV1ZaRUdueU9VZzkxZjFDLS1CTFJ5RThHWGVNUjgyYmJKeXYyRzNybHFqc0s4dnhoaHpuLVlhbEQ4cjlFZk1sYmhhdDA0RFRMQ0NQbkpVeFVzQklEWmp2OXU1VUVqN1N2cElD?oc=5"},{"title":"증권사 유동성 관리 강화 위한 '금융투자업규정' 개정안 의결 - Daily NTN","source":"Daily NTN","pubDate":"Thu, 17 Dec 2026 00:44:09 GMT","link":"https://news.google.com/rss/articles/CBMiakFVX3lxTE80SGR5eHZXdWFvanplb2tPQkczT0pBV3I2S2xYSkNiM3VNbE1VbnZ2MHFJM1hLOGtEc1F4azVaRG52dmJZYm1CNThzUDhYN1VxMlVvRkNnNWg5enowYllTbEZIcWoxNTE0NHc?oc=5"},{"title":"[손보 결산] '이익의 질' 키우고 '자본 규제' 직면한 시험대 - www.ebn.co.kr","source":"www.ebn.co.kr","pubDate":"Thu, 17 Dec 2026 06:01:02 GMT","link":"https://news.google.com/rss/articles/CBMiaEFVX3lxTFB5SnVWWkNUNno0dFkyRGktdnBoRGRIb3dBSTNldFBIMy1tRmdrRzlDR2FwX01pWEF5aXdLVlVEQkZZNldhNmJyZW1MbDNBS2JRdjhnY09KZVRSR2JYR284ZjE4Z0FYdjdm?oc=5"},{"title":"저축은행 대출·투자 규제 완화…법인 대출 한도 최대 150억원 - 이투데이","source":"이투데이","pubDate":"Tue, 15 Dec 2026 21:00:00 GMT","link":"https://news.google.com/rss/articles/CBMiVEFVX3lxTFBjSTV4T0tVYlU3OEJpTUJCX2NCT2lQQUV6R0c4UmlDZ0lBSW02LU5EUk5FeXM2RFFqYnZiWDJjV0FkSXp0azZBTWxmLXlHa3dhak10dg?oc=5"},{"title":"대형 저축은행 주식한도 2배, 자본규제는 빠졌다 - 세이프머니","source":"세이프머니","pubDate":"Thu, 17 Dec 2026 02:25:23 GMT","link":"https://news.google.com/rss/articles/CBMibkFVX3lxTE0yeW9BTG12czViUGRfZ2NpOWIwa01qb0J4b0J1U01XLXNXSGVselpnMm4wQy1sU2NWcWx5elIzX1JYLWp6ZWZlcV9xcUxEQW5PVEJaRE54cmxJSjFWNnQtdTMwR0NjWXJmMmtWRDR3?oc=5"}]}}}];
 
 const esc = (s) => String(s ?? "")
   .replace(/&/g, "&amp;")
@@ -884,7 +906,7 @@ function renderTimeSeriesCard(section, meta, commentText, metricComments, newsIt
 
 function renderReport(data) {
   const { meta, sections, macro, realestate, schedule, metricComments, comments, newsContext } = data;
-  document.getElementById("reportTitle").textContent = (meta.reportTitle || "WEEKLY FINANCIAL BRIEF") + " · v3";
+  document.getElementById("reportTitle").textContent = (meta.reportTitle || "WEEKLY FINANCIAL BRIEF") + " · v4";
   document.getElementById("reportMeta").textContent =
     `${meta.year}년 ${meta.monthLabel} ${meta.weekLabel} · 기준일 ${meta.targetDate} · 주간비교 ${meta.prevFriday} 대비`;
 
@@ -953,7 +975,7 @@ function renderReport(data) {
     ${eqSec ? renderTimeSeriesCard(eqSec, meta, "", metricComments, null, "sec-equities") : ""}
     ${flowSec ? renderTimeSeriesCard(flowSec, meta, comments?.equities || "", metricComments, cats.equities, "sec-flows") : ""}
     ${bondSec ? renderTimeSeriesCard(bondSec, meta, comments?.bonds || "", metricComments, cats.bonds, "sec-bonds") : ""}
-    ${fxSec ? renderTimeSeriesCard(fxSec, meta, comments?.fx_commodities || "", metricComments, cats.fx_commodities, "sec-fx") : ""}
+    ${fxSec ? renderTimeSeriesCard(fxSec, meta, comments?.fx_commodities || "", metricComments, [...(cats.fx_commodities || []).slice(0, 3), ...(cats.stablecoin || []).slice(0, 3)], "sec-fx") : ""}
 
     <div class="grid-2" id="sec-macro">
       <section class="card">
@@ -1063,33 +1085,38 @@ function renderPrintSummary(data) {
   const bondRows = sections.find((s) => s.id === "bonds")?.rows || [];
   const fxRows = sections.find((s) => s.id === "fx_commodities")?.rows || [];
 
-  const prevMonthDate = meta.prevMonthEnd;
+  const cols = meta.columns;
   const prevWeekDate = meta.prevFriday;
-  const prevMonthShort = meta.prevMonthLabel || "전월말";
-  const prevWeekShort = prevWeekDate ? prevWeekDate.slice(5) : "전주말";
 
   const groups = [
     { cat: "주식", rows: eqRows },
     { cat: "채권", rows: bondRows },
-    { cat: "환율·원자재", rows: fxRows },
+    { cat: "환율·원자재·코인", rows: fxRows },
   ];
+
+  const colHeadersHtml = cols.map((c) => {
+    const cls = c.kind === "prevMonth" ? "p-pm" : c.kind === "anchor" ? "p-an" : "";
+    const topLbl = c.kind === "prevMonth" ? (meta.prevMonthLabel || "전월말") : c.dayLabel;
+    return `<th class="${cls}">${esc(topLbl)}<br/>${esc(c.weekday)}</th>`;
+  }).join("");
 
   const tableRowsHtml = groups.map((g) => {
     return g.rows.map((r, idx) => {
       const chg = fmtChange(r);
       const pCls = chg.cls === "up" ? "p-up" : chg.cls === "down" ? "p-down" : "p-flat";
-      const pmVal = prevMonthDate ? r.values?.[prevMonthDate] : null;
-      const pwVal = prevWeekDate ? r.values?.[prevWeekDate] : null;
-      const curVal = r.latestVal;
       const catCell = idx === 0 ? `<td class="cat" rowspan="${g.rows.length}">${esc(g.cat)}</td>` : "";
       const rsn = metricComments?.[r.key] || "—";
+      const valCells = cols.map((c) => {
+        const v = r.values?.[c.date];
+        const tdCls = c.kind === "prevMonth" ? "num p-pm-td" : c.kind === "anchor" ? "num p-an-td" : "num";
+        const isLatest = c.date === r.latestDate;
+        return `<td class="${tdCls}">${isLatest ? "<strong>" + fmtNum(v, r.decimals) + "</strong>" : fmtNum(v, r.decimals)}</td>`;
+      }).join("");
       return `
         <tr>
           ${catCell}
           <td class="nm">${esc(r.label)}<small>${esc(r.source || "")}</small></td>
-          <td class="num">${fmtNum(pmVal, r.decimals)}</td>
-          <td class="num">${fmtNum(pwVal, r.decimals)}</td>
-          <td class="num"><strong>${fmtNum(curVal, r.decimals)}</strong></td>
+          ${valCells}
           <td class="chg ${pCls}">${chg.text}</td>
           <td class="rsn">${esc(rsn)}</td>
         </tr>
@@ -1123,24 +1150,21 @@ function renderPrintSummary(data) {
   document.getElementById("print-summary").innerHTML = `
     <div class="p-banner">
       <div>
-        <div class="p-eyebrow">WEEKLY ECONOMIC &amp; MARKET MONITOR · EXECUTIVE 1-PAGE SUMMARY</div>
-        <h1>${esc(meta.reportTitle || "WEEKLY FINANCIAL BRIEF")} · v3</h1>
+        <div class="p-eyebrow">WEEKLY ECONOMIC &amp; MARKET MONITOR · A4 LANDSCAPE 1-PAGE SUMMARY</div>
+        <h1>${esc(meta.reportTitle || "WEEKLY FINANCIAL BRIEF")} · v4</h1>
       </div>
       <div class="p-meta">
-        <strong>${esc(meta.year)}년 ${esc(meta.monthLabel)} ${esc(meta.weekLabel)}</strong><br/>
-        기준일: ${esc(meta.targetDate)} · 주간비교: ${esc(prevWeekDate)} 대비
+        <strong>${esc(meta.year)}년 ${esc(meta.monthLabel)} ${esc(meta.weekLabel)}</strong> · 기준일: ${esc(meta.targetDate)} · 주간비교: ${esc(prevWeekDate)} 대비
       </div>
     </div>
 
-    <div class="p-sec-title">01 핵심 금융시장 지표 요약 <span class="u">전월말(${esc(prevMonthShort)}) · 전주말(${esc(prevWeekShort)}) · 금주 최신값 · 주간변동 및 주요 변동 요인</span></div>
+    <div class="p-sec-title">01 핵심 금융시장 주간 흐름 및 변동 요인 <span class="u">전월말 · 주차 마감일 · 금주 영업일(월~금) 전체 흐름 · 주간변동</span></div>
     <table class="p-table">
       <thead>
         <tr>
           <th>구분</th>
           <th>지표 (출처)</th>
-          <th>${esc(prevMonthShort)}</th>
-          <th>전주말</th>
-          <th>금주말</th>
+          ${colHeadersHtml}
           <th>주간변동</th>
           <th>주요 변동 요인</th>
         </tr>
@@ -1156,7 +1180,7 @@ function renderPrintSummary(data) {
     <div class="p-grid-2">
       <div class="p-box">
         <div class="p-sec-title" style="margin-top:0">02 거시경제 · 서울 부동산 <span class="u">최신 공표 기준</span></div>
-        <table class="p-table" style="margin-bottom:4px">
+        <table class="p-table" style="margin-bottom:3px">
           <thead><tr><th>구분</th><th>한국 (한은·통계청)</th><th>미국 (FRED)</th></tr></thead>
           <tbody>
             <tr><td><strong>기준금리</strong></td><td class="num">${fmtRate(macro?.kr_base_rate?.value)} (${esc(macro?.kr_base_rate?.effective_date || "—")})</td><td class="num">${fmtRate(macro?.us_base_rate?.value)} (${esc(macro?.us_base_rate?.effective_date || "—")})</td></tr>
@@ -1169,14 +1193,14 @@ function renderPrintSummary(data) {
       <div class="p-box">
         <div class="p-sec-title" style="margin-top:0">03 주요 경제일정 · 금융업 동향 <span class="u">KST 기준</span></div>
         <ul class="p-list">${schedList}</ul>
-        <div class="p-sec-title" style="margin-top:5px">금융업 주요 동향</div>
+        <div class="p-sec-title" style="margin-top:3.5px">금융업 주요 동향</div>
         <ul class="p-list">${finLines}</ul>
       </div>
     </div>
 
     <div class="p-foot">
-      <span>데이터 출처: Yahoo Finance · 미 연준 FRED · 네이버 금융 · 한국부동산원 · KB부동산 · 주요 언론 보도</span>
-      <span>상세 일별 추이는 웹 리포트(https://weekly-fin-brief-kr.github.io/weekly-brief/) 참조</span>
+      <span>데이터 출처: Yahoo Finance · 미 연준 FRED · 네이버 금융 · DefiLlama · 업비트 · 한국부동산원 · KB부동산 · 주요 언론 보도</span>
+      <span>웹 리포트: https://weekly-fin-brief-kr.github.io/weekly-brief/</span>
     </div>
   `;
 }
@@ -1219,7 +1243,7 @@ if (dlBtn) {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "2026-12-W3_Weekly_Financial_Brief_v3.html";
+    a.download = "2026-12-W3_Weekly_Financial_Brief_v4.html";
     document.body.appendChild(a);
     a.click();
     a.remove();
