@@ -170,13 +170,13 @@ function buildWebHtml(reports, screener, versionTag, downloadFilename, password 
     --text: #32302C;
     --text-sub: #5A564F;
     --text-muted: #716B62;
-    --primary: #C8102E;
-    --primary-soft: #A90D27;
-    --primary-bg: #F9E9EC;
-    /* 금융 등락·경고 색상 분리 (브랜드 Crimson과 시각적 영역 분리) */
-    --up: #C9302C;
+    --primary: #B84A5A;
+    --primary-soft: #9E3B4A;
+    --primary-bg: #F6E9EC;
+    /* 금융 등락·경고 색상 (국내 증권사 표준 유지: 양봉/상승 #D32F2F, 음봉/하락 #1565C0) */
+    --up: #D32F2F;
     --up-bg: #FDF0F0;
-    --down: #1F5F99;
+    --down: #1565C0;
     --down-bg: #EDF4FB;
     --flat: #716B62;
     --flat-bg: #F0ECE4;
@@ -227,12 +227,18 @@ function buildWebHtml(reports, screener, versionTag, downloadFilename, password 
     box-shadow: 0 2px 12px rgba(69, 67, 63, 0.14);
   }
 
-  /* 상단 헤더 (HYUN Crimson 브랜드 영역) */
+  /* 상단 헤더 (시안 C-3: 웜 샌드 초슬림 1단 통합 + 하단 파스텔 로즈 포인트 라인) */
   .topbar {
-    background: linear-gradient(135deg, #8C0B20 0%, #C8102E 100%);
-    color: #F5F1E8;
-    padding: 12px 16px 10px;
+    background: #F2EDE4;
+    color: #34302C;
+    border-bottom: 2.5px solid #D47482;
+    padding: 7px 14px;
     position: relative;
+  }
+  [data-theme="dark"] .topbar {
+    background: #23201C;
+    color: #F5F1E8;
+    border-bottom-color: #B85A68;
   }
   .topbar-inner {
     max-width: 1120px;
@@ -241,74 +247,82 @@ function buildWebHtml(reports, screener, versionTag, downloadFilename, password 
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 12px;
+    gap: 8px 12px;
   }
   .brand-wrap {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 9px;
   }
   .brand-symbol {
-    width: 36px;
-    height: 36px;
+    width: 28px;
+    height: 28px;
     flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
   }
-  .brand .eyebrow {
-    font-size: 11px;
-    letter-spacing: 1.1px;
-    color: #F5DFC6;
-    font-weight: 700;
-  }
   .brand h1 {
-    margin: 1px 0 0;
-    font-size: 20px;
+    margin: 0;
+    font-size: 15px;
     font-weight: 800;
-    letter-spacing: 0.2px;
-    color: #FFFFFF;
+    letter-spacing: -0.2px;
+    color: var(--text);
+    line-height: 1.25;
+  }
+  .brand h1 .ver-tag {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #8A8278;
+    margin-left: 4px;
   }
   .brand .meta-line {
-    font-size: 12px;
-    color: #F9E9EC;
-    margin-top: 2px;
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 1px;
+    line-height: 1.2;
   }
   .controls {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 5px;
     flex-wrap: wrap;
   }
   .week-select {
-    background: rgba(245, 241, 232, 0.16);
-    color: #FFFFFF;
-    border: 1px solid rgba(245, 241, 232, 0.34);
-    border-radius: 8px;
-    padding: 7px 10px;
-    font-size: 13px;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 4px 8px;
+    font-size: 11.5px;
     font-weight: 600;
     cursor: pointer;
     outline: none;
   }
   .week-select option {
-    background: #8C0B20;
-    color: #FFFFFF;
+    background: var(--surface);
+    color: var(--text);
   }
   .icon-btn {
-    background: rgba(245, 241, 232, 0.16);
-    color: #FFFFFF;
-    border: 1px solid rgba(245, 241, 232, 0.3);
-    border-radius: 8px;
-    padding: 7px 11px;
-    font-size: 12.5px;
+    background: #FAF8F4;
+    color: #554F47;
+    border: 1px solid #DDD4C5;
+    border-radius: 7px;
+    padding: 4px 8px;
+    font-size: 11.5px;
     font-weight: 600;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    gap: 3px;
+    white-space: nowrap;
   }
-  .icon-btn:hover { background: rgba(245, 241, 232, 0.26); }
+  .icon-btn:hover { background: #FFFFFF; border-color: #D8A9B1; color: #9E3848; }
+  [data-theme="dark"] .icon-btn {
+    background: #2C2823;
+    color: #E2DBD0;
+    border-color: #463F37;
+  }
 
   /* 섹션 빠른 이동 탭 */
   .nav-wrap {
@@ -987,32 +1001,28 @@ function buildWebHtml(reports, screener, versionTag, downloadFilename, password 
       <div class="topbar-inner">
         <div class="brand-wrap">
           <div class="brand-symbol" aria-hidden="true">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="17 0 420 400" width="36" height="34"><path fill="#F5F1E8" fill-rule="evenodd" d="M67 196 C70 117 145 16 246 16 Q323 16 377 83 Q366 105 323 124 Q347 103 347 92 C335 66 294 34 239 34 C156 34 82 115 75 195ZM28 203 C144 209 327 145 370 110 Q397 90 393 63 Q442 88 418 153 Q405 144 398 128 C365 159 249 193 175 207 C83 225 52 228 28 203ZM70 236 C160 235 349 193 396 154 Q405 166 420 174 C432 405 121 474 70 236ZM123 263 Q170 249 193 222 Q137 255 98 253 L84 249 C101 315 177 375 259 363 L259 297 L285 293 L285 356 Q300 351 311 344 L311 282 Q240 300 202 283 Q262 280 346 262 L337 276 L337 324 Q392 269 391 177 L387 179 Q370 232 351 256 L322 263 Q342 237 357 189 L352 191 Q326 249 304 266 L276 271 Q300 246 317 200 L311 203 Q283 252 255 274 L226 278 Q260 246 277 209 L273 211 Q232 264 192 281 L166 276 Q210 256 236 216 L233 218 Q185 258 146 270Z"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="17 0 420 400" width="28" height="27"><path fill="#B84A5A" fill-rule="evenodd" d="M67 196 C70 117 145 16 246 16 Q323 16 377 83 Q366 105 323 124 Q347 103 347 92 C335 66 294 34 239 34 C156 34 82 115 75 195ZM28 203 C144 209 327 145 370 110 Q397 90 393 63 Q442 88 418 153 Q405 144 398 128 C365 159 249 193 175 207 C83 225 52 228 28 203ZM70 236 C160 235 349 193 396 154 Q405 166 420 174 C432 405 121 474 70 236ZM123 263 Q170 249 193 222 Q137 255 98 253 L84 249 C101 315 177 375 259 363 L259 297 L285 293 L285 356 Q300 351 311 344 L311 282 Q240 300 202 283 Q262 280 346 262 L337 276 L337 324 Q392 269 391 177 L387 179 Q370 232 351 256 L322 263 Q342 237 357 189 L352 191 Q326 249 304 266 L276 271 Q300 246 317 200 L311 203 Q283 252 255 274 L226 278 Q260 246 277 209 L273 211 Q232 264 192 281 L166 276 Q210 256 236 216 L233 218 Q185 258 146 270Z"/></svg>
           </div>
           <div class="brand">
-            <div class="eyebrow">HYUN STANDARD · FINANCIAL INTELLIGENCE</div>
-            <h1 id="reportTitle">WEEKLY FINANCIAL BRIEF</h1>
+            <h1 id="reportTitle">HYUN BRIEF <span class="ver-tag">${versionTag}</span></h1>
             <div class="meta-line" id="reportMeta"></div>
           </div>
         </div>
+        <div class="mode-tabs" role="tablist">
+          <button class="mode-tab active" data-mode="screener" onclick="switchMode('screener')">📈 상승 차트 발굴</button>
+          <button class="mode-tab" data-mode="portfolio" onclick="switchMode('portfolio')">💼 보유자산 · 매매일지</button>
+          <button class="mode-tab" data-mode="macro" onclick="switchMode('macro')">📊 주간 경제지표</button>
+        </div>
         <div class="controls">
           <select id="weekSelect" class="week-select" aria-label="주차 선택"></select>
-          <button id="themeBtn" class="icon-btn" type="button">🌙 다크모드</button>
-          <button id="downloadHtmlBtn" class="icon-btn" type="button">⬇️ HTML 저장 (${versionTag})</button>
-          <button id="printBtn" class="icon-btn" type="button" onclick="window.print()">🖨️ 인쇄/PDF</button>
-          <button id="pwChangeBtn" class="icon-btn" type="button" onclick="openPasswordModal()">🔑 암호변경</button>
-          ${isEncrypted ? '<button id="lockNowBtn" class="icon-btn" type="button" onclick="lockNow()">🔒 잠금</button>' : ""}
+          <button id="themeBtn" class="icon-btn" type="button" title="다크모드">🌙</button>
+          <button id="downloadHtmlBtn" class="icon-btn" type="button">⬇️ 저장</button>
+          <button id="printBtn" class="icon-btn" type="button" onclick="window.print()">🖨️ 인쇄</button>
+          <button id="pwChangeBtn" class="icon-btn" type="button" onclick="openPasswordModal()">🔑 암호</button>
+          ${isEncrypted ? '<button id="lockNowBtn" class="icon-btn" type="button" onclick="lockNow()" title="잠금">🔒</button>' : ""}
         </div>
       </div>
     </header>
-
-    <div class="mode-bar">
-      <div class="mode-tabs" role="tablist">
-        <button class="mode-tab active" data-mode="screener" onclick="switchMode('screener')">📈 상승 차트 발굴</button>
-        <button class="mode-tab" data-mode="portfolio" onclick="switchMode('portfolio')">💼 보유자산 · 매매일지</button>
-        <button class="mode-tab" data-mode="macro" onclick="switchMode('macro')">📊 주간 경제지표</button>
-      </div>
-    </div>
 
     <nav id="macroNavWrap" class="nav-wrap" style="display:none" aria-label="섹션 바로가기">
       <div class="nav-tabs">
@@ -1544,14 +1554,14 @@ async function initAppAfterUnlock() {
   if (typeof autoResumeFirebaseSync === "function") {
     autoResumeFirebaseSync();
   }
-  // 헤더 메타 정보 및 A4 인쇄 요약본 준비 (최종 갱신 시각 · 시장 기준일 · AI 코멘트 작성일 명확히 구분)
+  // 헤더 메타 정보 및 A4 인쇄 요약본 준비 (시안 C-3: HYUN BRIEF + 회색 v19 + 슬림 메타라인)
   if (REPORTS.length > 0) {
     const m = REPORTS[0].meta;
-    const updTxt = BUILD_META?.updatedAtKst ? \` · 최종갱신 \${BUILD_META.updatedAtKst}\` : "";
-    const mktDate = BUILD_META?.marketAsOfDate || m.targetDate;
-    const aiDate = BUILD_META?.aiCommentDate || m.targetDate;
-    document.getElementById("reportTitle").textContent = (m.reportTitle || "WEEKLY FINANCIAL BRIEF") + " · ${versionTag}";
-    document.getElementById("reportMeta").textContent = \`\${m.year}년 \${m.monthLabel} \${m.weekLabel} · 시장기준일 \${mktDate} · AI코멘트 작성일 \${aiDate}\${updTxt}\`;
+    const updShort = BUILD_META?.updatedAtKst ? BUILD_META.updatedAtKst.slice(11, 16) : "";
+    const mktDate = (BUILD_META?.marketAsOfDate || m.targetDate || "").slice(5);
+    const aiDate = (BUILD_META?.aiCommentDate || m.targetDate || "").slice(5);
+    document.getElementById("reportTitle").innerHTML = 'HYUN BRIEF <span class="ver-tag">${versionTag}</span>';
+    document.getElementById("reportMeta").textContent = \`기준 \${mktDate} · AI \${aiDate}\${updShort ? " · 갱신 " + updShort : ""}\`;
     renderPrintSummary(REPORTS[0]);
   }
 
@@ -1613,7 +1623,7 @@ themeBtn.addEventListener("click", () => {
   const html = document.documentElement;
   const isDark = html.getAttribute("data-theme") === "dark";
   html.setAttribute("data-theme", isDark ? "light" : "dark");
-  themeBtn.textContent = isDark ? "🌙 다크모드" : "☀️ 라이트모드";
+  themeBtn.textContent = isDark ? "🌙" : "☀️";
 });
 
 // 퀵탭 활성화 상태

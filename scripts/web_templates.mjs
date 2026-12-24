@@ -7,43 +7,45 @@
 
 export function getExtraStyles() {
   return `
-  /* 잠금 화면 & 비밀번호 변경 모달 */
+  /* 잠금 화면 (HYUN 파스텔 웜 샌드) & 비밀번호 변경 모달 */
   .lock-screen {
     min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, #0F2342 0%, #1E3F72 100%);
+    background: linear-gradient(135deg, #F2EDE4 0%, #FAF8F4 100%);
     padding: 20px;
   }
   .lock-card {
     background: #FFFFFF;
-    color: #0F172A;
+    color: #32302C;
+    border: 1px solid #E2D9CB;
+    border-top: 3px solid #D47482;
     border-radius: 16px;
     padding: 28px 24px;
     width: 100%;
     max-width: 390px;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 16px 40px rgba(69, 67, 63, 0.12);
     text-align: center;
   }
   .lock-icon { font-size: 32px; margin-bottom: 6px; }
-  .lock-card h2 { margin: 0 0 6px; font-size: 18px; color: #1B365D; }
-  .lock-card p { margin: 0 0 16px; font-size: 12px; color: #64748B; line-height: 1.5; }
+  .lock-card h2 { margin: 0 0 6px; font-size: 18px; color: #34302C; }
+  .lock-card p { margin: 0 0 16px; font-size: 12px; color: #716B62; line-height: 1.5; }
   .lock-input {
     width: 100%;
     padding: 11px 13px;
     font-size: 15px;
     text-align: center;
-    border: 1.5px solid #CBD5E1;
+    border: 1.5px solid #D9CFC0;
     border-radius: 10px;
     outline: none;
     margin-bottom: 10px;
   }
-  .lock-input:focus { border-color: #1B365D; }
+  .lock-input:focus { border-color: #B84A5A; }
   .lock-btn {
     width: 100%;
     padding: 11px;
-    background: #1B365D;
+    background: #B84A5A;
     color: #FFFFFF;
     border: none;
     border-radius: 10px;
@@ -51,7 +53,7 @@ export function getExtraStyles() {
     font-weight: 700;
     cursor: pointer;
   }
-  .lock-btn:hover { background: #264B80; }
+  .lock-btn:hover { background: #9E3B4A; }
   .lock-err { color: #D32F2F; font-size: 12px; margin-top: 8px; min-height: 18px; font-weight: 600; }
 
   .modal-backdrop {
@@ -80,32 +82,37 @@ export function getExtraStyles() {
   .pw-strength { height: 5px; border-radius: 99px; background: var(--border); margin: 4px 0 10px; overflow: hidden; }
   .pw-strength-bar { height: 100%; width: 0%; transition: all 0.2s; }
 
-  /* 메인 3대 탭 전환 바 */
-  .mode-bar { background: #102340; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+  /* 메인 3대 탭 (시안 C-3: 헤더 내 알약형 초슬림 통합) */
   .mode-tabs {
-    max-width: 1120px;
-    margin: 0 auto;
     display: flex;
     gap: 6px;
-    padding: 7px 12px;
     overflow-x: auto;
     scrollbar-width: none;
+    align-items: center;
   }
   .mode-tabs::-webkit-scrollbar { display: none; }
   .mode-tab {
     flex: 0 0 auto;
-    background: rgba(255, 255, 255, 0.08);
-    color: #CBD5E1;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 8px;
-    padding: 6px 14px;
-    font-size: 13px;
+    background: rgba(255, 255, 255, 0.5);
+    color: #655E56;
+    border: 1px solid #E2D9CA;
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 12.5px;
     font-weight: 700;
     cursor: pointer;
     transition: all 0.15s;
+    white-space: nowrap;
   }
-  .mode-tab:hover { background: rgba(255, 255, 255, 0.18); color: #FFF; }
-  .mode-tab.active { background: #FFFFFF; color: #1B365D; border-color: #FFFFFF; }
+  .mode-tab:hover { background: #FFFFFF; color: #A23B4B; border-color: #DFC0C6; }
+  .mode-tab.active {
+    background: #FFFFFF;
+    color: #A23B4B;
+    border-color: #DBAAB2;
+    box-shadow: 0 1px 4px rgba(162, 59, 75, 0.12);
+  }
+  [data-theme="dark"] .mode-tab { background: #2C2823; color: #C9C1B5; border-color: #423C34; }
+  [data-theme="dark"] .mode-tab.active { background: #362A2C; color: #F5C2CA; border-color: #B85A68; }
 
   /* 스크리너 & 포트폴리오 공용 UI */
   .style-switch {
