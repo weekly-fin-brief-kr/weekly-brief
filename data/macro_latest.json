@@ -1,0 +1,23 @@
+{
+  "kr_base_rate": {
+    "value": null,
+    "change_bp": null,
+    "effective_date": ""
+  },
+  "us_base_rate": {
+    "value": 4.25,
+    "change_bp": 25,
+    "effective_date": "2026-12-10",
+    "source": "FRED (DFEDTARU)"
+  },
+  "kr_cpi_yoy": {
+    "value": null,
+    "period": ""
+  },
+  "us_cpi_yoy": {
+    "value": 3.7,
+    "period": "26-11",
+    "source": "FRED (CPIAUCSL YoY)"
+  },
+  "updatedAt": "2026-12-18T08:50:38.246Z"
+}

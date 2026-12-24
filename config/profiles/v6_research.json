@@ -1,0 +1,40 @@
+{
+  "profileId": "v6_research",
+  "provenance": "C_D_RESEARCH_HYPOTHESIS",
+  "validationStatus": "UNVALIDATED_HYPOTHESIS",
+  "note": "v6 연구·1차 정량 후보 발굴용 설정값(C/D 등급). 원본 강의 확정 규칙이 아니며 백테스트 및 사용자 검증 전 고정 최적값으로 간주하지 않음.",
+  "history": { "requiredBarsForMa240": 241, "recommendedRange": "2y", "displayBarsDefault": 65 },
+  "liquidity": { "minAvgTradingValueKrw": 10000000000, "lookbackDays": 20, "isApproxCloseTimesVolume": true },
+  "trend": {
+    "maPeriods": [5, 10, 20, 60, 120, 240],
+    "slopeLookbackDays": 5,
+    "maxDisparityMa20Pct": 15.0,
+    "maxDisparityMa120Pct": 35.0
+  },
+  "baseBar": {
+    "lookbackDays": 60,
+    "minVolumeRatio": 2.0,
+    "minCloseChangePct": 3.8,
+    "minBodyPct": 3.0,
+    "minClv": 0.55,
+    "breakoutLookbackDays": 20,
+    "approachThresholdRatio": 0.995
+  },
+  "support": {
+    "waistCandidateRatio": 0.45,
+    "touchZoneTolerancePct": 0.015,
+    "reboundSeparationPct": 0.03,
+    "maxIndependentTouchesWarn": 2,
+    "maxPullbackVolVsBase": 0.65,
+    "maxPullbackVolVsNormal": 1.5,
+    "failedBreakoutTrapCount": 2
+  },
+  "risk": {
+    "defaultMinRiskReward": 1.6,
+    "defaultMaxStopPct": null,
+    "defaultSlippagePct": 0.003,
+    "defaultBuyFeePct": 0.00015,
+    "defaultSellFeeAndTaxPct": 0.00215
+  },
+  "output": { "maxCandidates": 20, "chartBars": 65 }
+}

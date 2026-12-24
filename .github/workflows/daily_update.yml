@@ -1,0 +1,70 @@
+# 투자 통합시스템 — 평일 오전 7시 30분(KST) 일괄 자동 수집 · 이력 추적 · GitHub Pages 배포
+# - 평일(월~금) KST 07:30 (UTC 22:30, 일~목) 자동 실행 + KST 08:30 보완 실행 (동일 거래일 중복 생성 자동 차단)
+# - 수동 실행(workflow_dispatch) 지원
+# - 표준 무료 GitHub-hosted Runner(ubuntu-latest) 사용, 추가 비용 0원, 외부 npm 패키지 0개
+# - 필요한 GitHub Actions Secret: REPORT_PASSWORD (1개만 설정하면 완료!)
+
+name: Daily Market Update & Signal History
+
+on:
+  schedule:
+    - cron: '30 22 * * 0-4'  # 평일(월~금) KST 07:30 일괄 업데이트 (국내장 + 미국장 + 주간경제지표 + 전종목 종가 + 상승차트 발굴)
+    - cron: '30 23 * * 0-4'  # 평일(월~금) KST 08:30 (지연/누락 보완용, 동일 거래일 중복 생성 자동 차단)
+  workflow_dispatch:
+    inputs:
+      skip_macro:
+        description: '경제지표 수집 건너뛰기'
+        type: boolean
+        required: false
+        default: false
+
+concurrency:
+  group: investment-daily-update
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  update-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout weekly-brief repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22 (zero external npm packages)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run daily pipeline (macro -> weekly -> KRX master -> screener/history -> build -> secret scan)
+        env:
+          REPORT_PASSWORD: ${{ secrets.REPORT_PASSWORD }}
+          SKIP_MACRO: ${{ github.event.inputs.skip_macro }}
+        run: |
+          if [ -z "$REPORT_PASSWORD" ]; then
+            echo "::error::GitHub Actions Secret REPORT_PASSWORD가 설정되지 않았습니다."
+            exit 1
+          fi
+          if [ "$SKIP_MACRO" = "true" ]; then
+            node scripts/run_daily_pipeline.mjs --publish --skip-macro
+          else
+            node scripts/run_daily_pipeline.mjs --publish
+          fi
+
+      - name: Run automated acceptance & security regression tests
+        run: node --test tests/v6_acceptance.test.mjs
+
+      - name: Commit & push updated index.html, weekly data, and passed-signal history
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html data/history/passed_signals.json data/weekly/ data/daily/
+          if git diff --cached --quiet; then
+            echo "변경사항 없음 (휴장일 또는 이미 처리된 거래일)"
+          else
+            git commit -m "chore(daily): auto-update market data & passed-signal history [skip ci]"
+            git push
+          fi

@@ -1,0 +1,13 @@
+# 개인정보·인증정보·비공개 파일 GitHub 업로드 절대 금지
+.env
+.env.*
+*.vault.json
+data/portfolio.json
+data/private_price_map.json
+data/screener_latest.json
+data/screener_public_latest.json
+data/krx_master.json
+data/krx_prices.json
+data/evidence_packets_latest.json
+output/
+node_modules/

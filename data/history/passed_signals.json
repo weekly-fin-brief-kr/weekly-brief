@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "lastProcessedDate": "2026-12-23",
+  "lastUpdatedAt": "2026-12-24T00:12:12.722Z",
+  "tradingDates": [
+    "2026-12-23"
+  ],
+  "activeStreaks": {
+    "003550": "003550_2026-12-23_v6.0",
+    "004020": "004020_2026-12-23_v6.0"
+  },
+  "signals": [
+    {
+      "signalId": "003550_2026-12-23_v6.0",
+      "instrumentId": "KR:003550",
+      "code": "003550",
+      "ticker": "003550.KS",
+      "name": "LG",
+      "sector": "지주",
+      "algorithmVersion": "v6.0",
+      "configVersion": "v6_research",
+      "firstDetectedDate": "2026-12-23",
+      "lastPassedDate": "2026-12-23",
+      "consecutiveDays": 1,
+      "initialSnapshot": {
+        "price": 106600,
+        "stop": 100620,
+        "target": 111400,
+        "nTarget": null,
+        "rawRR": 0.802676,
+        "netRR": null,
+        "pattern": "PULLBACK_CONFIRMED",
+        "phase": "PULLBACK_CALM",
+        "reasonCodes": [
+          "CALM_PULLBACK_ABOVE_WAIST_CANDIDATE"
+        ],
+        "gates": {
+          "G1_liquidity": {
+            "status": "PASS",
+            "avgTradingValueBillion": 295
+          },
+          "G2_trendDisparity": {
+            "status": "PASS",
+            "maAlignment": "혼조·수렴",
+            "cc60Rising": false,
+            "cc120Rising": true,
+            "disp20": 5.77,
+            "disp120": 2.96
+          },
+          "G3_baseBarBreakout": {
+            "status": "PASS",
+            "breakoutState": "BELOW_RESISTANCE",
+            "basisBarDate": "2026-12-07",
+            "isBoxTrapRisk": false
+          },
+          "G4_waistVolumeTouch": {
+            "status": "PASS",
+            "waistRef": 100620,
+            "isCalmPullback": true,
+            "touchCount": 1
+          },
+          "G5_riskReward": {
+            "status": "RR_BELOW_THRESHOLD",
+            "rawRR": 0.802676,
+            "netRR": null,
+            "stop": 100620,
+            "firstResistance": 111400
+          }
+        }
+      },
+      "tracking": {
+        "evaluatedAsOf": "2026-12-23",
+        "tradingDaysElapsed": 0,
+        "nextOpenPrice": null,
+        "ret5d": null,
+        "ret20d": null,
+        "ret60d": null,
+        "ret5dNextOpen": null,
+        "ret20dNextOpen": null,
+        "ret60dNextOpen": null,
+        "mfePct": null,
+        "maePct": null,
+        "targetHitDate": null,
+        "stopHitDate": null,
+        "hitOrder": "OPEN"
+      }
+    },
+    {
+      "signalId": "004020_2026-12-23_v6.0",
+      "instrumentId": "KR:004020",
+      "code": "004020",
+      "ticker": "004020.KS",
+      "name": "현대제철",
+      "sector": "철강",
+      "algorithmVersion": "v6.0",
+      "configVersion": "v6_research",
+      "firstDetectedDate": "2026-12-23",
+      "lastPassedDate": "2026-12-23",
+      "consecutiveDays": 1,
+      "initialSnapshot": {
+        "price": 31750,
+        "stop": 29318,
+        "target": 32700,
+        "nTarget": null,
+        "rawRR": 0.390625,
+        "netRR": null,
+        "pattern": "PULLBACK_CONFIRMED",
+        "phase": "PULLBACK_CALM",
+        "reasonCodes": [
+          "CALM_PULLBACK_ABOVE_WAIST_CANDIDATE"
+        ],
+        "gates": {
+          "G1_liquidity": {
+            "status": "PASS",
+            "avgTradingValueBillion": 144
+          },
+          "G2_trendDisparity": {
+            "status": "PASS",
+            "maAlignment": "혼조·수렴",
+            "cc60Rising": true,
+            "cc120Rising": true,
+            "disp20": 8.91,
+            "disp120": 9.88
+          },
+          "G3_baseBarBreakout": {
+            "status": "PASS",
+            "breakoutState": "BELOW_RESISTANCE",
+            "basisBarDate": "2026-12-08",
+            "isBoxTrapRisk": false
+          },
+          "G4_waistVolumeTouch": {
+            "status": "PASS",
+            "waistRef": 29318,
+            "isCalmPullback": true,
+            "touchCount": 1
+          },
+          "G5_riskReward": {
+            "status": "RR_BELOW_THRESHOLD",
+            "rawRR": 0.390625,
+            "netRR": null,
+            "stop": 29318,
+            "firstResistance": 32700
+          }
+        }
+      },
+      "tracking": {
+        "evaluatedAsOf": "2026-12-23",
+        "tradingDaysElapsed": 0,
+        "nextOpenPrice": null,
+        "ret5d": null,
+        "ret20d": null,
+        "ret60d": null,
+        "ret5dNextOpen": null,
+        "ret20dNextOpen": null,
+        "ret60dNextOpen": null,
+        "mfePct": null,
+        "maePct": null,
+        "targetHitDate": null,
+        "stopHitDate": null,
+        "hitOrder": "OPEN"
+      }
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "reportTitle": "WEEKLY FINANCIAL BRIEF",
+  "subtitle": "주간 주요 경제지표 및 시장 동향",
+  "timezone": "Asia/Seoul",
+  "sections": [
+    {
+      "id": "equities",
+      "number": "01",
+      "title": "주식시장",
+      "unitNote": "종가 · 주간변동(%)",
+      "metrics": [
+        { "key": "kospi", "label": "KOSPI", "decimals": 2, "changeType": "pct", "market": "KR", "source": "Yahoo Finance (^KS11)" },
+        { "key": "kosdaq", "label": "KOSDAQ", "decimals": 2, "changeType": "pct", "market": "KR", "source": "Yahoo Finance (^KQ11)" },
+        { "key": "sp500", "label": "S&P500", "decimals": 2, "changeType": "pct", "market": "US", "source": "Yahoo Finance (^GSPC)" },
+        { "key": "nasdaq", "label": "NASDAQ", "decimals": 2, "changeType": "pct", "market": "US", "source": "Yahoo Finance (^IXIC)" }
+      ]
+    },
+    {
+      "id": "flows",
+      "number": "01-2",
+      "title": "국내 증시 수급",
+      "unitNote": "순매수(억원) · 주간 누적",
+      "metrics": [
+        { "key": "kospi_foreign", "label": "KOSPI 외국인", "decimals": 0, "changeType": "sum", "market": "KR", "source": "네이버 금융 (KOSPI 수급)" },
+        { "key": "kospi_inst", "label": "KOSPI 기관", "decimals": 0, "changeType": "sum", "market": "KR", "source": "네이버 금융 (KOSPI 수급)" },
+        { "key": "kosdaq_foreign", "label": "KOSDAQ 외국인", "decimals": 0, "changeType": "sum", "market": "KR", "source": "네이버 금융 (KOSDAQ 수급)" },
+        { "key": "kosdaq_inst", "label": "KOSDAQ 기관", "decimals": 0, "changeType": "sum", "market": "KR", "source": "네이버 금융 (KOSDAQ 수급)" }
+      ]
+    },
+    {
+      "id": "bonds",
+      "number": "02",
+      "title": "채권시장",
+      "unitNote": "금리(%) · 주간변동(bp) · 국고채 3/10/30Y · 미국채 3/10Y",
+      "metrics": [
+        { "key": "kr_3y", "label": "국고채 3Y", "decimals": 3, "changeType": "bp", "market": "KR", "source": "네이버 금융 (KR3YT=RR)" },
+        { "key": "kr_10y", "label": "국고채 10Y", "decimals": 3, "changeType": "bp", "market": "KR", "source": "네이버 금융 (KR10YT=RR)" },
+        { "key": "kr_30y", "label": "국고채 30Y", "decimals": 3, "changeType": "bp", "market": "KR", "source": "네이버 금융 (KR30YT=RR)" },
+        { "key": "us_3y", "label": "미국채 3Y", "decimals": 2, "changeType": "bp", "market": "US", "source": "미 연준 FRED (DGS3)" },
+        { "key": "us_10y", "label": "미국채 10Y", "decimals": 2, "changeType": "bp", "market": "US", "source": "미 연준 FRED (DGS10)" }
+      ]
+    },
+    {
+      "id": "fx_commodities",
+      "number": "03",
+      "title": "환율·원자재·가상자산",
+      "unitNote": "원/달러(원) · WTI($/bbl) · 금($/oz) · BTC($) · 스테이블코인($B/원)",
+      "metrics": [
+        { "key": "usdkrw", "label": "원/달러", "decimals": 2, "changeType": "diff", "unit": "원", "market": "KR", "source": "Yahoo Finance (KRW=X)" },
+        { "key": "wti", "label": "WTI", "decimals": 2, "changeType": "pct", "market": "US", "source": "Yahoo Finance (CL=F)" },
+        { "key": "gold", "label": "국제 금", "decimals": 2, "changeType": "pct", "market": "US", "source": "Yahoo Finance (GC=F)" },
+        { "key": "btc_usd", "label": "BTC ($)", "decimals": 0, "changeType": "pct", "market": "GLOBAL", "source": "Yahoo Finance (BTC-USD)" },
+        { "key": "usdt_mcap", "label": "USDT 시총 ($B)", "decimals": 2, "changeType": "pct", "market": "GLOBAL", "source": "DefiLlama (USDT)" },
+        { "key": "usdc_mcap", "label": "USDC 시총 ($B)", "decimals": 2, "changeType": "pct", "market": "GLOBAL", "source": "DefiLlama (USDC)" },
+        { "key": "usdt_krw", "label": "원화 USDT (원)", "decimals": 0, "changeType": "diff", "unit": "원", "market": "KR", "source": "업비트 (KRW-USDT)" }
+      ]
+    }
+  ],
+  "macroDefaults": {
+    "kr_base_rate": { "value": null, "change_bp": null, "effective_date": "", "source": "한국은행 (BOK)" },
+    "us_base_rate": { "value": null, "change_bp": null, "effective_date": "", "source": "미 연준 FRED (DFEDTARU)" },
+    "kr_cpi_yoy": { "value": null, "period": "", "source": "통계청 (KOSIS)" },
+    "us_cpi_yoy": { "value": null, "period": "", "source": "미 연준 FRED (CPIAUCSL)" }
+  },
+  "newsQueries": [
+    { "category": "equities", "query": "코스피 OR 코스닥 OR 나스닥 OR S&P500 마감" },
+    { "category": "bonds", "query": "국고채 금리 OR 미국 국채 금리" },
+    { "category": "fx_commodities", "query": "원달러 환율 OR 국제유가 WTI OR 국제금값 OR 비트코인" },
+    { "category": "stablecoin", "query": "스테이블코인 OR 테더 USDT OR 서클 USDC 규제" },
+    { "category": "realestate", "query": "서울 아파트 매매가격지수 한국부동산원 OR KB부동산 매수우위지수" },
+    { "category": "finance_industry", "query": "금융위원회 OR 금융감독원 OR 은행 보험 증권 규제" }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "profileId": "legacy_v5",
+  "provenance": "C_IMPLEMENTATION_PARAM",
+  "validationStatus": "UNVALIDATED_LEGACY_BASELINE",
+  "note": "v5 재현 및 비교 실험용 보존 프로필. 원본 강의 확정 규칙이 아님.",
+  "liquidity": { "minAvgTradingValueKrw": 10000000000, "lookbackDays": 20 },
+  "gate1_trend": { "maxDisparityMa20Pct": 15.0, "maxDisparityMa120Pct": 35.0 },
+  "gate2_baseBar": { "lookbackDays": 60, "minVolumeRatio": 2.0, "minCloseChangePct": 3.8, "minBodyPct": 3.0, "breakoutLookbackDays": 20, "breakoutTolerance": 0.995 },
+  "gate3_waistSupport": { "maxPullbackVolumeRatio": 0.65, "waistTolerancePct": 0.025, "maxSupportRetests": 2 },
+  "gate5_riskReward": { "maxStopLossPct": 11.0, "minRiskRewardRatio": 1.6 },
+  "output": { "maxCandidates": 15, "chartBars": 65 }
+}

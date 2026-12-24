@@ -1,0 +1,53 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 본인 인증 계정(UID 일치)만 자신의 암호화 볼트 문서에 접근 가능
+    // 허용 필드만(hasOnly) 허용, 평문 holdings/journal 금지, revision 단조 증가(+1) 강제
+    match /users/{uid}/vault/{docId} {
+      function isValidEnvelope(data) {
+        return data.keys().hasOnly([
+            "envelopeVersion", "schemaVersion", "alg", "kdf", "iterations",
+            "salt", "iv", "tag", "ciphertext", "revision", "keyVersion", "deviceId", "updatedAt"
+          ])
+          && data.keys().hasAll([
+            "envelopeVersion", "schemaVersion", "alg", "kdf", "iterations",
+            "salt", "iv", "tag", "ciphertext", "revision", "keyVersion", "deviceId", "updatedAt"
+          ])
+          && data.alg == "AES-256-GCM"
+          && data.kdf == "PBKDF2-HMAC-SHA256"
+          && data.iterations is int && data.iterations >= 100000
+          && data.salt is string && data.iv is string && data.tag is string && data.ciphertext is string
+          && data.revision is int
+          && data.keyVersion is int && data.keyVersion >= 1
+          && data.deviceId is string
+          && data.updatedAt is string
+          && !("holdings" in data)
+          && !("journal" in data)
+          && !("watchlist" in data);
+      }
+
+      allow read: if request.auth != null
+        && request.auth.uid == uid
+        && docId == "primary";
+
+      allow create: if request.auth != null
+        && request.auth.uid == uid
+        && docId == "primary"
+        && isValidEnvelope(request.resource.data)
+        && request.resource.data.revision == 1;
+
+      allow update: if request.auth != null
+        && request.auth.uid == uid
+        && docId == "primary"
+        && isValidEnvelope(request.resource.data)
+        && request.resource.data.revision == resource.data.revision + 1
+        && request.resource.data.keyVersion >= resource.data.keyVersion;
+
+      allow delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
