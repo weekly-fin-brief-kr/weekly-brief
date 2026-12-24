@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
-  "lastProcessedDate": "2026-12-23",
-  "lastUpdatedAt": "2026-12-24T00:12:12.722Z",
+  "lastProcessedDate": "2026-12-24",
+  "lastUpdatedAt": "2026-12-24T23:05:10.339Z",
   "tradingDates": [
-    "2026-12-23"
+    "2026-12-23",
+    "2026-12-24"
   ],
   "activeStreaks": {
     "003550": "003550_2026-12-23_v6.0",
@@ -20,8 +21,8 @@
       "algorithmVersion": "v6.0",
       "configVersion": "v6_research",
       "firstDetectedDate": "2026-12-23",
-      "lastPassedDate": "2026-12-23",
-      "consecutiveDays": 1,
+      "lastPassedDate": "2026-12-24",
+      "consecutiveDays": 2,
       "initialSnapshot": {
         "price": 106600,
         "stop": 100620,
@@ -69,21 +70,23 @@
         }
       },
       "tracking": {
-        "evaluatedAsOf": "2026-12-23",
-        "tradingDaysElapsed": 0,
-        "nextOpenPrice": null,
+        "evaluatedAsOf": "2026-12-24",
+        "tradingDaysElapsed": 1,
+        "finalized": false,
+        "nextOpenPrice": 107800,
         "ret5d": null,
         "ret20d": null,
         "ret60d": null,
         "ret5dNextOpen": null,
         "ret20dNextOpen": null,
         "ret60dNextOpen": null,
-        "mfePct": null,
-        "maePct": null,
+        "mfePct": 3.66,
+        "maePct": 0.47,
         "targetHitDate": null,
         "stopHitDate": null,
         "hitOrder": "OPEN"
-      }
+      },
+      "latestPrice": 108100
     },
     {
       "signalId": "004020_2026-12-23_v6.0",
@@ -95,8 +98,8 @@
       "algorithmVersion": "v6.0",
       "configVersion": "v6_research",
       "firstDetectedDate": "2026-12-23",
-      "lastPassedDate": "2026-12-23",
-      "consecutiveDays": 1,
+      "lastPassedDate": "2026-12-24",
+      "consecutiveDays": 2,
       "initialSnapshot": {
         "price": 31750,
         "stop": 29318,
@@ -144,21 +147,23 @@
         }
       },
       "tracking": {
-        "evaluatedAsOf": "2026-12-23",
-        "tradingDaysElapsed": 0,
-        "nextOpenPrice": null,
+        "evaluatedAsOf": "2026-12-24",
+        "tradingDaysElapsed": 1,
+        "finalized": false,
+        "nextOpenPrice": 31850,
         "ret5d": null,
         "ret20d": null,
         "ret60d": null,
         "ret5dNextOpen": null,
         "ret20dNextOpen": null,
         "ret60dNextOpen": null,
-        "mfePct": null,
-        "maePct": null,
+        "mfePct": 1.42,
+        "maePct": -0.79,
         "targetHitDate": null,
         "stopHitDate": null,
         "hitOrder": "OPEN"
-      }
+      },
+      "latestPrice": 31600
     }
   ]
 }
