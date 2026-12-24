@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-24",
+  "updatedAt": "2026-12-24T06:14:35.127Z",
+  "metrics": {
+    "kospi": 5262.33984375,
+    "kosdaq": 738.3499755859375,
+    "usdkrw": 1335,
+    "wti": 80.62999725341797,
+    "gold": 3665,
+    "btc_usd": 47762.48046875,
+    "kospi_foreign": -4395,
+    "kospi_inst": 16060,
+    "kosdaq_foreign": 270,
+    "kosdaq_inst": -445,
+    "usdt_mcap": 169.67,
+    "usdc_mcap": 68.66,
+    "usdt_krw": 1350
+  },
+  "manual": {}
+}
