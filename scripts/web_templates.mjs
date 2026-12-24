@@ -354,7 +354,7 @@ window.handlePasswordChange = async function(e) {
 
     if (scope === "BOTH") {
       // 범위 2: 정적 사이트 배포용 재암호화 HTML 다운로드 (개인자산·렌더링 DOM·메타정보 모두 초기화한 잠금 상태로 저장)
-      const newBundle = await encryptBundleWeb({ reports: REPORTS, screener: SCREENER_DATA, marketMaster: MARKET_MASTER, marketPrices: MARKET_PRICES, signalHistory: SIGNAL_HISTORY, buildMeta: BUILD_META, firebaseConfig: DEFAULT_FIREBASE_CONFIG, portfolio: null }, newPw, 250000);
+      const newBundle = await encryptBundleWeb({ reports: REPORTS, screener: SCREENER_DATA, marketMaster: MARKET_MASTER, marketPrices: MARKET_PRICES, signalHistory: SIGNAL_HISTORY, aiReviews: AI_REVIEWS, buildMeta: BUILD_META, firebaseConfig: DEFAULT_FIREBASE_CONFIG, portfolio: null }, newPw, 250000);
       const docClone = document.documentElement.cloneNode(true);
       const cloneApp = docClone.querySelector("#app"); if (cloneApp) cloneApp.innerHTML = "";
       const clonePrint = docClone.querySelector("#print-summary"); if (clonePrint) clonePrint.innerHTML = "";
@@ -471,14 +471,40 @@ function renderScreenerView() {
     return;
   }
 
+  const getAiReviewBadge = (verdict) => {
+    if (verdict === "REVIEWED_PASS") return '<span class="pill good">✅ 정성 통과</span>';
+    if (verdict === "REVIEWED_WATCH") return '<span class="pill warn">👀 관찰 유지</span>';
+    if (verdict === "REVIEWED_REJECT") return '<span class="pill danger">❌ 정성 탈락</span>';
+    return '<span class="pill">⏳ 검토 대기</span>';
+  };
+
   const renderCard = (c, isWatch = false) => {
     const plan = c.plans?.[currentStyle] || c.plans?.MADI || {};
     const chgCls = c.dayChangePct > 0 ? "up" : c.dayChangePct < 0 ? "down" : "flat";
     const sign = c.dayChangePct > 0 ? "+" : "";
     const cc120 = c.candleCounting?.cc120;
+    const aiRev = AI_REVIEWS?.latestByCode?.[c.code] || null;
+    const aiHist = (AI_REVIEWS?.history || []).filter(x => x.code === c.code);
     const statusBadge = isWatch
-      ? '<span class="pill warn">WATCH (관찰)</span>'
-      : '<span class="pill good">REVIEW_PENDING (1차 정량 · AI 검토 전)</span>';
+      ? '<span class="pill warn">WATCH (관찰군)</span>'
+      : '<span class="pill good">1차 정량 통과</span> ' + getAiReviewBadge(aiRev?.verdict);
+
+    const aiBoxHtml = isWatch ? "" : aiRev
+      ? \`<div class="ai-panel" style="margin-top:10px;border-left-color:\${aiRev.verdict === "REVIEWED_PASS" ? "#34765A" : aiRev.verdict === "REVIEWED_REJECT" ? "#B42318" : "#94631A"}">
+          <h4>🤖 AI 2차 정성 검토 결과 \${getAiReviewBadge(aiRev.verdict)} <span style="font-weight:500;color:var(--text-muted);margin-left:6px">검토일 \${esc(aiRev.reviewedAt)} · \${esc(aiRev.participatingAIs)}</span></h4>
+          <div style="font-weight:700;margin-bottom:4px">\${esc(aiRev.summary)}</div>
+          <div style="font-size:12px;color:var(--text-sub)"><b>• 차트·허리·매물대:</b> \${esc(aiRev.chartAndWaist)}</div>
+          <div style="font-size:12px;color:var(--text-sub)"><b>• 반대근거·리스크:</b> \${esc(aiRev.risksAndOpposite)}</div>
+          <div style="font-size:12px;color:var(--text-sub)"><b>• 손절·목표·진입 의견:</b> \${esc(aiRev.stopTargetOpinion)}</div>
+          \${aiRev.codexCrossCheck ? \`<div style="font-size:11.5px;color:var(--text-muted);margin-top:3px"><b>• 교차검증 요약:</b> \${esc(aiRev.codexCrossCheck)}</div>\` : ""}
+          \${aiHist.length > 1 ? \`<details style="margin-top:5px"><summary style="cursor:pointer;font-size:11.5px;font-weight:700;color:var(--primary)">📚 과거 정성 검토 이력 (\${aiHist.length}건)</summary>
+            <div style="margin-top:4px;font-size:11.5px">\${[...aiHist].reverse().map(h => \`<div>[\${esc(h.reviewedAt)}] \${getAiReviewBadge(h.verdict)} \${esc(h.summary)}</div>\`).join("")}</div>
+          </details>\` : ""}
+        </div>\`
+      : \`<div class="ai-panel" style="margin-top:10px">
+          <h4>🤖 AI 2차 정성 검토: ⏳ 검토 대기</h4>
+          <div style="font-size:12px;color:var(--text-sub)">1차 정량 통과 후보입니다. Antigravity 대화창에서 <b>"정량 통과 종목 2차 정성 검토해 줘"</b>라고 요청하시면 Gemini+Codex 교차검증 결과가 여기에 반영됩니다.</div>
+        </div>\`;
 
     return \`
       <article class="stock-card">
@@ -519,9 +545,10 @@ function renderScreenerView() {
             <div class="spec-item"><div class="spec-k">⑤ 1차 저항 기준 RR (\${currentStyle})</div><div class="spec-v">\${plan.rawRR != null ? "무비용 " + plan.rawRR.toFixed(2) + ":1" : "보류"}<small>보수적 \${plan.conservativeRR != null ? plan.conservativeRR.toFixed(2) + ":1" : "—"} · 최대진입 \${plan.maxEntryNoCost ? Math.round(plan.maxEntryNoCost).toLocaleString() + "원" : "—"}</small></div></div>
             <div class="spec-item"><div class="spec-k">⑥ 보조 파동 목표 (N / E)</div><div class="spec-v" style="color:#15803D">N: \${plan.secondaryTargets?.nTarget ? plan.secondaryTargets.nTarget.toLocaleString() + "원" : "—"}<small>E: \${plan.secondaryTargets?.eTarget ? plan.secondaryTargets.eTarget.toLocaleString() + "원" : "—"}</small></div></div>
             <div class="spec-item"><div class="spec-k">조정 거래량 · 박스 트랩</div><div class="spec-v">기준봉비 \${c.pullbackVolAssessment?.vsBase != null ? Math.round(c.pullbackVolAssessment.vsBase * 100) + "%" : "—"}<small>평시비 \${c.pullbackVolAssessment?.vsNormal != null ? c.pullbackVolAssessment.vsNormal + "배" : "—"} · 실패돌파 \${c.trapSummary?.count ?? 0}회</small></div></div>
-            <div class="spec-item full"><div class="spec-k">④ 정량 판별 사유 (\${esc(sc.configVersion)})</div><div class="spec-v" style="font-weight:500">\${(c.reasonCodes || []).join(" · ") || "—"}<small>※ 1차 정량 결과이며 AI 경량 프롬프트 검토 및 사용자 계획 확정 전 매수 신호가 아닙니다.</small></div></div>
+            <div class="spec-item full"><div class="spec-k">④ 정량 판별 사유 (\${esc(sc.configVersion)})</div><div class="spec-v" style="font-weight:500">\${(c.reasonCodes || []).join(" · ") || "—"}<small>※ 1차 정량 결과이며 최종 매매 판단은 사용자 본인의 몫입니다.</small></div></div>
           </div>
         </div>
+        \${aiBoxHtml}
       </article>
     \`;
   };
@@ -563,15 +590,17 @@ function renderScreenerView() {
         </div>
         <div class="table-wrap">
           <table class="simple-table">
-            <thead><tr><th>최초발굴일</th><th>종목</th><th>연속일수</th><th>당시가/손절/목표</th><th>손익비</th><th>5/20/60거래일</th><th>도달 판정</th></tr></thead>
+            <thead><tr><th>최초발굴일</th><th>종목</th><th>2차 정성</th><th>연속일수</th><th>당시가/손절/목표</th><th>손익비</th><th>5/20/60거래일</th><th>도달 판정</th></tr></thead>
             <tbody>
               \${[...SIGNAL_HISTORY.signals].reverse().slice(0, 20).map(s => {
                 const ini = s.initialSnapshot || {};
                 const tr = s.tracking || {};
+                const rev = AI_REVIEWS?.latestByCode?.[s.code];
                 const fmtR = (v) => v == null ? "—" : (v > 0 ? "+" : "") + v + "%";
                 return \`<tr>
                   <td class="c">\${esc(s.firstDetectedDate)}</td>
                   <td class="lbl">\${esc(s.name)}<span class="metric-src">\${esc(s.code)} · \${esc(s.algorithmVersion || "v6.0")}</span></td>
+                  <td class="c">\${getAiReviewBadge(rev?.verdict)}</td>
                   <td class="c"><strong>\${s.consecutiveDays || 1}일</strong></td>
                   <td class="r">\${ini.price ? ini.price.toLocaleString() : "—"} / \${ini.stop ? ini.stop.toLocaleString() : "—"} / \${ini.target ? ini.target.toLocaleString() : "—"}</td>
                   <td class="c">\${ini.rawRR != null ? ini.rawRR.toFixed(2) + ":1" : "—"}</td>

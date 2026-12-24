@@ -28,6 +28,7 @@ const PRIVATE_PRICES_PATH = path.join(ROOT, "data", "private_price_map.json");
 const KRX_MASTER_PATH = path.join(ROOT, "data", "krx_master.json");
 const KRX_PRICES_PATH = path.join(ROOT, "data", "krx_prices.json");
 const SIGNAL_HISTORY_PATH = path.join(ROOT, "data", "history", "passed_signals.json");
+const AI_REVIEWS_PATH = path.join(ROOT, "data", "ai_reviews.json");
 const FIREBASE_CONFIG_PATH = path.join(ROOT, "config", "firebase_web_config.json");
 const WEB_DIR = path.join(ROOT, "output", "web");
 const PUBLIC_DIR = path.join(ROOT, "output", "public");
@@ -119,7 +120,7 @@ function packMarketMaster(krxMaster) {
   return { meta: krxMaster.meta || {}, rows };
 }
 
-function buildWebHtml(reports, screener, versionTag, downloadFilename, password = "", marketMaster = null, marketPrices = null, signalHistory = null, firebaseConfig = null) {
+function buildWebHtml(reports, screener, versionTag, downloadFilename, password = "", marketMaster = null, marketPrices = null, signalHistory = null, firebaseConfig = null, aiReviews = null) {
   const isEncrypted = Boolean(password);
   const kstNow = new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().replace("T", " ").slice(0, 16) + " KST";
   const buildMeta = {
@@ -127,11 +128,11 @@ function buildWebHtml(reports, screener, versionTag, downloadFilename, password 
     marketAsOfDate: screener?.asOfDate || marketPrices?.meta?.asOfDate || reports[0]?.meta?.targetDate || null,
     aiCommentDate: reports[0]?.meta?.aiCommentDate || reports[0]?.meta?.targetDate || null,
   };
-  const payloadObj = { reports, screener, marketMaster, marketPrices, signalHistory, buildMeta, firebaseConfig, portfolio: null };
+  const payloadObj = { reports, screener, marketMaster, marketPrices, signalHistory, aiReviews, buildMeta, firebaseConfig, portfolio: null };
   const encryptedBlob = isEncrypted ? encryptSitePayload(payloadObj, password) : null;
   const payloadScript = isEncrypted
-    ? `const ENCRYPTED_BUNDLE = ${JSON.stringify(encryptedBlob)}; let REPORTS = [], SCREENER_DATA = null, MARKET_MASTER = null, MARKET_PRICES = null, SIGNAL_HISTORY = null, BUILD_META = null, DEFAULT_FIREBASE_CONFIG = null, DEFAULT_PORTFOLIO = null;`
-    : `const ENCRYPTED_BUNDLE = null; let REPORTS = ${JSON.stringify(reports).replace(/</g, "\\u003c")}; let SCREENER_DATA = ${JSON.stringify(screener).replace(/</g, "\\u003c")}; let MARKET_MASTER = ${JSON.stringify(marketMaster).replace(/</g, "\\u003c")}; let MARKET_PRICES = ${JSON.stringify(marketPrices).replace(/</g, "\\u003c")}; let SIGNAL_HISTORY = ${JSON.stringify(signalHistory).replace(/</g, "\\u003c")}; let BUILD_META = ${JSON.stringify(buildMeta)}; let DEFAULT_FIREBASE_CONFIG = ${JSON.stringify(firebaseConfig)}; let DEFAULT_PORTFOLIO = null;`;
+    ? `const ENCRYPTED_BUNDLE = ${JSON.stringify(encryptedBlob)}; let REPORTS = [], SCREENER_DATA = null, MARKET_MASTER = null, MARKET_PRICES = null, SIGNAL_HISTORY = null, AI_REVIEWS = null, BUILD_META = null, DEFAULT_FIREBASE_CONFIG = null, DEFAULT_PORTFOLIO = null;`
+    : `const ENCRYPTED_BUNDLE = null; let REPORTS = ${JSON.stringify(reports).replace(/</g, "\\u003c")}; let SCREENER_DATA = ${JSON.stringify(screener).replace(/</g, "\\u003c")}; let MARKET_MASTER = ${JSON.stringify(marketMaster).replace(/</g, "\\u003c")}; let MARKET_PRICES = ${JSON.stringify(marketPrices).replace(/</g, "\\u003c")}; let SIGNAL_HISTORY = ${JSON.stringify(signalHistory).replace(/</g, "\\u003c")}; let AI_REVIEWS = ${JSON.stringify(aiReviews).replace(/</g, "\\u003c")}; let BUILD_META = ${JSON.stringify(buildMeta)}; let DEFAULT_FIREBASE_CONFIG = ${JSON.stringify(firebaseConfig)}; let DEFAULT_PORTFOLIO = null;`;
 
   const latestTitle = reports[0]?.meta
     ? `${reports[0].meta.reportTitle} · ${reports[0].meta.year}년 ${reports[0].meta.monthLabel} ${reports[0].meta.weekLabel} (${versionTag})`
@@ -1586,6 +1587,7 @@ window.unlockApp = async function(e) {
     MARKET_MASTER = data.marketMaster || null;
     MARKET_PRICES = data.marketPrices || null;
     SIGNAL_HISTORY = data.signalHistory || null;
+    AI_REVIEWS = data.aiReviews || null;
     BUILD_META = data.buildMeta || null;
     DEFAULT_FIREBASE_CONFIG = data.firebaseConfig || null;
     DEFAULT_PORTFOLIO = data.portfolio || null;
@@ -1713,11 +1715,14 @@ function main() {
   const signalHistory = fs.existsSync(SIGNAL_HISTORY_PATH)
     ? JSON.parse(fs.readFileSync(SIGNAL_HISTORY_PATH, "utf8"))
     : null;
+  const aiReviews = fs.existsSync(AI_REVIEWS_PATH)
+    ? JSON.parse(fs.readFileSync(AI_REVIEWS_PATH, "utf8"))
+    : null;
   const firebaseConfig = fs.existsSync(FIREBASE_CONFIG_PATH)
     ? JSON.parse(fs.readFileSync(FIREBASE_CONFIG_PATH, "utf8"))
     : null;
 
-  const html = buildWebHtml(reports, screener, versionTag, versionedFilename, rawPw, marketMaster, marketPrices, signalHistory, firebaseConfig);
+  const html = buildWebHtml(reports, screener, versionTag, versionedFilename, rawPw, marketMaster, marketPrices, signalHistory, firebaseConfig, aiReviews);
 
   // T22: 공개 산출물 비밀값·개인자산 필드 자동 검사 게이트
   const scan = scanPublicOutputForSecrets(html, rawPw ? [rawPw] : []);

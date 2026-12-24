@@ -65,6 +65,10 @@ import {
   resolveSyncConflict,
   verifyMigrationIntegrity,
 } from "../lib/cloud_sync.mjs";
+import {
+  createEmptyAiReviews,
+  validateAndMergeAiReviews,
+} from "../lib/ai_review_store.mjs";
 import { loadLightweightPrompt, validateAiReviewResponse } from "../lib/ai_review.mjs";
 
 const V6_PROFILE = JSON.parse(
@@ -799,4 +803,24 @@ test("T42: Firestore Security Rules(본인 UID·hasOnly·평문 차단·revision
   assert.ok(tmpl.includes("memoryLocalCache"));
   assert.ok(tmpl.includes("runTransaction"));
   assert.ok(tmpl.includes("pendingRemoteEnv"));
+});
+
+test("T43: AI 2차 정성 검토 4단계 판정·XSS 차단 및 날짜별 누적 히스토리 보존 검증", () => {
+  let store = createEmptyAiReviews();
+  const r1 = validateAndMergeAiReviews(store, [
+    { code: "003550", name: "LG", reviewedAt: "2026-12-23", verdict: "REVIEWED_WATCH", summary: "손익비 미달로 관찰 유지" },
+  ]);
+  assert.equal(r1.store.latestByCode["003550"].verdict, "REVIEWED_WATCH");
+  assert.equal(r1.store.history.length, 1);
+
+  // 다음 날 재검토 시 과거 날짜 이력 보존 + 최신 판정 갱신
+  const r2 = validateAndMergeAiReviews(r1.store, [
+    { code: "003550", name: "LG", reviewedAt: "2026-12-24", verdict: "REVIEWED_PASS", summary: "눌림 지지 및 손익비 회복으로 정성 통과" },
+  ]);
+  assert.equal(r2.store.latestByCode["003550"].verdict, "REVIEWED_PASS");
+  assert.equal(r2.store.history.length, 2);
+
+  // XSS 및 잘못된 판정값 차단
+  assert.throws(() => validateAndMergeAiReviews(r2.store, [{ code: "003550", reviewedAt: "2026-12-24", verdict: "INVALID" }]), /INVALID_VERDICT/);
+  assert.throws(() => validateAndMergeAiReviews(r2.store, [{ code: "003550", reviewedAt: "2026-12-24", verdict: "REVIEWED_PASS", summary: "<script>alert(1)</script>" }]), /XSS_DETECTED/);
 });
