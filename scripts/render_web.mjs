@@ -144,47 +144,64 @@ function buildWebHtml(reports, screener, versionTag, downloadFilename, password 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>${latestTitle}</title>
 <style>
+  /* HYUN Standard Design Tokens (Crimson #C8102E · Ivory #F5F1E8 · Pretendard Variable) */
   :root {
-    --bg: #F3F6FA;
+    --hy-primary: #C8102E;
+    --hy-ivory: #F5F1E8;
+    --hy-text: #45433F;
+    --hy-border: #D9CFC0;
+    --hy-background: #FAF8F4;
+    --hy-surface: #FFFFFF;
+    --hy-hover: #A90D27;
+    --hy-active: #8C0B20;
+    --hy-subtle: #F9E9EC;
+    --hy-muted: #716B62;
+    --hy-success: #34765A;
+    --hy-info: #3D7098;
+    --hy-warning: #94631A;
+    --hy-error: #B42318;
+
+    --bg: #FAF8F4;
     --surface: #FFFFFF;
-    --surface-sub: #F8FAFC;
-    --surface-anchor: #EEF2F7;
-    --border: #E2E8F0;
-    --text: #0F172A;
-    --text-sub: #475569;
-    --text-muted: #64748B;
-    --primary: #1B365D;
-    --primary-soft: #2B4E84;
-    --primary-bg: #EBF1F8;
-    --up: #D32F2F;
-    --up-bg: #FEECEC;
-    --down: #1565C0;
-    --down-bg: #EBF4FF;
-    --flat: #64748B;
-    --flat-bg: #F1F5F9;
-    --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    --surface-sub: #F5F1E8;
+    --surface-anchor: #EFEAE0;
+    --border: #D9CFC0;
+    --text: #32302C;
+    --text-sub: #5A564F;
+    --text-muted: #716B62;
+    --primary: #C8102E;
+    --primary-soft: #A90D27;
+    --primary-bg: #F9E9EC;
+    /* 금융 등락·경고 색상 분리 (브랜드 Crimson과 시각적 영역 분리) */
+    --up: #C9302C;
+    --up-bg: #FDF0F0;
+    --down: #1F5F99;
+    --down-bg: #EDF4FB;
+    --flat: #716B62;
+    --flat-bg: #F0ECE4;
+    --shadow: 0 2px 10px rgba(69, 67, 63, 0.07);
     --radius: 12px;
   }
 
   [data-theme="dark"] {
-    --bg: #0B1120;
-    --surface: #131C31;
-    --surface-sub: #1A2640;
-    --surface-anchor: #1E2D4A;
-    --border: #263554;
-    --text: #F1F5F9;
-    --text-sub: #CBD5E1;
-    --text-muted: #94A3B8;
-    --primary: #3B82F6;
-    --primary-soft: #2563EB;
-    --primary-bg: #1E3A5F;
+    --bg: #161513;
+    --surface: #211F1C;
+    --surface-sub: #2A2723;
+    --surface-anchor: #322E29;
+    --border: #3E3932;
+    --text: #F5F1E8;
+    --text-sub: #D6CFC3;
+    --text-muted: #A69E92;
+    --primary: #E03E56;
+    --primary-soft: #C8102E;
+    --primary-bg: rgba(200, 16, 46, 0.16);
     --up: #F87171;
-    --up-bg: rgba(248, 113, 113, 0.14);
+    --up-bg: rgba(248, 113, 113, 0.15);
     --down: #60A5FA;
-    --down-bg: rgba(96, 165, 250, 0.14);
-    --flat: #94A3B8;
-    --flat-bg: rgba(148, 163, 184, 0.12);
-    --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    --down-bg: rgba(96, 165, 250, 0.15);
+    --flat: #A69E92;
+    --flat-bg: rgba(166, 158, 146, 0.14);
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.42);
   }
 
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -193,9 +210,9 @@ function buildWebHtml(reports, screener, versionTag, downloadFilename, password 
     margin: 0;
     background: var(--bg);
     color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    font-family: "Pretendard Variable", Pretendard, "맑은 고딕", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 14px;
-    line-height: 1.5;
+    line-height: 1.55;
     overflow-x: clip;
     max-width: 100%;
   }
@@ -206,13 +223,13 @@ function buildWebHtml(reports, screener, versionTag, downloadFilename, password 
     position: sticky;
     top: 0;
     z-index: 100;
-    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.12);
+    box-shadow: 0 2px 12px rgba(69, 67, 63, 0.14);
   }
 
-  /* 상단 헤더 */
+  /* 상단 헤더 (HYUN Crimson 브랜드 영역) */
   .topbar {
-    background: linear-gradient(135deg, #13294B 0%, #1E4073 100%);
-    color: #FFFFFF;
+    background: linear-gradient(135deg, #8C0B20 0%, #C8102E 100%);
+    color: #F5F1E8;
     padding: 12px 16px 10px;
     position: relative;
   }
@@ -225,22 +242,36 @@ function buildWebHtml(reports, screener, versionTag, downloadFilename, password 
     align-items: center;
     gap: 12px;
   }
+  .brand-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-symbol {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
   .brand .eyebrow {
     font-size: 11px;
-    letter-spacing: 1px;
-    color: #A9C2E3;
-    font-weight: 600;
+    letter-spacing: 1.1px;
+    color: #F5DFC6;
+    font-weight: 700;
   }
   .brand h1 {
-    margin: 2px 0 0;
+    margin: 1px 0 0;
     font-size: 20px;
     font-weight: 800;
     letter-spacing: 0.2px;
+    color: #FFFFFF;
   }
   .brand .meta-line {
     font-size: 12px;
-    color: #D5E3F5;
-    margin-top: 3px;
+    color: #F9E9EC;
+    margin-top: 2px;
   }
   .controls {
     display: flex;
@@ -249,9 +280,9 @@ function buildWebHtml(reports, screener, versionTag, downloadFilename, password 
     flex-wrap: wrap;
   }
   .week-select {
-    background: rgba(255, 255, 255, 0.14);
+    background: rgba(245, 241, 232, 0.16);
     color: #FFFFFF;
-    border: 1px solid rgba(255, 255, 255, 0.28);
+    border: 1px solid rgba(245, 241, 232, 0.34);
     border-radius: 8px;
     padding: 7px 10px;
     font-size: 13px;
@@ -260,13 +291,13 @@ function buildWebHtml(reports, screener, versionTag, downloadFilename, password 
     outline: none;
   }
   .week-select option {
-    background: #1B365D;
+    background: #8C0B20;
     color: #FFFFFF;
   }
   .icon-btn {
-    background: rgba(255, 255, 255, 0.14);
+    background: rgba(245, 241, 232, 0.16);
     color: #FFFFFF;
-    border: 1px solid rgba(255, 255, 255, 0.25);
+    border: 1px solid rgba(245, 241, 232, 0.3);
     border-radius: 8px;
     padding: 7px 11px;
     font-size: 12.5px;
@@ -276,7 +307,7 @@ function buildWebHtml(reports, screener, versionTag, downloadFilename, password 
     align-items: center;
     gap: 4px;
   }
-  .icon-btn:hover { background: rgba(255, 255, 255, 0.22); }
+  .icon-btn:hover { background: rgba(245, 241, 232, 0.26); }
 
   /* 섹션 빠른 이동 탭 */
   .nav-wrap {
@@ -474,24 +505,24 @@ function buildWebHtml(reports, screener, versionTag, downloadFilename, password 
   .ts-table th:last-child, .ts-table td:last-child { border-right: none; }
 
   .ts-table thead th {
-    background: #1B365D;
-    color: #FFFFFF;
+    background: #3B3834;
+    color: #F5F1E8;
     text-align: center;
     font-weight: 700;
   }
   .ts-table thead tr.hdr-sub th {
-    background: #284875;
+    background: #4E4A44;
     font-weight: 600;
     font-size: 11.5px;
     line-height: 1.25;
   }
   .ts-table thead tr.hdr-sub th.is-anchor {
-    background: #3C5578;
-    color: #E2ECF8;
+    background: #615B53;
+    color: #F5F1E8;
   }
   .ts-table thead tr.hdr-sub th.is-prev-month {
-    background: #475569;
-    color: #F1F5F9;
+    background: #524D47;
+    color: #F5F1E8;
   }
   .ts-table thead th.hdr-prev-month {
     background: #334155;
@@ -722,7 +753,8 @@ function buildWebHtml(reports, screener, versionTag, downloadFilename, password 
   @media print {
     html, body {
       background: #FFFFFF !important;
-      color: #111827 !important;
+      color: #32302C !important;
+      font-family: "맑은 고딕", "Malgun Gothic", sans-serif !important;
       font-size: 6.5pt !important;
       line-height: 1.22 !important;
       -webkit-print-color-adjust: exact !important;
@@ -731,8 +763,8 @@ function buildWebHtml(reports, screener, versionTag, downloadFilename, password 
     .sticky-top, .topbar, .nav-wrap, main#app, footer { display: none !important; }
     .print-only { display: block !important; }
     .p-banner {
-      background: #1B365D;
-      color: #FFFFFF;
+      background: #8C0B20;
+      color: #F5F1E8;
       padding: 5px 10px;
       border-radius: 3px;
       display: flex;
@@ -740,14 +772,14 @@ function buildWebHtml(reports, screener, versionTag, downloadFilename, password 
       align-items: center;
       margin-bottom: 5px;
     }
-    .p-banner h1 { margin: 0; font-size: 11.5pt; font-weight: 800; letter-spacing: 0.3px; }
-    .p-banner .p-eyebrow { font-size: 5.8pt; color: #BFD0E6; letter-spacing: 0.6px; }
-    .p-banner .p-meta { text-align: right; font-size: 6.5pt; color: #DCE6F2; }
+    .p-banner h1 { margin: 0; font-size: 11.5pt; font-weight: 800; letter-spacing: 0.3px; color: #FFFFFF; }
+    .p-banner .p-eyebrow { font-size: 5.8pt; color: #F5DFC6; letter-spacing: 0.6px; }
+    .p-banner .p-meta { text-align: right; font-size: 6.5pt; color: #F9E9EC; }
     .p-sec-title {
       font-size: 7.2pt;
       font-weight: 800;
-      color: #1B365D;
-      border-bottom: 1.2px solid #1B365D;
+      color: #8C0B20;
+      border-bottom: 1.2px solid #C8102E;
       padding-bottom: 1px;
       margin: 4px 0 2.5px;
       display: flex;
@@ -767,14 +799,14 @@ function buildWebHtml(reports, screener, versionTag, downloadFilename, password 
       font-size: 6.1pt;
     }
     .p-table thead th {
-      background: #1B365D;
-      color: #FFFFFF;
+      background: #3B3834;
+      color: #F5F1E8;
       text-align: center;
       font-weight: 700;
       line-height: 1.15;
     }
-    .p-table thead th.p-pm { background: #334155; }
-    .p-table thead th.p-an { background: #3C5578; }
+    .p-table thead th.p-pm { background: #524D47; }
+    .p-table thead th.p-an { background: #615B53; }
     .p-table td.cat {
       background: #F1F5F9;
       font-weight: 700;
@@ -850,9 +882,11 @@ function buildWebHtml(reports, screener, versionTag, downloadFilename, password 
 <body>
   <div id="lockScreen" class="lock-screen" style="display:${isEncrypted ? "flex" : "none"}">
     <form class="lock-card" onsubmit="unlockApp(event)">
-      <div class="lock-icon">🔐</div>
-      <h2>WEEKLY FINANCIAL BRIEF</h2>
-      <p>강력한 비밀번호를 입력하면 AES-256-GCM으로 복호화됩니다.<br/>(6자리 단순 숫자 비밀번호는 보안상 사용 불가)</p>
+      <div class="lock-icon" style="display:flex;justify-content:center;margin-bottom:10px">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="17 0 420 400" width="54" height="52" aria-label="HYUN 심볼"><path fill="#C8102E" fill-rule="evenodd" d="M67 196 C70 117 145 16 246 16 Q323 16 377 83 Q366 105 323 124 Q347 103 347 92 C335 66 294 34 239 34 C156 34 82 115 75 195ZM28 203 C144 209 327 145 370 110 Q397 90 393 63 Q442 88 418 153 Q405 144 398 128 C365 159 249 193 175 207 C83 225 52 228 28 203ZM70 236 C160 235 349 193 396 154 Q405 166 420 174 C432 405 121 474 70 236ZM123 263 Q170 249 193 222 Q137 255 98 253 L84 249 C101 315 177 375 259 363 L259 297 L285 293 L285 356 Q300 351 311 344 L311 282 Q240 300 202 283 Q262 280 346 262 L337 276 L337 324 Q392 269 391 177 L387 179 Q370 232 351 256 L322 263 Q342 237 357 189 L352 191 Q326 249 304 266 L276 271 Q300 246 317 200 L311 203 Q283 252 255 274 L226 278 Q260 246 277 209 L273 211 Q232 264 192 281 L166 276 Q210 256 236 216 L233 218 Q185 258 146 270Z"/></svg>
+      </div>
+      <h2>HYUN · FINANCIAL BRIEF</h2>
+      <p>강력한 비밀번호를 입력하면 AES-256-GCM으로 복호화됩니다.<br/>(Korean Heritage, Modern Intelligence.)</p>
       <input id="pwInput" class="lock-input" type="password" autocomplete="current-password" placeholder="비밀번호 입력 (12자 이상)" autofocus />
       <button class="lock-btn" type="submit">잠금 해제</button>
       <div id="lockErr" class="lock-err"></div>
@@ -950,10 +984,15 @@ function buildWebHtml(reports, screener, versionTag, downloadFilename, password 
   <div class="sticky-top">
     <header class="topbar">
       <div class="topbar-inner">
-        <div class="brand">
-          <div class="eyebrow">WEEKLY ECONOMIC &amp; MARKET MONITOR</div>
-          <h1 id="reportTitle">WEEKLY FINANCIAL BRIEF</h1>
-          <div class="meta-line" id="reportMeta"></div>
+        <div class="brand-wrap">
+          <div class="brand-symbol" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="17 0 420 400" width="36" height="34"><path fill="#F5F1E8" fill-rule="evenodd" d="M67 196 C70 117 145 16 246 16 Q323 16 377 83 Q366 105 323 124 Q347 103 347 92 C335 66 294 34 239 34 C156 34 82 115 75 195ZM28 203 C144 209 327 145 370 110 Q397 90 393 63 Q442 88 418 153 Q405 144 398 128 C365 159 249 193 175 207 C83 225 52 228 28 203ZM70 236 C160 235 349 193 396 154 Q405 166 420 174 C432 405 121 474 70 236ZM123 263 Q170 249 193 222 Q137 255 98 253 L84 249 C101 315 177 375 259 363 L259 297 L285 293 L285 356 Q300 351 311 344 L311 282 Q240 300 202 283 Q262 280 346 262 L337 276 L337 324 Q392 269 391 177 L387 179 Q370 232 351 256 L322 263 Q342 237 357 189 L352 191 Q326 249 304 266 L276 271 Q300 246 317 200 L311 203 Q283 252 255 274 L226 278 Q260 246 277 209 L273 211 Q232 264 192 281 L166 276 Q210 256 236 216 L233 218 Q185 258 146 270Z"/></svg>
+          </div>
+          <div class="brand">
+            <div class="eyebrow">HYUN STANDARD · FINANCIAL INTELLIGENCE</div>
+            <h1 id="reportTitle">WEEKLY FINANCIAL BRIEF</h1>
+            <div class="meta-line" id="reportMeta"></div>
+          </div>
         </div>
         <div class="controls">
           <select id="weekSelect" class="week-select" aria-label="주차 선택"></select>
