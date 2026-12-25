@@ -81,7 +81,7 @@
     ],
     "reportTitle": "WEEKLY FINANCIAL BRIEF",
     "subtitle": "주간 주요 경제지표 및 시장 동향",
-    "generatedAt": "2026-12-24T23:05:06.051Z"
+    "generatedAt": "2026-12-25T00:03:48.566Z"
   },
   "sections": [
     {
@@ -416,12 +416,12 @@
             "2026-12-21": 1342.4000244140625,
             "2026-12-22": 1331.510009765625,
             "2026-12-23": 1336.3299560546875,
-            "2026-12-24": 1332.97998046875,
+            "2026-12-24": 1336.25,
             "2026-12-25": null
           },
           "latestDate": "2026-12-24",
-          "latestVal": 1332.97998046875,
-          "weeklyChange": -5.82
+          "latestVal": 1336.25,
+          "weeklyChange": -2.55
         },
         {
           "key": "wti",
@@ -483,11 +483,11 @@
             "2026-12-22": 47983.51953125,
             "2026-12-23": 46998.78515625,
             "2026-12-24": 49059.30078125,
-            "2026-12-25": null
+            "2026-12-25": 49119.6484375
           },
-          "latestDate": "2026-12-24",
-          "latestVal": 49059.30078125,
-          "weeklyChange": 7.34
+          "latestDate": "2026-12-25",
+          "latestVal": 49119.6484375,
+          "weeklyChange": 7.48
         },
         {
           "key": "usdt_mcap",
@@ -549,12 +549,12 @@
             "2026-12-21": 1357,
             "2026-12-22": 1349,
             "2026-12-23": 1350,
-            "2026-12-24": 1347,
-            "2026-12-25": null
+            "2026-12-24": 1346,
+            "2026-12-25": 1346
           },
-          "latestDate": "2026-12-24",
-          "latestVal": 1347,
-          "weeklyChange": -8
+          "latestDate": "2026-12-25",
+          "latestVal": 1346,
+          "weeklyChange": -9
         }
       ]
     }
@@ -629,7 +629,7 @@
     "finance_industry": "[Gemini 코멘트 대기] 이번 주 금융업·규제 주요 동향"
   },
   "newsContext": {
-    "collectedAt": "2026-12-24T23:05:06.010Z",
+    "collectedAt": "2026-12-25T00:03:48.520Z",
     "date": "2026-12-25",
     "categories": {
       "equities": [
@@ -770,16 +770,16 @@
           "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOVFp1NlhIbXFFdWtFZVNHeUFNdHExVEo5RFhNa3d2bk1ERkN1RjBmdGQ5SlQ3QTBmblRVcTNKNjlpMU1abE5sa0hlMXl0RnhYT2RldU54Zl9xTWh1M1NPN2g4X09yUDB2OW5wRmRyeDNsZzM0eVo5TlhiSjk3MFlDdHdPa2x0VDY3X1hhQjhR?oc=5"
         },
         {
+          "title": "[서학개미 생존공식] 비트코인 4만 9,000달러 반등…100억 달러 옵션 만기 눈앞 - 코인리더스",
+          "source": "코인리더스",
+          "pubDate": "Thu, 24 Dec 2026 23:20:22 GMT",
+          "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE5xeVpUcTZXSXh6VFRiWjZwdjBULVlONDVtWkJuLWlaeEZ1MWZEeXBXRGJNYnYzZVJOOEpqRTBleUVITDRsZDhKZVRn?oc=5"
+        },
+        {
           "title": "국제유가 3%대 급락에 항공·화학주 웃나…정유주는 재고 부담 - 핀포인트뉴스",
           "source": "핀포인트뉴스",
           "pubDate": "Wed, 23 Dec 2026 10:49:26 GMT",
           "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5lcF9GWDd5SGVvcURTU21MeXp4T1dENzZpZVB2NGx3dVpGa1MtbWk5V2RjS0h5VlE5d1FDS2ZVTDg0NTFxdzhQT04tRW1JeVhveGFVM1laUXdtMGZSVmxaLWs4eWhTQjZLQWZQS05rT2g4eTDSAXdBVV95cUxPOUpaUURDMVhfcWZVeVVOOEhVaE1kcFpUWktiSGJYQ3lWcWFnRUlTdk1pV0lRV3VPOE5PMkMzM29qS0U0Z0RackJ0UnVSSlNsQ2JRY0Zvd0FkOV9ISFZ4WldBUGtrQ0staG10TXByMmRscC00NnA3Yw?oc=5"
-        },
-        {
-          "title": "2026년 10월 17일 (토) - 브런치",
-          "source": "브런치",
-          "pubDate": "Wed, 23 Dec 2026 14:13:44 GMT",
-          "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9LYUlTejZ1Smp2bFl3Mi00bk5KV0FseDVOUFAtNEtnVFQ3Y2dLVTdoSWR1bVBtZk5SVXhVRlpIVWxhWHlINlpIS3NYMA?oc=5"
         }
       ],
       "stablecoin": [
@@ -840,10 +840,10 @@
           "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOWUFJVGpYYjZ6eUpxY1ozUlNFYl9XNldReDRjTVYyTEJwRmJYSF9qT1V3dWdNcmgyWG0xUWhISFR4bE15STNsTTJ1dHJmRVVNaDVsX3VrRl9xLTdiLWVYeGRqbUNJV2ZoRVZRV1NJbVI0WnhRTEU5OFJtSzZQSkdGRW50UFZaVTBa?oc=5"
         },
         {
-          "title": "97주 만에 꺾인 서울 집값… 매수심리도 4주 연속 하락 - KB Think",
+          "title": "KB부동산 \"2주 연속 조정받는 서울 아파트값…영등포도 꺾여\" - KB Think",
           "source": "KB Think",
-          "pubDate": "Fri, 18 Dec 2026 00:00:00 GMT",
-          "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1vOUFaMmxkMHBXTFBldG1SbWdxUExheGFFS2M2U29PamJFX1BuT195WmZHWVlTbnJWVTU4YVBqNDd1bjJNNWV0UFdCMkgzeHdYY2Z3WUlEenhkZlNRd0Y1RHZGVQ?oc=5"
+          "pubDate": "Thu, 24 Dec 2026 06:27:25 GMT",
+          "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE44SW1sWU5NTVB0eThZc0pQX2ZZOVAtVmhZNGJLbFIySGpqN2hBWlc0Sk1uYmFRbHVXZzFudVBHby1yS1J3UjI0TG4tOWhHMmJ3M3lnek1ZcHFOVEhxUkhMMk9PVXRESHJHRlRlX3Y0eGxkdw?oc=5"
         },
         {
           "title": "서울 아파트값 2주 연속 하락…매수 심리 5주째 위축 - 공감신문",
