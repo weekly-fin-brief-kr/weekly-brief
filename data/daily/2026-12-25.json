@@ -1,9 +1,11 @@
 {
   "date": "2026-12-25",
-  "updatedAt": "2026-12-25T00:03:16.818Z",
+  "updatedAt": "2026-12-28T00:00:15.022Z",
   "metrics": {
-    "btc_usd": 49119.6484375,
-    "usdt_krw": 1346
+    "btc_usd": 49856.12890625,
+    "usdt_krw": 1349,
+    "usdt_mcap": 169.65,
+    "usdc_mcap": 69.21
   },
   "manual": {}
 }
