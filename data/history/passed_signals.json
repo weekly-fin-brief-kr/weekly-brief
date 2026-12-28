@@ -1,10 +1,11 @@
 {
   "schemaVersion": 1,
-  "lastProcessedDate": "2026-12-24",
-  "lastUpdatedAt": "2026-12-24T23:05:10.339Z",
+  "lastProcessedDate": "2026-12-28",
+  "lastUpdatedAt": "2026-12-28T23:04:33.014Z",
   "tradingDates": [
     "2026-12-23",
-    "2026-12-24"
+    "2026-12-24",
+    "2026-12-28"
   ],
   "activeStreaks": {
     "003550": "003550_2026-12-23_v6.0",
@@ -21,8 +22,8 @@
       "algorithmVersion": "v6.0",
       "configVersion": "v6_research",
       "firstDetectedDate": "2026-12-23",
-      "lastPassedDate": "2026-12-24",
-      "consecutiveDays": 2,
+      "lastPassedDate": "2026-12-28",
+      "consecutiveDays": 3,
       "initialSnapshot": {
         "price": 106600,
         "stop": 100620,
@@ -70,8 +71,8 @@
         }
       },
       "tracking": {
-        "evaluatedAsOf": "2026-12-24",
-        "tradingDaysElapsed": 1,
+        "evaluatedAsOf": "2026-12-28",
+        "tradingDaysElapsed": 2,
         "finalized": false,
         "nextOpenPrice": 107800,
         "ret5d": null,
@@ -81,12 +82,12 @@
         "ret20dNextOpen": null,
         "ret60dNextOpen": null,
         "mfePct": 3.66,
-        "maePct": 0.47,
+        "maePct": -1.22,
         "targetHitDate": null,
         "stopHitDate": null,
         "hitOrder": "OPEN"
       },
-      "latestPrice": 108100
+      "latestPrice": 106400
     },
     {
       "signalId": "004020_2026-12-23_v6.0",
@@ -98,8 +99,8 @@
       "algorithmVersion": "v6.0",
       "configVersion": "v6_research",
       "firstDetectedDate": "2026-12-23",
-      "lastPassedDate": "2026-12-24",
-      "consecutiveDays": 2,
+      "lastPassedDate": "2026-12-28",
+      "consecutiveDays": 3,
       "initialSnapshot": {
         "price": 31750,
         "stop": 29318,
@@ -147,8 +148,8 @@
         }
       },
       "tracking": {
-        "evaluatedAsOf": "2026-12-24",
-        "tradingDaysElapsed": 1,
+        "evaluatedAsOf": "2026-12-28",
+        "tradingDaysElapsed": 2,
         "finalized": false,
         "nextOpenPrice": 31850,
         "ret5d": null,
@@ -158,7 +159,7 @@
         "ret20dNextOpen": null,
         "ret60dNextOpen": null,
         "mfePct": 1.42,
-        "maePct": -0.79,
+        "maePct": -2.05,
         "targetHitDate": null,
         "stopHitDate": null,
         "hitOrder": "OPEN"
