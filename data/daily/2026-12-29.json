@@ -1,14 +1,25 @@
 {
   "date": "2026-12-29",
-  "updatedAt": "2026-12-29T00:07:18.208Z",
+  "updatedAt": "2026-12-29T22:58:49.702Z",
   "metrics": {
-    "kospi_foreign": 209,
-    "kospi_inst": -810,
-    "kosdaq_foreign": 437,
-    "kosdaq_inst": 24,
-    "usdkrw": 1336.8699951171875,
-    "btc_usd": 49051.640625,
-    "usdt_krw": 1347
+    "kospi_foreign": -4162,
+    "kospi_inst": -898,
+    "kosdaq_foreign": 1676,
+    "kosdaq_inst": 459,
+    "usdkrw": 1330.989990234375,
+    "btc_usd": 48066.9609375,
+    "usdt_krw": 1350,
+    "sp500": 7393.39990234375,
+    "nasdaq": 24936.33203125,
+    "wti": 78.75,
+    "gold": 3556.199951171875,
+    "kr_3y": 3.519,
+    "kr_5y": 3.594,
+    "kr_10y": 3.688,
+    "kr_20y": 3.949,
+    "kr_30y": 3.946,
+    "usdt_mcap": 169.31,
+    "usdc_mcap": 69.18
   },
   "manual": {}
 }
