@@ -1,11 +1,14 @@
 {
   "date": "2026-12-29",
-  "updatedAt": "2026-12-28T23:03:56.619Z",
+  "updatedAt": "2026-12-29T00:07:18.208Z",
   "metrics": {
-    "kospi_foreign": 0,
-    "kospi_inst": 0,
-    "kosdaq_foreign": 0,
-    "kosdaq_inst": 0
+    "kospi_foreign": 209,
+    "kospi_inst": -810,
+    "kosdaq_foreign": 437,
+    "kosdaq_inst": 24,
+    "usdkrw": 1336.8699951171875,
+    "btc_usd": 49051.640625,
+    "usdt_krw": 1347
   },
   "manual": {}
 }

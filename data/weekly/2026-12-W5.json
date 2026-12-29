@@ -88,7 +88,7 @@
     ],
     "reportTitle": "WEEKLY FINANCIAL BRIEF",
     "subtitle": "주간 주요 경제지표 및 시장 동향",
-    "generatedAt": "2026-12-28T23:04:28.380Z"
+    "generatedAt": "2026-12-29T00:07:49.775Z"
   },
   "sections": [
     {
@@ -211,14 +211,14 @@
             "2026-12-18": -2904,
             "2026-12-25": -3987,
             "2026-12-28": 0,
-            "2026-12-29": 0,
+            "2026-12-29": 209,
             "2026-12-30": null,
             "2026-12-31": null,
             "2027-01-01": null
           },
           "latestDate": "2026-12-29",
-          "latestVal": 0,
-          "weeklyChange": 0
+          "latestVal": 209,
+          "weeklyChange": 209
         },
         {
           "key": "kospi_inst",
@@ -234,14 +234,14 @@
             "2026-12-18": 4220,
             "2026-12-25": 15421,
             "2026-12-28": 0,
-            "2026-12-29": 0,
+            "2026-12-29": -810,
             "2026-12-30": null,
             "2026-12-31": null,
             "2027-01-01": null
           },
           "latestDate": "2026-12-29",
-          "latestVal": 0,
-          "weeklyChange": 0
+          "latestVal": -810,
+          "weeklyChange": -810
         },
         {
           "key": "kosdaq_foreign",
@@ -257,14 +257,14 @@
             "2026-12-18": 726,
             "2026-12-25": 388,
             "2026-12-28": 0,
-            "2026-12-29": 0,
+            "2026-12-29": 437,
             "2026-12-30": null,
             "2026-12-31": null,
             "2027-01-01": null
           },
           "latestDate": "2026-12-29",
-          "latestVal": 0,
-          "weeklyChange": 0
+          "latestVal": 437,
+          "weeklyChange": 437
         },
         {
           "key": "kosdaq_inst",
@@ -280,14 +280,14 @@
             "2026-12-18": 1051,
             "2026-12-25": -494,
             "2026-12-28": 0,
-            "2026-12-29": 0,
+            "2026-12-29": 24,
             "2026-12-30": null,
             "2026-12-31": null,
             "2027-01-01": null
           },
           "latestDate": "2026-12-29",
-          "latestVal": 0,
-          "weeklyChange": 0
+          "latestVal": 24,
+          "weeklyChange": 24
         }
       ]
     },
@@ -434,15 +434,15 @@
             "2026-12-11": 1325.9100341796875,
             "2026-12-18": 1338.800048828125,
             "2026-12-25": 1336.25,
-            "2026-12-28": 1338.0400390625,
-            "2026-12-29": null,
+            "2026-12-28": 1333.25,
+            "2026-12-29": 1336.8699951171875,
             "2026-12-30": null,
             "2026-12-31": null,
             "2027-01-01": null
           },
-          "latestDate": "2026-12-28",
-          "latestVal": 1338.0400390625,
-          "weeklyChange": 1.79
+          "latestDate": "2026-12-29",
+          "latestVal": 1336.8699951171875,
+          "weeklyChange": 0.62
         },
         {
           "key": "wti",
@@ -457,15 +457,15 @@
             "2026-12-11": 77.19999694824219,
             "2026-12-18": 81.25,
             "2026-12-25": 80.93000030517578,
-            "2026-12-28": 80.12000274658203,
+            "2026-12-28": 80.11000061035156,
             "2026-12-29": null,
             "2026-12-30": null,
             "2026-12-31": null,
             "2027-01-01": null
           },
           "latestDate": "2026-12-28",
-          "latestVal": 80.12000274658203,
-          "weeklyChange": -1
+          "latestVal": 80.11000061035156,
+          "weeklyChange": -1.01
         },
         {
           "key": "gold",
@@ -480,15 +480,15 @@
             "2026-12-11": 3743.699951171875,
             "2026-12-18": 3677.89990234375,
             "2026-12-25": 3646.699951171875,
-            "2026-12-28": 3607,
+            "2026-12-28": 3615,
             "2026-12-29": null,
             "2026-12-30": null,
             "2026-12-31": null,
             "2027-01-01": null
           },
           "latestDate": "2026-12-28",
-          "latestVal": 3607,
-          "weeklyChange": -1.09
+          "latestVal": 3615,
+          "weeklyChange": -0.87
         },
         {
           "key": "btc_usd",
@@ -504,14 +504,14 @@
             "2026-12-18": 45702.828125,
             "2026-12-25": 49856.12890625,
             "2026-12-28": 48610.578125,
-            "2026-12-29": null,
+            "2026-12-29": 49051.640625,
             "2026-12-30": null,
             "2026-12-31": null,
             "2027-01-01": null
           },
-          "latestDate": "2026-12-28",
-          "latestVal": 48610.578125,
-          "weeklyChange": -2.5
+          "latestDate": "2026-12-29",
+          "latestVal": 49051.640625,
+          "weeklyChange": -1.61
         },
         {
           "key": "usdt_mcap",
@@ -573,13 +573,13 @@
             "2026-12-11": 1356,
             "2026-12-18": 1355,
             "2026-12-25": 1349,
-            "2026-12-28": 1347,
-            "2026-12-29": null,
+            "2026-12-28": 1348,
+            "2026-12-29": 1347,
             "2026-12-30": null,
             "2026-12-31": null,
             "2027-01-01": null
           },
-          "latestDate": "2026-12-28",
+          "latestDate": "2026-12-29",
           "latestVal": 1347,
           "weeklyChange": -2
         }
@@ -656,7 +656,7 @@
     "finance_industry": "[Gemini 코멘트 대기] 이번 주 금융업·규제 주요 동향"
   },
   "newsContext": {
-    "collectedAt": "2026-12-28T23:04:28.345Z",
+    "collectedAt": "2026-12-29T00:07:49.733Z",
     "date": "2026-12-29",
     "categories": {
       "equities": [
@@ -823,12 +823,6 @@
           "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBiUmJsSmJUTDN5YUE4eTlONGJyYkNBbnQ2Y2JDVV9ibzZURU9neEpNcUJ4N3oxWlZlMFcwbnFIbTFMcGZtLVNSUlQ4eksyVDlPa1E?oc=5"
         },
         {
-          "title": "서클 인터넷, 사업 다각화…주식·원유 24시간 온체인 거래 확대 - KB Think",
-          "source": "KB Think",
-          "pubDate": "Wed, 23 Dec 2026 05:36:21 GMT",
-          "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE1WbkVlQlBjRy1temdfX2dDRDkwbzRuQ2sxamk1b1RpTXNqV3h2MTNfSXk4WkJseDFOMV9mdHI0bmh4UHc1UmFlVVVZOXhWVEdlUU9yeDBWUzBQQ3hSNXU4N2R2MXNoTHdiZ3hMM1g2Z1dSdw?oc=5"
-        },
-        {
           "title": "서클(CRCL), 베리에이셔널과 3억달러 계약…급성장하는 무기한 선물 시장 공략 - CoinDesk",
           "source": "CoinDesk",
           "pubDate": "Tue, 22 Dec 2026 16:54:05 GMT",
@@ -857,6 +851,12 @@
           "source": "뉴스1",
           "pubDate": "Thu, 24 Dec 2026 04:46:14 GMT",
           "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5xMnY2QUpYWERuWTZRZm1WQmVIU1hqVTVoVFBsUHNMdHNFaDFDNThpX1doYVpVazJGUkxtR012empQR21Wc2tETTBKMFczbWRxdTJrbDI4R2Z5dm5xR0w5M3lIWjEyQQ?oc=5"
+        },
+        {
+          "title": "서클 USDC 누적 거래액 115조 달러 넘었지만…실제 결제 비중은 공개 안 했다 - 위키트리",
+          "source": "위키트리",
+          "pubDate": "Tue, 22 Dec 2026 12:01:00 GMT",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9FWHhHV25SNTZTUFNXYWZXSnBDbXNUZHZwM2tpV0ljOGhTbG55ZE4ycGh4czZ3bWlOSlBma0g0VjhLdU1TNkZOSmFtbGNEMmZ2QVNScUpn?oc=5"
         }
       ],
       "realestate": [
@@ -911,10 +911,10 @@
       ],
       "finance_industry": [
         {
-          "title": "[이용우의 공정경제] 방만한 잣대가 놓친 …신협은 은행이 아니다 - 아주경제",
-          "source": "아주경제",
-          "pubDate": "Sun, 27 Dec 2026 21:00:00 GMT",
-          "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE11cmxLQ2lZQVpJMzJad2Z4SERtZTNhc0VkNUs5VGFrZGdBb2Z2Z3BBX20wUmQ2ZU5DR1NzWlhVVEZVMkt0V3RFSnRNbHAwQmlVWC1UbnZoVXlHZw?oc=5"
+          "title": "은행·증권 넘어 보험으로…금융그룹의 이유 있는 영토 확장 - 투데이신문",
+          "source": "투데이신문",
+          "pubDate": "Thu, 24 Dec 2026 01:16:41 GMT",
+          "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE91Q3g1VXF0dTYzVVpYMDBSYXB3bU91UmhPOXN6LTREX3NPWnZjeEVGZzU3QmNNeXZjZ09aVXZIdXJUQWd1ZE44TWRFcmt0ejBrX0lKWVRiQWJoNUN5aS05cFpLV0kyQklTSEZR0gFvQVVfeXFMUHFrRU53WHEwWkhVRnY5MTBvck1lMnVqRVlTNFBPVG42cFZ5UGlYZHUzNWd0cDVFaTlUa0xlWF81ZUVVWWhQSXVxbWJvOFo3b0JpZGtwb09kUkVnUGUyV3ZsbUhEbzctUUJVYUkyWVRn?oc=5"
         },
         {
           "title": "보험사, 기본자본 규제 코앞…신종자본증권 1조1100억원 차환 '빨간불' - 전자신문",
@@ -923,28 +923,22 @@
           "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1iX0VtSEhjSTc2YUpFaDU4SFNlNk4xMWlUM0dLRzBYbDF3bzJaUDBVcTV2V1diVVZHZ1BxdmUyRnRmak5BTFhlZW4xektpZw?oc=5"
         },
         {
-          "title": "은행·증권 넘어 보험으로…금융그룹의 이유 있는 영토 확장 - 투데이신문",
-          "source": "투데이신문",
-          "pubDate": "Thu, 24 Dec 2026 01:16:41 GMT",
-          "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE91Q3g1VXF0dTYzVVpYMDBSYXB3bU91UmhPOXN6LTREX3NPWnZjeEVGZzU3QmNNeXZjZ09aVXZIdXJUQWd1ZE44TWRFcmt0ejBrX0lKWVRiQWJoNUN5aS05cFpLV0kyQklTSEZR0gFvQVVfeXFMUHFrRU53WHEwWkhVRnY5MTBvck1lMnVqRVlTNFBPVG42cFZ5UGlYZHUzNWd0cDVFaTlUa0xlWF81ZUVVWWhQSXVxbWJvOFo3b0JpZGtwb09kUkVnUGUyV3ZsbUhEbzctUUJVYUkyWVRn?oc=5"
+          "title": "[이용우의 공정경제] 방만한 잣대가 놓친 …신협은 은행이 아니다 - 아주경제",
+          "source": "아주경제",
+          "pubDate": "Sun, 27 Dec 2026 21:00:00 GMT",
+          "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE11cmxLQ2lZQVpJMzJad2Z4SERtZTNhc0VkNUs5VGFrZGdBb2Z2Z3BBX20wUmQ2ZU5DR1NzWlhVVEZVMkt0V3RFSnRNbHAwQmlVWC1UbnZoVXlHZw?oc=5"
         },
         {
-          "title": "배당 가로막던 보험규제 풀려...현대해상·한화손보 주주환원 나설까 - 한국경제",
-          "source": "한국경제",
-          "pubDate": "Mon, 28 Dec 2026 09:33:19 GMT",
-          "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBOQ1hJaGpKTkJfY0NLSjNJd0V6dHlfWWxGOVFrblh4am5MSUJRMDlzdzJ2aHB3bDNqbUY4NVRJbVVJekNqNFBwd0JETjhrSTFUWHRHWW9fZUJuUQ?oc=5"
+          "title": "금융위, 부실 신협 영업정지·인가취소 추진 - 세이프머니",
+          "source": "세이프머니",
+          "pubDate": "Tue, 22 Dec 2026 06:27:53 GMT",
+          "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE56eUVDNUUya0xHWnBiV19jSUNBMEdzRnVxdW9hNEhWNGtOWG80MzdlOGtPQUhrY1dsdXVpYmpaRUw1SjNNUHJ4cVBaN3J4b0Ztd1BSV2toNzE1QktyX2IzejFUQ1NLQnA0RXN5aUNR?oc=5"
         },
         {
-          "title": "日 금융청, 은행·증권사 통합 영업 허용 추진…금융 규제 완화 - 알파경제",
-          "source": "알파경제",
-          "pubDate": "Tue, 22 Dec 2026 23:47:58 GMT",
-          "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9JYnRxd3FTRVh5S1JRZU1aNWUxSGIxc0hZWmh5bEpRY2czZFBvajJPekZrWndkQ1ZySHliM3FkbDhyeWxMZkl2c1VpbXdzTjN2VTNvanB3cDAtbUNjSkJmWUdLTzN0SDRpa3ZvRUln?oc=5"
-        },
-        {
-          "title": "보험사 해약환급금준비금 적립 부담 낮춘다 - 연합뉴스",
-          "source": "연합뉴스",
-          "pubDate": "Mon, 28 Dec 2026 05:00:01 GMT",
-          "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE14cUphOHktZkcyRW1fbmRfNF9TVzhnQ2JkeTlnUUFpRjdiNm9wTC1leUExTnV2ZmV5ZEdMdkE4eXR4Y3V2NTF4Q0hnZ1lPTUY3TDAtWXlVcWNQbEnSAWBBVV95cUxPSUhYTXBWRk9sRU1vNURjb1FNd1dqc2EzdlRtdXRsRmthaVdNYjFpZFBsbzE1WFNtOWYwbmhVeVRnRGdSblJzRW1EcG0xTFVwQUlhTGIwWjFWRzdpOGtidjU?oc=5"
+          "title": "규제 샌드박스서 자본시장으로…증권 발행·유통 판이 바뀐다 - 이코노미스트",
+          "source": "이코노미스트",
+          "pubDate": "Mon, 28 Dec 2026 03:41:00 GMT",
+          "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5LVFRNU1BEdEg2M0dQVHpOSkVGYVpiYlAtb3pHbm9laEs3WVg4SUxfRWhsMmZscS1zemZBQlVERjNLZ2pIbk45VEQ4V1FnS0R0TjB2T2Q0eUJZaVpkQWxkYVp3?oc=5"
         },
         {
           "title": "[단독] 초대형 증권사 ‘은행급’ 규제 검토…고객 돈 돌려줄 ‘재무 능력’ 점검 - 서울신문",
@@ -953,10 +947,16 @@
           "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5IY1ZNRENHYnVsN2dhaGdubFhBenVNU3RxMjdsU1VnOFhSSHJ6MG1pY0kzSl9LQ2h2Qy1pOXg5d1VsSmg1dVhsdWh1b0FobVAxRElCOFBKWFl5eUw3S0RmcHQwUG8xblNhRlZyQVVJWlZEbjFNcXRjMTNR?oc=5"
         },
         {
-          "title": "금융위, 부실 신협 영업정지·인가취소 추진 - 세이프머니",
-          "source": "세이프머니",
-          "pubDate": "Tue, 22 Dec 2026 06:27:53 GMT",
-          "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE56eUVDNUUya0xHWnBiV19jSUNBMEdzRnVxdW9hNEhWNGtOWG80MzdlOGtPQUhrY1dsdXVpYmpaRUw1SjNNUHJ4cVBaN3J4b0Ztd1BSV2toNzE1QktyX2IzejFUQ1NLQnA0RXN5aUNR?oc=5"
+          "title": "금융위, 금융권 양자내성암호 전환 로드맵 추진…안랩 14.53% 급등하며 코스닥 거래대금 1위 - https://www.newscenterkorea.com/",
+          "source": "https://www.newscenterkorea.com/",
+          "pubDate": "Mon, 28 Dec 2026 08:17:54 GMT",
+          "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFAwajdVNlEtdlY2eGl2YVlxdjZ1MVBYdmpHWC1iX3VSeTdINldWMVB5OFd0cnZWeWwwb0VIRkNNTlh3bHpuWnotSkp3TDI3MzBHMHRQNzh4VFJMM2s5dnZpNTVHR2Z3SmNyTXl2T21ETlhqdw?oc=5"
+        },
+        {
+          "title": "배당 가로막던 보험규제 풀려...현대해상·한화손보 주주환원 나설까 - 한국경제",
+          "source": "한국경제",
+          "pubDate": "Mon, 28 Dec 2026 09:33:19 GMT",
+          "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBOQ1hJaGpKTkJfY0NLSjNJd0V6dHlfWWxGOVFrblh4am5MSUJRMDlzdzJ2aHB3bDNqbUY4NVRJbVVJekNqNFBwd0JETjhrSTFUWHRHWW9fZUJuUQ?oc=5"
         }
       ]
     }
