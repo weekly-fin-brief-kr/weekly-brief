@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
-  "lastProcessedDate": "2026-12-29",
-  "lastUpdatedAt": "2026-12-29T22:59:26.061Z",
+  "lastProcessedDate": "2026-12-30",
+  "lastUpdatedAt": "2026-12-30T23:37:42.937Z",
   "tradingDates": [
     "2026-12-23",
     "2026-12-24",
     "2026-12-28",
-    "2026-12-29"
+    "2026-12-29",
+    "2026-12-30"
   ],
   "activeStreaks": {
-    "003550": "003550_2026-12-23_v6.0",
-    "004020": "004020_2026-12-23_v6.0"
+    "003550": "003550_2026-12-23_v6.0"
   },
   "signals": [
     {
@@ -23,8 +23,8 @@
       "algorithmVersion": "v6.0",
       "configVersion": "v6_research",
       "firstDetectedDate": "2026-12-23",
-      "lastPassedDate": "2026-12-29",
-      "consecutiveDays": 4,
+      "lastPassedDate": "2026-12-30",
+      "consecutiveDays": 5,
       "initialSnapshot": {
         "price": 106600,
         "stop": 100620,
@@ -72,8 +72,8 @@
         }
       },
       "tracking": {
-        "evaluatedAsOf": "2026-12-29",
-        "tradingDaysElapsed": 3,
+        "evaluatedAsOf": "2026-12-30",
+        "tradingDaysElapsed": 4,
         "finalized": false,
         "nextOpenPrice": 107800,
         "ret5d": null,
@@ -88,7 +88,7 @@
         "stopHitDate": null,
         "hitOrder": "OPEN"
       },
-      "latestPrice": 105100
+      "latestPrice": 105600
     },
     {
       "signalId": "004020_2026-12-23_v6.0",
@@ -149,8 +149,8 @@
         }
       },
       "tracking": {
-        "evaluatedAsOf": "2026-12-29",
-        "tradingDaysElapsed": 3,
+        "evaluatedAsOf": "2026-12-30",
+        "tradingDaysElapsed": 4,
         "finalized": false,
         "nextOpenPrice": 31850,
         "ret5d": null,
@@ -159,11 +159,11 @@
         "ret5dNextOpen": null,
         "ret20dNextOpen": null,
         "ret60dNextOpen": null,
-        "mfePct": 1.42,
+        "mfePct": 3.15,
         "maePct": -2.68,
-        "targetHitDate": null,
+        "targetHitDate": "2026-12-30",
         "stopHitDate": null,
-        "hitOrder": "OPEN"
+        "hitOrder": "TARGET_FIRST"
       },
       "latestPrice": 31750
     }
